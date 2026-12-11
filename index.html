@@ -245,9 +245,53 @@ main section > ul:not(.entries):not(.tech-list),
 .st-kind { display: block; color: var(--k); font-size: .625rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .st-card a { display: block; color: var(--ink); font-weight: 600; text-decoration: none; }
 .st-card a:hover { color: var(--link); text-decoration: underline; }
-.st-when { display: block; margin-top: 1px; color: var(--muted); font-size: .7rem; font-variant-numeric: tabular-nums; }
-.st-when { white-space: nowrap; }
+.st-when {
+  position: absolute;
+  left: 8px;
+  bottom: calc(100% + 7px);
+  z-index: 5;
+  width: max-content;
+  max-width: 180px;
+  padding: 4px 7px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--muted);
+  box-shadow: 0 5px 18px color-mix(in srgb, var(--ink) 12%, transparent);
+  font-size: .7rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(3px);
+  transition: opacity .14s, transform .14s, visibility .14s;
+  pointer-events: none;
+}
+.st-card:hover .st-when,
+.st-card:focus-within .st-when,
+.st-card.is-open .st-when {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.st-card.above .st-when {
+  top: calc(100% + 7px);
+  bottom: auto;
+}
 .st-when .muted { font-size: inherit; }
+.st-meter {
+  display: block;
+  height: 3px;
+  margin-top: 5px;
+  border-radius: 999px;
+  background: var(--k);
+}
+.st-meter.is-approx {
+  background: repeating-linear-gradient(to right, var(--k) 0 4px, transparent 4px 7px);
+}
+.st-meter.is-ongoing {
+  background: linear-gradient(to right, var(--k) 0 68%, color-mix(in srgb, var(--k) 12%, transparent));
+}
 .st-kind { white-space: nowrap; }
 .st-year, .st-end {
   position: absolute;
@@ -361,7 +405,7 @@ body { transition: background-color .2s, color .2s; }
 <div class="st" id="st">
 <div class="st-head"><div class="st-legend" aria-hidden="true"><span data-group="work">Work</span><span data-group="research">Research</span><span data-group="education">Education</span><span data-group="build">Projects</span><span data-group="competition">Competitions</span><span data-group="other">Certifications &amp; Community</span></div>
 <div class="st-nav" hidden><button type="button" data-dir="-1" aria-label="Earlier">&#8249;</button><button type="button" data-dir="1" aria-label="Later">&#8250;</button></div></div>
-<p class="st-hint"><span class="st-range"></span> · Drag or use the arrows to explore the timeline.</p>
+<p class="st-hint"><span class="st-range"></span> · Hover or tap an item for dates; drag or use the arrows to explore.</p>
 <div class="st-scroll"><div class="st-track"></div></div>
 </div>
 </section>
@@ -465,15 +509,31 @@ body { transition: background-color .2s, color .2s; }
   };
   steps.forEach(step => step.items.forEach(entry => {
     const card = make('li', 'st-card', entry.group);
+    card.setAttribute('aria-label', `${entry.title}, ${entry.dates.textContent.trim()}${entry.duration ? `, ${entry.duration}` : ''}`);
     const kind = make('span', 'st-kind');
     kind.textContent = entry.kind + (entry.ongoing ? ' \u00b7 ongoing' : '');
     const link = make('a', '');
     link.href = entry.href;
     link.textContent = entry.title;
     const when = make('span', 'st-when');
+    when.setAttribute('role', 'tooltip');
     when.append(entry.dates);
     if (entry.duration) when.append(` \u00b7 ${entry.duration}`);
     card.append(kind, link, when);
+    if (!entry.point) {
+      const meter = make('span', 'st-meter');
+      meter.setAttribute('aria-hidden', 'true');
+      meter.classList.toggle('is-ongoing', entry.ongoing);
+      meter.classList.toggle('is-approx', entry.approx);
+      const months = Math.max(1, (entry.e - entry.s) / (365.25 / 12 * 864e5));
+      meter.style.width = `${Math.min(64, 18 + months * 1.5)}px`;
+      card.append(meter);
+    }
+    link.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'touch') return;
+      card.classList.toggle('is-open');
+      if (card.classList.contains('is-open')) event.preventDefault();
+    });
     list.append(card);
     entry.card = card;
     entry.w = card.offsetWidth;
