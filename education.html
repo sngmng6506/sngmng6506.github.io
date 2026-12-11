@@ -43,12 +43,10 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 .profile-links { margin-top: 17px; }
 .section-nav { margin-top: 20px; }
 .section-nav a { color: var(--ink); font-weight: 650; }
-ul { margin: 6px 0 0; padding-left: 20px; }
+ul { margin: 6px 0 0; padding-inline-start: var(--indent, 1.25rem); }
 li + li { margin-top: 6px; }
-.entries { list-style: none; padding: 0; }
+.entries { list-style: none; }
 .entries > li + li { margin-top: 18px; }
-.publication-title { display: block; font-weight: 650; }
-.publication-meta { display: block; color: var(--muted); font-size: .875rem; }
 .muted, time { color: var(--muted); font-size: .875rem; font-weight: 400; }
 footer { margin-top: 42px; color: var(--muted); font-size: .8125rem; }
 @media (max-width: 480px) {
@@ -98,11 +96,6 @@ main { min-width: 0; }
     margin: 0;
   }
 }
-.publication-title { display: block; font-weight: 650; }
-.publication-meta { display: block; color: var(--muted); font-size: .875rem; }
-.publication-details { padding-inline-start: 1rem; }
-.publication-details p { margin-top: 4px; }
-.publication-details ul { padding-inline-start: 1.25rem; }
 .site-pages { column-gap: 28px; row-gap: 16px; }
 .site-pages .site-group { display: grid; justify-items: start; gap: 4px; }
 .site-group-label { color: var(--ink); font-weight: 650; }
@@ -115,6 +108,13 @@ main { min-width: 0; }
 @media (min-width: 62rem) {
   .site-pages .site-group-links { display: grid; justify-items: start; gap: 6px; }
 }
+.entry-details, .website-list > p {
+  padding-inline-start: var(--indent, 1.25rem);
+}
+.entry-details { display: block; }
+.publication-title { display: block; font-weight: 650; }
+.publication-meta { display: block; color: var(--muted); font-size: .875rem; }
+.publication-details p { margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -158,11 +158,11 @@ main { min-width: 0; }
 <p>I study how to make explanations for tabular and time-series models more reliable. I’m interested in the Rashomon effect, where models with similar predictive performance can give different explanations, and in methods for stable feature selection.</p>
 </section>
 <section id="publications"><h2>Publications</h2><ul class="entries">
-<li><span class="publication-title"><a href="https://arxiv.org/pdf/2309.03219">Companion Animal Disease Diagnostics Based on Literal-Aware Medical Knowledge Graph Representation Learning</a> (Co-author)</span><div class="publication-details"><span class="publication-meta"><em>IEEE Access</em>, 2023</span><p>Medical knowledge graph representation learning for companion animal disease diagnosis.</p></div></li>
-<li><span class="publication-title"><strong>An XAI Model for Semiconductor Manufacturing Processes</strong> (Two poster papers)</span><div class="publication-details"><span class="publication-meta"><em>KISM 2023 (Korean International Semiconductor Conference on Manufacturing Technology)</em>, 2023.11 · <a href="https://kism.kr/2023/download/KISM2023_Program_20231103_Web.pdf">Program</a></span><ul><li><em>Based on Confidence Interval Visualization for the Impact of Process Parameters</em> (P1-042, <strong>First Author</strong>): Visualized confidence intervals of process parameter effects to support uncertainty-aware interpretation of semiconductor manufacturing data.</li><li><em>With Exploring Process Parameter Interactions based on Uncertainty</em> (P1-043, Co-author): Analyzed process parameter interactions using XAI and uncertainty quantification.</li></ul></div></li>
-<li><span class="publication-title"><a lang="ko" href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11862086">확률적 게이트를 통한 일반화 가법 모형의 안정적인 희소성 제약</a> (Stable Sparsity Constraint in Generalized Additive Models via Stochastic Gate) (<strong>First Author</strong>)</span><div class="publication-details"><span class="publication-meta"><em>KCC 2024</em></span><p>Proposed stable sparsity constraints for generalized additive models to improve interpretability for tabular data.</p></div></li>
-<li><span class="publication-title"><a lang="ko" href="https://lib.hanyang.ac.kr/search/i-discovery/23237461?type=biblios-list-view">희소한 일반화 가법 모형에서 신뢰할 수 있는 특징 선택을 위한 안정성 순위 기반 앙상블 기법</a> (A Stability Rank-Based Ensemble Approach towards Reliable Feature Selection in Sparse Generalized Additive Models) (<strong>First Author</strong>)</span><div class="publication-details"><span class="publication-meta"><em>Master's Thesis</em>, 2025</span><p>Robust variable selection and interpretability for tabular models.</p></div></li>
-<li><span class="publication-title"><strong lang="ko">오디오 언어모델의 음악 태깅을 위한 시간적 특성을 반영한 커널 기반 대표 구간 선택</strong> (Representative Segment Selection Using a Kernel Incorporating Temporal Features for Music Tagging with Audio Language Model)</span><div class="publication-details"><span class="publication-meta"><em>KIIT 2026 Fall Conference</em>, 2026.11 · <a href="https://ki-it.or.kr/conference/fallconf26/notice/article/1284">Program</a></span><p>Proposed a temporal-aware kernel-based representative segment selection method for music tagging using audio language models, developed in conjunction with a government-supported startup competition program.</p></div></li>
+<li><span class="publication-title"><a href="https://arxiv.org/pdf/2309.03219">Companion Animal Disease Diagnostics Based on Literal-Aware Medical Knowledge Graph Representation Learning</a> (Co-author)</span><div class="entry-details publication-details"><span class="publication-meta"><em>IEEE Access</em>, 2023</span><p>Medical knowledge graph representation learning for companion animal disease diagnosis.</p></div></li>
+<li><span class="publication-title"><strong>An XAI Model for Semiconductor Manufacturing Processes</strong> (Two poster papers)</span><div class="entry-details publication-details"><span class="publication-meta"><em>KISM 2023 (Korean International Semiconductor Conference on Manufacturing Technology)</em>, 2023.11 · <a href="https://kism.kr/2023/download/KISM2023_Program_20231103_Web.pdf">Program</a></span><ul><li><em>Based on Confidence Interval Visualization for the Impact of Process Parameters</em> (P1-042, <strong>First Author</strong>): Visualized confidence intervals of process parameter effects to support uncertainty-aware interpretation of semiconductor manufacturing data.</li><li><em>With Exploring Process Parameter Interactions based on Uncertainty</em> (P1-043, Co-author): Analyzed process parameter interactions using XAI and uncertainty quantification.</li></ul></div></li>
+<li><span class="publication-title"><a lang="ko" href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11862086">확률적 게이트를 통한 일반화 가법 모형의 안정적인 희소성 제약</a> (Stable Sparsity Constraint in Generalized Additive Models via Stochastic Gate) (<strong>First Author</strong>)</span><div class="entry-details publication-details"><span class="publication-meta"><em>KCC 2024</em></span><p>Proposed stable sparsity constraints for generalized additive models to improve interpretability for tabular data.</p></div></li>
+<li><span class="publication-title"><a lang="ko" href="https://lib.hanyang.ac.kr/search/i-discovery/23237461?type=biblios-list-view">희소한 일반화 가법 모형에서 신뢰할 수 있는 특징 선택을 위한 안정성 순위 기반 앙상블 기법</a> (A Stability Rank-Based Ensemble Approach towards Reliable Feature Selection in Sparse Generalized Additive Models) (<strong>First Author</strong>)</span><div class="entry-details publication-details"><span class="publication-meta"><em>Master's Thesis</em>, 2025</span><p>Robust variable selection and interpretability for tabular models.</p></div></li>
+<li><span class="publication-title"><strong lang="ko">오디오 언어모델의 음악 태깅을 위한 시간적 특성을 반영한 커널 기반 대표 구간 선택</strong> (Representative Segment Selection Using a Kernel Incorporating Temporal Features for Music Tagging with Audio Language Model)</span><div class="entry-details publication-details"><span class="publication-meta"><em>KIIT 2026 Fall Conference</em>, 2026.11 · <a href="https://ki-it.or.kr/conference/fallconf26/notice/article/1284">Program</a></span><p>Proposed a temporal-aware kernel-based representative segment selection method for music tagging using audio language models, developed in conjunction with a government-supported startup competition program.</p></div></li>
 </ul></section>
 <section>
 <h2>Education</h2>
@@ -170,9 +170,9 @@ main { min-width: 0; }
 <h3>The Catholic University of Korea – Department of Physics</h3><p><strong>B.S. in Physics</strong> <span class="muted">(2016.03 – 2023.02)</span></p><ul><li>Major GPA: 4.14/4.5</li></ul><p><strong>Undergraduate Research Experience</strong></p><ul><li>Undergraduate researcher at <a href="https://nslab-cuk.github.io/">Network &amp; Systems Lab (NSLab)</a> (2022)</li><li>Participated in research on medical knowledge graph representation learning<ul><li><a href="https://arxiv.org/abs/2309.03219">Companion Animal Disease Diagnostics Based on Literal-Aware Medical Knowledge Graph Representation Learning</a></li></ul></li></ul>
 </section>
 <section><h2>Graduate School Projects</h2><ul class="entries">
-<li><strong>National Security Research Institute (NSR)</strong> — Research Lead <span class="muted">(2023.04 – 2023.09)</span><br>Analyzed the relationship between training data information content and time-series anomaly detection performance.</li>
-<li><strong>Samsung Electronics</strong> — Research Engineer <span class="muted">(2023.10 – 2024.04)</span><br>Developed explainable AI models for semiconductor process data analysis with uncertainty-aware interpretations.</li>
-<li><strong>Hyundai Motor Company</strong> — Research Lead <span class="muted">(2024.03 – 2024.11)</span><br>Developed interpretable AI models for vehicle load prediction and prognostics.</li>
+<li><strong>National Security Research Institute (NSR)</strong> — Research Lead <span class="muted">(2023.04 – 2023.09)</span><span class="entry-details">Analyzed the relationship between training data information content and time-series anomaly detection performance.</span></li>
+<li><strong>Samsung Electronics</strong> — Research Engineer <span class="muted">(2023.10 – 2024.04)</span><span class="entry-details">Developed explainable AI models for semiconductor process data analysis with uncertainty-aware interpretations.</span></li>
+<li><strong>Hyundai Motor Company</strong> — Research Lead <span class="muted">(2024.03 – 2024.11)</span><span class="entry-details">Developed interpretable AI models for vehicle load prediction and prognostics.</span></li>
 </ul></section>
 <footer>Sangmyeong Lee</footer>
 </main>
