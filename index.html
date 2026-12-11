@@ -110,95 +110,99 @@ main { min-width: 0; }
   padding-inline-start: var(--indent, 1.25rem);
 }
 .entry-details { display: block; }
-.tl [data-group="work"] { --k: #2f6b52; }
-.tl [data-group="research"] { --k: #3c5d8f; }
-.tl [data-group="education"] { --k: #7a4f86; }
-.tl [data-group="build"] { --k: #a0612a; }
-.tl [data-group="other"] { --k: #6f736b; }
-:root[data-theme="dark"] .tl [data-group="work"] { --k: #8fd0ad; }
-:root[data-theme="dark"] .tl [data-group="research"] { --k: #a3bdf0; }
-:root[data-theme="dark"] .tl [data-group="education"] { --k: #d1aee0; }
-:root[data-theme="dark"] .tl [data-group="build"] { --k: #e5b07a; }
-:root[data-theme="dark"] .tl [data-group="other"] { --k: #b9c0b5; }
-.tl-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 18px; color: var(--muted); font-size: .75rem; }
-.tl-legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 50%; background: var(--k); vertical-align: -1px; }
-.tl-list { position: relative; list-style: none; margin: 0; padding: 0; }
-.tl-list::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 14px;
-  bottom: 14px;
-  width: 2px;
-  margin-left: -1px;
-  border-radius: 2px;
-  background: linear-gradient(to top, var(--rule), var(--link));
-}
-.tl-list:empty::before { display: none; }
-.tl-cap, .tl-year { position: relative; z-index: 1; display: flex; justify-content: center; margin: 14px 0; }
-.tl-cap:first-child { margin-top: 0; }
-.tl-cap:last-child { margin-bottom: 0; }
-.tl-cap span, .tl-year span {
-  padding: 1px 12px;
+.st [data-group="work"] { --k: #2f6b52; }
+.st [data-group="research"] { --k: #3c5d8f; }
+.st [data-group="education"] { --k: #7a4f86; }
+.st [data-group="build"] { --k: #a0612a; }
+.st [data-group="other"] { --k: #6f736b; }
+:root[data-theme="dark"] .st [data-group="work"] { --k: #8fd0ad; }
+:root[data-theme="dark"] .st [data-group="research"] { --k: #a3bdf0; }
+:root[data-theme="dark"] .st [data-group="education"] { --k: #d1aee0; }
+:root[data-theme="dark"] .st [data-group="build"] { --k: #e5b07a; }
+:root[data-theme="dark"] .st [data-group="other"] { --k: #b9c0b5; }
+.st-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+.st-legend { display: flex; flex: 1; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: .75rem; }
+.st-legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 50%; background: var(--k); vertical-align: -1px; }
+.st-nav { display: flex; gap: 6px; }
+.st-nav[hidden] { display: none; }
+.st-nav button {
+  width: 30px;
+  height: 30px;
+  padding: 0;
   border: 1px solid var(--rule);
-  border-radius: 999px;
+  border-radius: 50%;
   background: var(--paper);
-  font-size: .8125rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  font: 1.125rem/1 var(--font);
+  cursor: pointer;
 }
-.tl-now span { border-color: var(--link); background: var(--link); color: var(--paper); }
-.tl-start span { color: var(--muted); font-weight: 600; }
-.tl-item { --k: var(--muted); position: relative; width: 50%; padding: 4px 0; }
-.tl-item + .tl-item { margin-top: -24px; }
-.tl-item.left { padding-right: 28px; text-align: right; }
-.tl-item.right { margin-left: 50%; padding-left: 28px; }
-.tl-item::before {
-  content: "";
+.st-nav button:hover { border-color: var(--link); color: var(--link); }
+.st-nav button:disabled { opacity: .35; cursor: default; }
+.st-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  cursor: grab;
+  scrollbar-width: thin;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+}
+.st-scroll.is-dragging { cursor: grabbing; user-select: none; }
+.st-track { position: relative; }
+.st-svg { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.st-svg .st-path { fill: none; stroke: var(--link); stroke-width: 2; stroke-linejoin: round; }
+.st-node {
+  --k: var(--muted);
   position: absolute;
-  z-index: 1;
-  top: 26px;
+  z-index: 2;
   width: 12px;
   height: 12px;
+  margin: -6px 0 0 -6px;
   border: 2px solid var(--k);
   border-radius: 50%;
   background: var(--paper);
 }
-.tl-item::after { content: ""; position: absolute; top: 31px; width: 18px; height: 2px; background: color-mix(in srgb, var(--k) 45%, transparent); }
-.tl-item.left::before { right: -6px; }
-.tl-item.left::after { right: 8px; }
-.tl-item.right::before { left: -6px; }
-.tl-item.right::after { left: 8px; }
-.tl-item.is-ongoing::before { background: var(--k); box-shadow: 0 0 0 4px color-mix(in srgb, var(--k) 22%, transparent); }
-.tl-item.is-point::before { border-radius: 2px; transform: rotate(45deg); }
-.tl-item.is-approx::before { border-style: dashed; }
-.tl-card {
-  display: inline-block;
-  max-width: 100%;
-  padding: 7px 12px 8px;
-  border: 1px solid color-mix(in srgb, var(--k) 25%, var(--rule));
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--k) 6%, var(--paper));
-  text-align: left;
-  transition: transform .15s, box-shadow .15s;
+.st-node.is-ongoing { background: var(--k); box-shadow: 0 0 0 4px color-mix(in srgb, var(--k) 22%, transparent); }
+.st-node.is-point { border-radius: 2px; transform: rotate(45deg); }
+.st-node.is-approx { border-style: dashed; }
+.st-stem { position: absolute; width: 1px; margin-left: -.5px; background: color-mix(in srgb, var(--k) 45%, transparent); }
+.st-card {
+  --k: var(--muted);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: max-content;
+  max-width: 172px;
+  padding: 4px 8px 5px;
+  border-left: 2px solid var(--k);
+  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--k) 7%, var(--paper));
+  font-size: .78rem;
+  line-height: 1.3;
 }
-.tl-item.left .tl-card { border-right: 3px solid var(--k); }
-.tl-item.right .tl-card { border-left: 3px solid var(--k); }
-.tl-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -12px color-mix(in srgb, var(--k) 70%, transparent); }
-.tl-kind { display: block; color: var(--k); font-size: .6875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.tl-card a { display: block; color: var(--ink); font-weight: 600; line-height: 1.35; text-decoration: none; }
-.tl-card a:hover { color: var(--link); text-decoration: underline; }
-.tl-when { display: block; margin-top: 2px; color: var(--muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }
-.tl-when .muted { font-size: inherit; }
-@media (max-width: 560px) {
-  .tl-list::before { left: 7px; }
-  .tl-cap, .tl-year { justify-content: flex-start; }
-  .tl-item, .tl-item.left, .tl-item.right { width: auto; margin-left: 0; padding: 4px 0 4px 28px; text-align: left; }
-  .tl-item + .tl-item { margin-top: 4px; }
-  .tl-item.left::before, .tl-item.right::before { left: 1px; right: auto; }
-  .tl-item.left::after, .tl-item.right::after { left: 15px; right: auto; width: 11px; }
-  .tl-item.left .tl-card { border-right-width: 1px; border-left: 3px solid var(--k); }
+.st-card:hover { z-index: 3; box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--k) 80%, transparent); }
+.st-kind { display: block; color: var(--k); font-size: .625rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.st-card a { display: block; color: var(--ink); font-weight: 600; text-decoration: none; }
+.st-card a:hover { color: var(--link); text-decoration: underline; }
+.st-when { display: block; margin-top: 1px; color: var(--muted); font-size: .7rem; font-variant-numeric: tabular-nums; }
+.st-when { white-space: nowrap; }
+.st-when .muted { font-size: inherit; }
+.st-kind { white-space: nowrap; }
+.st-year, .st-end {
+  position: absolute;
+  white-space: nowrap;
+  z-index: 2;
+  padding: 0 9px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
 }
+.st-end.is-now { border-color: var(--link); background: var(--link); color: var(--paper); }
+.st-end.is-start { color: var(--muted); font-weight: 600; }
 .gh-summary { margin-bottom: 12px; color: var(--muted); font-size: .875rem; }
 .gh-scroll { overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
 #github-activity {
@@ -285,9 +289,10 @@ body { transition: background-color .2s, color .2s; }
 <p class="role entry-details">AI Engineer at Hanwha Momentum</p>
 </header>
 <section id="timeline" aria-labelledby="timeline-heading"><h2 id="timeline-heading">Timeline</h2>
-<div class="tl" id="tl">
-<div class="tl-legend" aria-hidden="true"><span data-group="work">Work</span><span data-group="research">Research</span><span data-group="education">Education</span><span data-group="build">Projects</span><span data-group="other">Certifications &amp; Community</span></div>
-<ol class="tl-list"></ol>
+<div class="st" id="st">
+<div class="st-head"><div class="st-legend" aria-hidden="true"><span data-group="work">Work</span><span data-group="research">Research</span><span data-group="education">Education</span><span data-group="build">Projects</span><span data-group="other">Certifications &amp; Community</span></div>
+<div class="st-nav" hidden><button type="button" data-dir="-1" aria-label="Earlier">&#8249;</button><button type="button" data-dir="1" aria-label="Later">&#8250;</button></div></div>
+<div class="st-scroll"><div class="st-track"></div></div>
 </div>
 </section>
 <section id="github-activity" aria-labelledby="github-heading"><h2 id="github-heading">GitHub Activity</h2>
@@ -316,9 +321,8 @@ body { transition: background-color .2s, color .2s; }
 </div>
 <script>
 (async () => {
-  const root = document.getElementById('tl');
+  const root = document.getElementById('st');
   if (!root) return;
-  const list = root.querySelector('.tl-list');
   const kinds = { work: 'Work', research: 'Research', education: 'Education', build: 'Project', other: 'Other' };
   const collect = (doc, url) => [...doc.querySelectorAll('[data-timeline]')].map(el => {
     const dates = el.querySelector('.muted time')?.closest('.muted');
@@ -371,49 +375,177 @@ body { transition: background-color .2s, color .2s; }
     entry.s = begin(times[0]);
     entry.e = times[1] ? finish(times[1]) : entry.ongoing ? now : finish(times[0]);
     entry.duration = times[1] || entry.ongoing ? span(entry.s, entry.e) : '';
+    entry.year = new Date(entry.s).getUTCFullYear();
   });
-  entries.sort((a, b) => b.s - a.s || b.e - a.e);
+  entries.sort((a, b) => a.s - b.s || a.e - b.e);
+  const steps = [];
+  entries.forEach(entry => {
+    if (!steps.length || steps[steps.length - 1].year !== entry.year) steps.push({ year: entry.year, items: [] });
+    steps[steps.length - 1].items.push(entry);
+  });
 
-  const marker = (cls, text) => {
-    const li = document.createElement('li');
-    li.className = cls;
-    li.setAttribute('aria-hidden', 'true');
-    const label = document.createElement('span');
-    label.textContent = text;
-    li.append(label);
-    return li;
+  const STEP = 26, STEM = 18, MIN_GAP = 30, PAD = 6;
+  const track = root.querySelector('.st-track');
+  const list = document.createElement('ol');
+  list.className = 'st-list';
+  list.style.cssText = 'list-style:none;margin:0;padding:0';
+  track.append(list);
+  const make = (tag, cls, group) => {
+    const el = document.createElement(tag);
+    el.className = cls;
+    if (group) el.dataset.group = group;
+    return el;
   };
-  list.append(marker('tl-cap tl-now', '\u2191 Now'));
-  let year = null;
-  entries.forEach((entry, i) => {
-    const y = new Date(entry.s).getUTCFullYear();
-    if (y !== year) {
-      year = y;
-      list.append(marker('tl-year', y));
-    }
-    const li = document.createElement('li');
-    li.className = `tl-item ${i % 2 ? 'right' : 'left'}`;
-    li.classList.toggle('is-ongoing', entry.ongoing);
-    li.classList.toggle('is-point', entry.point);
-    li.classList.toggle('is-approx', entry.approx);
-    li.dataset.group = entry.group;
-    const card = document.createElement('div');
-    card.className = 'tl-card';
-    const kind = document.createElement('span');
-    kind.className = 'tl-kind';
+  const pill = (cls, text) => {
+    const el = make('span', cls);
+    el.setAttribute('aria-hidden', 'true');
+    el.textContent = text;
+    track.append(el);
+    return el;
+  };
+  steps.forEach(step => step.items.forEach(entry => {
+    const card = make('li', 'st-card', entry.group);
+    const kind = make('span', 'st-kind');
     kind.textContent = entry.kind + (entry.ongoing ? ' \u00b7 ongoing' : '');
-    const link = document.createElement('a');
+    const link = make('a', '');
     link.href = entry.href;
     link.textContent = entry.title;
-    const when = document.createElement('span');
-    when.className = 'tl-when';
+    const when = make('span', 'st-when');
     when.append(entry.dates);
     if (entry.duration) when.append(` \u00b7 ${entry.duration}`);
     card.append(kind, link, when);
-    li.append(card);
-    list.append(li);
+    list.append(card);
+    entry.card = card;
+    entry.w = card.offsetWidth;
+    entry.h = card.offsetHeight;
+  }));
+
+  const boxes = [];
+  const hits = r => boxes.some(b => r.l < b.r + PAD && b.l < r.r + PAD && r.t < b.b + PAD && b.t < r.b + PAD);
+  const startPill = pill('st-end is-start', 'Start');
+  const lineStart = startPill.offsetWidth + 8;
+  let x = lineStart + 70, prefer = 'below', riser = null, lastX = x;
+  const levels = steps.length;
+  steps.forEach((step, k) => {
+    step.y = (levels - 1 - k) * STEP;
+    const yearPill = pill('st-year', step.year);
+    const pillLeft = k ? riser + 8 : lineStart + 8;
+    yearPill.style.left = `${pillLeft}px`;
+    yearPill.style.top = `${step.y - 11}px`;
+    boxes.push({ l: pillLeft, r: pillLeft + yearPill.offsetWidth, t: step.y - 11, b: step.y + 11 });
+    x = Math.max(x, pillLeft + yearPill.offsetWidth + 20);
+    let aboveRight = -Infinity;
+    step.items.forEach(entry => {
+      for (;;) {
+        const sides = prefer === 'below' ? ['below', 'above'] : ['above', 'below'];
+        const fit = sides.map(side => ({
+          side,
+          r: side === 'above'
+            ? { l: x - 8, r: x - 8 + entry.w, t: step.y - STEM - entry.h, b: step.y - STEM }
+            : { l: x - 8, r: x - 8 + entry.w, t: step.y + STEM, b: step.y + STEM + entry.h },
+        })).find(o => !hits(o.r));
+        if (fit) {
+          entry.side = fit.side;
+          entry.box = fit.r;
+          boxes.push(fit.r);
+          break;
+        }
+        x += 8;
+      }
+      entry.x = x;
+      prefer = entry.side === 'below' ? 'above' : 'below';
+      if (entry.side === 'above') aboveRight = Math.max(aboveRight, entry.box.r);
+      lastX = x;
+      x += MIN_GAP;
+    });
+    step.end = Math.max(lastX + 30, aboveRight + 10);
+    riser = step.end;
+    x = Math.max(x, riser + 30);
   });
-  list.append(marker('tl-cap tl-start', 'Start'));
+
+  const top = Math.min(...boxes.map(b => b.t)) - 4;
+  const bottom = Math.max(...boxes.map(b => b.b), steps[0].y + 12) + 8;
+  const shift = -top;
+  const width = lastX + 120, height = bottom - top;
+  track.style.width = `${width}px`;
+  track.style.height = `${height}px`;
+  track.querySelectorAll('.st-year').forEach(el => { el.style.top = `${parseFloat(el.style.top) + shift}px`; });
+  steps.forEach(step => { step.y += shift; });
+  startPill.style.left = '0px';
+  startPill.style.top = `${steps[0].y - 10}px`;
+  const nowPill = pill('st-end is-now', '\u2191 Now');
+  nowPill.style.left = `${lastX + 36}px`;
+  nowPill.style.top = `${steps[steps.length - 1].y - 10}px`;
+
+  let d = `M ${lineStart} ${steps[0].y}`;
+  steps.forEach((step, k) => {
+    if (k) d += ` V ${step.y}`;
+    d += ` H ${k < steps.length - 1 ? step.end : lastX + 34}`;
+  });
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('class', 'st-svg');
+  svg.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('class', 'st-path');
+  path.setAttribute('d', d);
+  svg.append(path);
+  track.prepend(svg);
+
+  steps.forEach(step => step.items.forEach(entry => {
+    const node = make('span', 'st-node', entry.group);
+    node.classList.toggle('is-ongoing', entry.ongoing);
+    node.classList.toggle('is-point', entry.point);
+    node.classList.toggle('is-approx', entry.approx);
+    node.setAttribute('aria-hidden', 'true');
+    node.style.left = `${entry.x}px`;
+    node.style.top = `${step.y}px`;
+    const stem = make('span', 'st-stem', entry.group);
+    stem.style.left = `${entry.x}px`;
+    stem.style.top = `${entry.side === 'above' ? step.y - STEM : step.y + 6}px`;
+    stem.style.height = `${STEM - 6}px`;
+    track.append(node, stem);
+    entry.card.classList.add(entry.side);
+    entry.card.style.left = `${entry.box.l}px`;
+    entry.card.style.top = `${entry.box.t + shift}px`;
+  }));
+
+  const scroller = root.querySelector('.st-scroll');
+  const nav = root.querySelector('.st-nav');
+  const [prev, next] = nav.querySelectorAll('button');
+  const sync = () => {
+    const max = scroller.scrollWidth - scroller.clientWidth;
+    nav.hidden = max < 4;
+    prev.disabled = scroller.scrollLeft < 4;
+    next.disabled = scroller.scrollLeft > max - 4;
+  };
+  nav.addEventListener('click', e => {
+    const dir = Number(e.target.closest('button')?.dataset.dir);
+    if (dir) scroller.scrollBy({ left: dir * scroller.clientWidth * .8, behavior: 'smooth' });
+  });
+  scroller.addEventListener('scroll', sync, { passive: true });
+  new ResizeObserver(sync).observe(scroller);
+  let drag = null;
+  scroller.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button) return;
+    drag = { x: e.clientX, left: scroller.scrollLeft, moved: false };
+  });
+  window.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 4) {
+      drag.moved = true;
+      scroller.classList.add('is-dragging');
+    }
+    scroller.scrollLeft = drag.left - dx;
+  });
+  window.addEventListener('pointerup', () => {
+    if (drag?.moved) scroller.addEventListener('click', e => e.preventDefault(), { capture: true, once: true });
+    drag = null;
+    scroller.classList.remove('is-dragging');
+  });
+  scroller.scrollLeft = scroller.scrollWidth;
+  sync();
 })();
 </script>
 <script>
