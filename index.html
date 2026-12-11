@@ -76,7 +76,7 @@ li::marker { color: var(--accent); }
 .entries > li + li { margin-top: 10px; }
 .industry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .industry-grid > li + li { margin-top: 0; }
-.industry-grid > li:last-child { grid-column: 1 / -1; grid-row: 1; }
+.industry-grid > li:first-child { grid-column: 1 / -1; }
 time, .muted { display: inline-block; color: var(--muted); font-size: 13px; font-weight: 500; letter-spacing: normal; }
 em, footer { color: var(--muted); }
 footer { padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; }
@@ -128,15 +128,15 @@ footer { padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; 
 </div>
 </section>
 <section id="industry"><h2>Industry Projects</h2><ul class="entries industry-grid">
+<li><strong>Vision-based Measurement and Alignment System</strong> <span class="muted">(2026 – Present)</span><br>Developing vision-based measurement (µm) and alignment control algorithms for battery manufacturing equipment.</li>
 <li><strong>Vision-based Defect Detection PoC</strong> <span class="muted">(2025)</span><br>Trained and evaluated YOLO- and DETR-based models for industrial defect detection.</li>
 <li><strong>LLM-based Chatbot PoC</strong> <span class="muted">(Industry–Academia Project, 2025)</span><br>Implemented and compared RAG, TAG, and fine-tuning approaches for an industrial chatbot.</li>
-<li><strong>Vision-based Measurement and Alignment System</strong> <span class="muted">(2026 – Present)</span><br>Developing vision-based measurement (µm) and alignment control algorithms for battery manufacturing equipment.</li>
 </ul></section>
 <section id="projects"><h2>Side Projects &amp; Competitions</h2>
 <h3>Caffeine Flow <span class="muted">(2026.04 – Present)</span></h3>
 <ul><li>Developed a café music request platform with LLM-powered filtering tailored to each café’s policies.</li><li>Currently participating in the <a href="https://www.modoo.or.kr/member/%ED%95%98%EC%9D%B42">모두의 창업</a> startup support program to further develop and commercialize the platform.</li><li>Authored a paper on representative audio segment selection for music tagging with audio language models, accepted for poster presentation at the 2026 KIIT Fall Conference.</li></ul>
 </section>
-<section class="personal-projects"><h2>Slop Websites <span class="muted">(3/10)</span></h2>
+<section><h2>Slop Websites <span class="muted">(3/10)</span></h2>
 <h3><a href="https://stock-peek.com/">Stock Peek</a> <span class="muted">(2026.05, running)</span></h3><p>Built a Windows desktop widget that shows your watchlist quotes when you move the cursor to the screen edge.</p>
 <h3><a href="https://coin-peek.com/">Coin Peek</a> <span class="muted">(2026.10, running)</span></h3><p>After Stock Peek started getting visitors, built a crypto version for Windows and Mac that shows Upbit and Binance prices when you move the cursor to the screen edge.</p>
 <h3><a href="https://rent-or-buy-kr.app/">Rent or Buy</a> <span class="muted">(2026.10, running)</span></h3><p>Built a web calculator that shows whether buying, jeonse, or monthly rent leaves you with more money in Korea.</p>
