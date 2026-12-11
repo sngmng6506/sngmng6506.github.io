@@ -82,15 +82,23 @@ main { position: relative; }
 @media (min-width: 76rem) {
   .site-pages { flex-direction: column; align-items: flex-start; position: absolute; top: clamp(32px, 8vw, 92px); right: calc(100% + 12px); white-space: nowrap; }
 }
+.site-pages a[aria-current="page"] { border-color: var(--link); font-weight: 700; }
 </style>
 </head>
 <body>
 <main>
-<nav class="site-pages" aria-label="Site pages"><a href="./education.html">Education &amp; Research</a><a href="./slop-websites.html">Slop Websites</a><a href="./certifications.html">Certifications</a><a href="./community.html">Study &amp; Community</a><a href="./attempts.html">Attempts</a></nav>
+<nav class="site-pages" aria-label="Site pages">
+<a href="./" aria-current="page">Home</a>
+<a href="./education.html">Education &amp; Research</a>
+<a href="./slop-websites.html">Slop Websites</a>
+<a href="./certifications.html">Certifications</a>
+<a href="./community.html">Study &amp; Community</a>
+<a href="./attempts.html">Attempts</a>
+</nav>
 <header>
 <h1>Sangmyeong Lee</h1>
 <p class="role">AI Engineer at Hanwha Momentum</p>
-<p class="about">I develop vision-based measurement and alignment systems for battery manufacturing equipment at <a href="https://m.hanwhamomentum.com/">Hanwha Momentum</a>. I hold an M.S. in Artificial Intelligence from Hanyang University, where I studied explainable AI for tabular and time-series data.</p>
+<p class="about">I develop vision-based measurement and alignment systems for battery manufacturing equipment at <a href="https://m.hanwhamomentum.com/">Hanwha Momentum</a>.</p>
 <nav class="links profile-links" aria-label="External profiles and portfolio">
 <a href="https://github.com/sngmng6506">GitHub</a>
 <a href="https://lifes-ng.tistory.com/">Research Notes</a>
