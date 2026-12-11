@@ -102,11 +102,26 @@ main { min-width: 0; }
 .publication-details { padding-inline-start: 1rem; }
 .publication-details p { margin-top: 4px; }
 .publication-details ul { padding-inline-start: 1.25rem; }
+.site-pages { column-gap: 28px; row-gap: 16px; }
+.site-pages .site-group { display: grid; justify-items: start; gap: 4px; }
+.site-group-label { color: var(--ink); font-weight: 650; }
+.site-pages .site-group-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding-inline-start: var(--indent);
+}
+@media (min-width: 62rem) {
+  .site-pages .site-group-links { display: grid; justify-items: start; gap: 6px; }
+}
 </style>
 </head>
 <body>
 <div class="site-layout">
 <nav class="site-pages" aria-label="Site pages">
+<div class="site-group">
+<p class="site-group-label">Main</p>
+<div class="site-group-links">
 <a href="./">Home</a>
 <a href="./education.html" aria-current="page">Education &amp; Research</a>
 <a href="./side-projects.html">Side Projects &amp; Competitions</a>
@@ -114,6 +129,16 @@ main { min-width: 0; }
 <a href="./certifications.html">Certifications</a>
 <a href="./community.html">Study &amp; Community</a>
 <a href="./attempts.html">Attempts</a>
+</div>
+</div>
+<div class="site-group">
+<p class="site-group-label">Contact</p>
+<div class="site-group-links">
+<a href="mailto:sngmng6506@gmail.com">Email</a>
+<a href="https://github.com/sngmng6506">GitHub</a>
+<a href="https://www.linkedin.com/in/sangmyeong-lee-a6a202268/">LinkedIn</a>
+</div>
+</div>
 </nav>
 <main>
 <header>
