@@ -115,7 +115,7 @@ main { min-width: 0; }
 .company-title a:hover { color: var(--link); text-decoration-color: var(--link); }
 .tech-group + .tech-group { margin-top: 14px; }
 .tech-group h3 { margin: 0 0 7px; color: var(--muted); font-size: .8125rem; font-weight: 650; text-transform: uppercase; letter-spacing: .045em; }
-.tech-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tech-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .tech-list li {
   display: flex;
   align-items: center;
@@ -131,6 +131,9 @@ main { min-width: 0; }
 }
 .tech-list img { width: 24px; height: 24px; object-fit: contain; flex: 0 0 auto; }
 .tech-list li:hover { border-color: color-mix(in srgb, var(--link) 55%, var(--rule)); }
+@media (max-width: 560px) {
+  .tech-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .st [data-group="work"] { --k: #2f6b52; }
 .st [data-group="research"] { --k: #3c5d8f; }
 .st [data-group="education"] { --k: #7a4f86; }
