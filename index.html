@@ -6,25 +6,107 @@
 <meta name="description" content="Sangmyeong Lee — AI engineer in manufacturing and AI-native builder. Research, projects, publications and experience.">
 <title>Sangmyeong Lee</title>
 <style>
-:root{color-scheme:light;--paper:#fff;--ink:#20201e;--sub:#62625e;--line:#e8e8e5;--accent:#364e67}
-*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
-main{max-width:1040px;margin:0 auto;padding:90px 36px 72px;display:grid;grid-template-columns:230px minmax(0,1fr);column-gap:80px;align-items:start}
-header{position:sticky;top:56px;align-self:start}h1{font-size:26px;font-weight:650;line-height:1.15;letter-spacing:-.045em;margin:0 0 12px} .intro{color:var(--sub);font-size:14px;line-height:1.6;margin:0 0 23px;max-width:210px}
-a{color:inherit;text-decoration:none}a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}.profile-links{display:grid;justify-items:start;gap:7px}.profile-links a{color:var(--sub)}.profile-links a:hover{color:var(--ink)}
-.section-nav{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:13px;color:var(--sub)}
-.content{min-width:0}section{padding:0 0 28px;margin:0 0 28px;border-bottom:1px solid var(--line)}section:last-of-type{border-bottom:0;margin-bottom:0}h2{font-size:17px;font-weight:650;letter-spacing:-.025em;line-height:1.4;margin:0 0 16px}h3{font-size:15px;font-weight:620;line-height:1.55;margin:20px 0 4px}h3:first-of-type{margin-top:0}p{margin:5px 0 10px}p:last-child{margin-bottom:0}
-.content a{text-decoration:underline;text-decoration-color:#b9b9b4;text-underline-offset:3px;text-decoration-thickness:1px}.content a:hover{text-decoration-color:currentColor}
-ul{padding-left:17px;margin:6px 0 12px}li{padding-left:2px;margin:3px 0}li::marker{color:#aaa}li ul{margin-top:6px;margin-bottom:3px}ul:last-child{margin-bottom:0}.entries{list-style:none;padding:0}.entries>li{padding:0;margin:0 0 17px}.entries>li:last-child{margin-bottom:0}time,.muted{color:var(--sub);font-size:12px;font-weight:400;white-space:normal}strong{font-weight:620}em{color:var(--sub)}footer{font-size:12px;color:var(--sub);padding-top:12px;border-top:1px solid var(--line)}
-@media(min-width:801px){.content section:first-child{padding-top:2px}}
-@media(max-width:800px){main{display:block;max-width:680px;padding:48px 24px 48px}header{position:static;padding-bottom:26px;margin-bottom:30px;border-bottom:1px solid var(--line)}h1{font-size:29px}.intro{max-width:none;margin-bottom:15px}.profile-links{display:flex;gap:8px 16px}.section-nav{display:none}section{padding-bottom:23px;margin-bottom:23px}}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#191919;--ink:#e8e8e4;--sub:#aaa9a4;--line:#363633;--accent:#b0c6db}.content a{text-decoration-color:#777}}
+:root {
+  color-scheme: light;
+  --bg: #f4f7f8;
+  --surface: #fff;
+  --ink: #142b38;
+  --muted: #4a606d;
+  --line: #d5e1e6;
+  --accent: #135c65;
+  --hero: #e1f0ef;
+  --button-text: #fff;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+main {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 80px);
+  align-items: start;
+  max-width: 1150px;
+  margin: auto;
+  padding: 64px 32px;
+}
+header { position: sticky; top: 40px; }
+a { color: var(--accent); text-underline-offset: .22em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+a:hover { text-decoration-thickness: 2px; }
+.site-name { color: var(--ink); font-size: 21px; font-weight: 750; text-decoration: none; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.profile-links, .section-nav { display: grid; justify-items: start; gap: 8px; font-size: 14px; }
+.profile-links { margin-top: 16px; }
+.section-nav { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+header nav a { text-decoration: none; }
+header nav a:hover { text-decoration: underline; }
+.content { min-width: 0; }
+section { padding-bottom: 28px; margin-bottom: 30px; border-bottom: 1px solid var(--line); }
+section:last-of-type { border-bottom: 0; margin-bottom: 0; }
+.hero {
+  padding: clamp(24px, 5vw, 48px);
+  background: var(--hero);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 16px;
+  margin-bottom: 40px;
+}
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(36px, 7vw, 62px); line-height: 1.05; letter-spacing: -.055em; }
+.hero-role { margin-top: 12px; color: var(--accent); font-size: clamp(18px, 3vw, 24px); font-weight: 700; }
+.hero-summary { max-width: 56ch; margin-top: 14px; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 24px; font-weight: 650; }
+.primary-action { padding: 9px 15px; border-radius: 8px; background: var(--accent); color: var(--button-text); text-decoration: none; }
+.primary-action:hover { text-decoration: underline; }
+h2 { font-size: clamp(23px, 4vw, 31px); line-height: 1.2; letter-spacing: -.035em; margin-bottom: 18px; }
+h3 { font-size: 18px; line-height: 1.4; margin-top: 21px; }
+h3:first-of-type { margin-top: 0; }
+section p:not(.hero-role):not(.hero-summary) { margin-top: 7px; max-width: 68ch; }
+ul { margin: 8px 0 0; padding-left: 22px; }
+li + li { margin-top: 6px; }
+li::marker { color: var(--accent); }
+.entries { list-style: none; padding: 0; }
+.entries > li { margin: 0; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.entries > li + li { margin-top: 10px; }
+.industry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.industry-grid > li + li { margin-top: 0; }
+.industry-grid > li:last-child { grid-column: 1 / -1; grid-row: 1; }
+time, .muted { display: inline-block; color: var(--muted); font-size: 13px; font-weight: 500; letter-spacing: normal; }
+em, footer { color: var(--muted); }
+footer { padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; }
+@media (max-width: 760px) {
+  main { display: block; padding: 24px 18px 40px; }
+  header { position: static; margin-bottom: 24px; }
+  .profile-links, .section-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .section-nav { margin-top: 14px; padding-top: 12px; }
+}
+@media (max-width: 480px) {
+  .industry-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #111b22;
+    --surface: #182630;
+    --ink: #e8f2f5;
+    --muted: #acc0cb;
+    --line: #344954;
+    --accent: #9bded8;
+    --hero: #193538;
+    --button-text: #142b38;
+  }
+}
 </style>
 </head>
-<body><main>
+<body><main id="top">
 <header>
-<h1>Sangmyeong Lee</h1>
-<p class="intro">AI Engineer in Manufacturing · AI-Native Builder</p>
+<a class="site-name" href="#top">Sangmyeong Lee</a>
 <nav class="links profile-links" aria-label="External profiles and portfolio">
 <a href="https://github.com/sngmng6506">GitHub</a>
 <a href="https://lifes-ng.tistory.com/">Research Notes</a>
@@ -33,15 +115,28 @@ ul{padding-left:17px;margin:6px 0 12px}li{padding-left:2px;margin:3px 0}li::mark
 <a href="mailto:sngmng6506@gmail.com">Email</a>
 <a href="https://www.linkedin.com/in/sangmyeong-lee-a6a202268/">LinkedIn</a>
 </nav>
-<nav class="section-nav" aria-label="Page sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#other">Other</a></nav>
+<nav class="section-nav" aria-label="Page sections"><a href="#industry">Industry Work</a><a href="#projects">Side Projects</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#other">Other</a></nav>
 </header>
 <div class="content">
-<section><h2>Now</h2><p>AI Engineer at <a href="https://m.hanwhamomentum.com/">Hanwha Momentum</a>.</p></section>
+<section class="hero" aria-labelledby="profile-title">
+<h1 id="profile-title">Sangmyeong Lee</h1>
+<p class="hero-role">AI Engineer in Manufacturing</p>
+<p class="hero-summary">I develop computer vision systems for battery manufacturing equipment at <a href="https://m.hanwhamomentum.com/">Hanwha Momentum</a>. My research focuses on explainable AI, and I build software for music, finance, and housing.</p>
+<div class="hero-actions">
+<a class="primary-action" href="#industry">View Industry Work</a>
+<a href="https://github.com/sngmng6506/sngmng6506/blob/main/portfolio_260808.pdf">Portfolio PDF</a>
+</div>
+</section>
+<section id="industry"><h2>Industry Projects</h2><ul class="entries industry-grid">
+<li><strong>Vision-based Defect Detection PoC</strong> <span class="muted">(2025)</span><br>Trained and evaluated YOLO- and DETR-based models for industrial defect detection.</li>
+<li><strong>LLM-based Chatbot PoC</strong> <span class="muted">(Industry–Academia Project, 2025)</span><br>Implemented and compared RAG, TAG, and fine-tuning approaches for an industrial chatbot.</li>
+<li><strong>Vision-based Measurement and Alignment System</strong> <span class="muted">(2026 – Present)</span><br>Developing vision-based measurement (µm) and alignment control algorithms for battery manufacturing equipment.</li>
+</ul></section>
 <section id="projects"><h2>Side Projects &amp; Competitions</h2>
 <h3>Caffeine Flow <span class="muted">(2026.04 – Present)</span></h3>
 <ul><li>Developed a café music request platform with LLM-powered filtering tailored to each café’s policies.</li><li>Currently participating in the <a href="https://www.modoo.or.kr/member/%ED%95%98%EC%9D%B42">모두의 창업</a> startup support program to further develop and commercialize the platform.</li><li>Authored a paper on representative audio segment selection for music tagging with audio language models, accepted for poster presentation at the 2026 KIIT Fall Conference.</li></ul>
 </section>
-<section><h2>Slop Websites <span class="muted">(3/10)</span></h2>
+<section class="personal-projects"><h2>Slop Websites <span class="muted">(3/10)</span></h2>
 <h3><a href="https://stock-peek.com/">Stock Peek</a> <span class="muted">(2026.05, running)</span></h3><p>Built a Windows desktop widget that shows your watchlist quotes when you move the cursor to the screen edge.</p>
 <h3><a href="https://coin-peek.com/">Coin Peek</a> <span class="muted">(2026.10, running)</span></h3><p>After Stock Peek started getting visitors, built a crypto version for Windows and Mac that shows Upbit and Binance prices when you move the cursor to the screen edge.</p>
 <h3><a href="https://rent-or-buy-kr.app/">Rent or Buy</a> <span class="muted">(2026.10, running)</span></h3><p>Built a web calculator that shows whether buying, jeonse, or monthly rent leaves you with more money in Korea.</p>
@@ -51,11 +146,6 @@ ul{padding-left:17px;margin:6px 0 12px}li{padding-left:2px;margin:3px 0}li::mark
 <h3>Hanyang University – AI Graduate School</h3><p><strong>M.S. in Artificial Intelligence</strong> <span class="muted">(2023.03 – 2025.02)</span><br>Affiliation: <a href="https://dilab.hanyang.ac.kr/">DI Lab (Data Intelligence Lab)</a></p><p><strong>Research Focus</strong></p><ul><li>Explainable AI (XAI), tabular and time-series data</li><li>Model multiplicity and its implications for explainability<ul><li>I study why multiple high-performing models can lead to different explanations, often referred to as the Rashomon effect.</li></ul></li></ul>
 <h3>The Catholic University of Korea – Department of Physics</h3><p><strong>B.S. in Physics</strong> <span class="muted">(2016.03 – 2023.02)</span></p><ul><li>Major GPA: 4.14/4.5</li></ul><p><strong>Undergraduate Research Experience</strong></p><ul><li>Undergraduate researcher at <a href="https://nslab-cuk.github.io/">Network &amp; Systems Lab (NSLab)</a> (2022)</li><li>Participated in research on medical knowledge graph representation learning<ul><li><a href="https://arxiv.org/abs/2309.03219">Companion Animal Disease Diagnostics Based on Literal-Aware Medical Knowledge Graph Representation Learning</a></li></ul></li></ul>
 </section>
-<section><h2>Industry Projects</h2><ul class="entries">
-<li><strong>Vision-based Defect Detection PoC</strong> <span class="muted">(2025)</span><br>Trained and evaluated YOLO- and DETR-based models for industrial defect detection.</li>
-<li><strong>LLM-based Chatbot PoC</strong> <span class="muted">(Industry–Academia Project, 2025)</span><br>Implemented and compared RAG, TAG, and fine-tuning approaches for an industrial chatbot.</li>
-<li><strong>Vision-based Measurement and Alignment System</strong> <span class="muted">(2026 – Present)</span><br>Developing vision-based measurement (µm) and alignment control algorithms for battery manufacturing equipment.</li>
-</ul></section>
 <section><h2>Graduate School Projects</h2><ul class="entries">
 <li><strong>National Security Research Institute (NSR)</strong> — Research Lead <span class="muted">(2023.04 – 2023.09)</span><br>Analyzed the relationship between training data information content and time-series anomaly detection performance.</li>
 <li><strong>Samsung Electronics</strong> — Research Engineer <span class="muted">(2023.10 – 2024.04)</span><br>Developed explainable AI models for semiconductor process data analysis with uncertainty-aware interpretations.</li>
