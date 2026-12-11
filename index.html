@@ -279,18 +279,41 @@ main section > ul:not(.entries):not(.tech-list),
   bottom: auto;
 }
 .st-when .muted { font-size: inherit; }
-.st-meter {
-  display: block;
-  height: 3px;
-  margin-top: 5px;
+.st-duration {
+  position: absolute;
+  z-index: 1;
+  height: 5px;
   border-radius: 999px;
   background: var(--k);
+  box-shadow: 0 0 0 2px var(--paper);
 }
-.st-meter.is-approx {
-  background: repeating-linear-gradient(to right, var(--k) 0 4px, transparent 4px 7px);
+.st-duration::before,
+.st-duration::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border: 2px solid var(--k);
+  border-radius: 50%;
+  background: var(--paper);
+  transform: translateY(-50%);
 }
-.st-meter.is-ongoing {
-  background: linear-gradient(to right, var(--k) 0 68%, color-mix(in srgb, var(--k) 12%, transparent));
+.st-duration::before { left: -1px; }
+.st-duration::after { right: -1px; }
+.st-duration.is-approx {
+  background: repeating-linear-gradient(to right, var(--k) 0 5px, transparent 5px 9px);
+}
+.st-duration.is-ongoing {
+  background: linear-gradient(to right, var(--k) 0 72%, color-mix(in srgb, var(--k) 10%, transparent));
+}
+.st-duration.is-ongoing::after {
+  border-width: 0 0 2px 2px;
+  border-radius: 0;
+  width: 8px;
+  height: 8px;
+  transform: translateY(-50%) rotate(-135deg);
+  background: transparent;
 }
 .st-kind { white-space: nowrap; }
 .st-year, .st-end {
@@ -520,15 +543,6 @@ body { transition: background-color .2s, color .2s; }
     when.append(entry.dates);
     if (entry.duration) when.append(` \u00b7 ${entry.duration}`);
     card.append(kind, link, when);
-    if (!entry.point) {
-      const meter = make('span', 'st-meter');
-      meter.setAttribute('aria-hidden', 'true');
-      meter.classList.toggle('is-ongoing', entry.ongoing);
-      meter.classList.toggle('is-approx', entry.approx);
-      const months = Math.max(1, (entry.e - entry.s) / (365.25 / 12 * 864e5));
-      meter.style.width = `${Math.min(64, 18 + months * 1.5)}px`;
-      card.append(meter);
-    }
     link.addEventListener('pointerdown', event => {
       if (event.pointerType !== 'touch') return;
       card.classList.toggle('is-open');
@@ -625,6 +639,17 @@ body { transition: background-color .2s, color .2s; }
     stem.style.top = `${entry.side === 'above' ? step.y - STEM : step.y + 6}px`;
     stem.style.height = `${STEM - 6}px`;
     track.append(node, stem);
+    if (!entry.point) {
+      const duration = make('span', 'st-duration', entry.group);
+      duration.setAttribute('aria-hidden', 'true');
+      duration.classList.toggle('is-ongoing', entry.ongoing);
+      duration.classList.toggle('is-approx', entry.approx);
+      const months = Math.max(1, (entry.e - entry.s) / (365.25 / 12 * 864e5));
+      duration.style.left = `${entry.x}px`;
+      duration.style.top = `${step.y + (entry.side === 'above' ? -10 : 6)}px`;
+      duration.style.width = `${Math.min(220, Math.max(24, months * 3))}px`;
+      track.append(duration);
+    }
     entry.card.classList.add(entry.side);
     entry.card.style.left = `${entry.box.l}px`;
     entry.card.style.top = `${entry.box.t + shift}px`;
