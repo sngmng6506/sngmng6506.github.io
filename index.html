@@ -72,7 +72,7 @@ footer { margin-top: 16px; color: var(--muted); font-size: .8125rem; }
   }
 }
 main { position: relative; }
-.site-pages { margin-bottom: 20px; font-size: .875rem; }
+.site-pages { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 20px; font-size: .875rem; }
 .site-pages a {
   display: inline-block;
   padding: 4px 10px;
@@ -80,13 +80,13 @@ main { position: relative; }
 }
 .site-pages a:hover { border-color: var(--link); }
 @media (min-width: 72rem) {
-  .site-pages { position: absolute; top: clamp(32px, 8vw, 92px); right: calc(100% + 12px); white-space: nowrap; }
+  .site-pages { flex-direction: column; align-items: flex-start; position: absolute; top: clamp(32px, 8vw, 92px); right: calc(100% + 12px); white-space: nowrap; }
 }
 </style>
 </head>
 <body>
 <main>
-<nav class="site-pages" aria-label="Site pages"><a href="./slop-websites.html">Slop Websites</a></nav>
+<nav class="site-pages" aria-label="Site pages"><a href="./slop-websites.html">Slop Websites</a><a href="./attempts.html">Attempts</a></nav>
 <header>
 <h1>Sangmyeong Lee</h1>
 <p class="role">AI Engineer at Hanwha Momentum</p>
@@ -140,7 +140,6 @@ main { position: relative; }
 <section id="other"><h2>Certifications</h2><ul><li>ADsP — 2025.05.17</li><li>PCCP Lv.2 — 2026.05.14</li></ul></section>
 <section><h2>Tech Stack</h2><p><strong>Core Stack:</strong> Python, FastAPI, PyTorch</p><p><strong>Experienced:</strong> JavaScript, C++, Node.js, NestJS</p></section>
 <section><h2>Study &amp; Community</h2><p>Organizer of an IT &amp; AI study group (weekly, every Saturday) since 2026.01. <a href="https://www.somoim.co.kr/eb377bbe-e53f-46c2-a0a3-89b7dd98667c1">Study group</a></p></section>
-<section><h2>Attempts</h2><h3>SK hynix AI Hackathon <span class="muted">(2026.10)</span></h3><ul><li><strong>Result:</strong> Passed the first preliminary round, but was eliminated in the second.</li><li><strong>Takeaway:</strong> After submission, AI-generated questions revealed gaps in my understanding of the technical concepts behind my implementation.</li></ul></section>
 <section><h2>Contact</h2><div class="links"><a href="mailto:sngmng6506@gmail.com">Email</a><a href="https://www.linkedin.com/in/sangmyeong-lee-a6a202268/">LinkedIn</a><a href="https://github.com/sngmng6506">GitHub</a></div></section>
 <footer>Sangmyeong Lee</footer>
 </main>
