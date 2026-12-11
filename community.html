@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Study &amp; Community · Sangmyeong Lee">
 <title>Study &amp; Community · Sangmyeong Lee</title>
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
 <style>
 :root {
   color-scheme: light;
@@ -53,15 +54,13 @@ footer { margin-top: 42px; color: var(--muted); font-size: .8125rem; }
 @media (max-width: 480px) {
   section { padding-top: 27px; }
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --paper: #1b211e;
-    --ink: #ecf0e9;
-    --muted: #b5c1b6;
-    --rule: #3c4840;
-    --link: #a9d1bb;
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1b211e;
+  --ink: #ecf0e9;
+  --muted: #b5c1b6;
+  --rule: #3c4840;
+  --link: #a9d1bb;
 }
 .site-layout {
   width: min(100% - 40px, 42rem);
@@ -113,9 +112,32 @@ main { min-width: 0; }
   padding-inline-start: var(--indent, 1.25rem);
 }
 .entry-details { display: block; }
+.theme-toggle {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1 var(--font);
+  cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--link); color: var(--link); }
+.theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.theme-toggle::before { content: "\263E"; }
+:root[data-theme="dark"] .theme-toggle::before { content: "\2600"; }
+body { transition: background-color .2s, color .2s; }
 </style>
 </head>
 <body>
+<button class="theme-toggle" type="button" aria-label="Toggle dark mode" onclick="const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; localStorage.setItem('theme', t);"></button>
 <div class="site-layout">
 <nav class="site-pages" aria-label="Site pages">
 <div class="site-group">
