@@ -210,6 +210,22 @@ main section > ul:not(.entries):not(.tech-list),
 .st-track { position: relative; }
 .st-svg { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
 .st-svg .st-path { fill: none; stroke: var(--link); stroke-width: 2; stroke-linejoin: round; }
+.st-duration-path {
+  fill: none;
+  stroke: var(--k);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .92;
+}
+.st-duration-path.is-approx { stroke-dasharray: 5 5; }
+.st-duration-path.is-ongoing { stroke-dasharray: 8 3; }
+.st-card-connector {
+  fill: none;
+  stroke: var(--k, var(--rule));
+  stroke-width: 1;
+  opacity: .65;
+}
 .st-node {
   --k: var(--muted);
   position: absolute;
@@ -279,42 +295,6 @@ main section > ul:not(.entries):not(.tech-list),
   bottom: auto;
 }
 .st-when .muted { font-size: inherit; }
-.st-duration {
-  position: absolute;
-  z-index: 1;
-  height: 5px;
-  border-radius: 999px;
-  background: var(--k);
-  box-shadow: 0 0 0 2px var(--paper);
-}
-.st-duration::before,
-.st-duration::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 7px;
-  height: 7px;
-  border: 2px solid var(--k);
-  border-radius: 50%;
-  background: var(--paper);
-  transform: translateY(-50%);
-}
-.st-duration::before { left: -1px; }
-.st-duration::after { right: -1px; }
-.st-duration.is-approx {
-  background: repeating-linear-gradient(to right, var(--k) 0 5px, transparent 5px 9px);
-}
-.st-duration.is-ongoing {
-  background: linear-gradient(to right, var(--k) 0 72%, color-mix(in srgb, var(--k) 10%, transparent));
-}
-.st-duration.is-ongoing::after {
-  border-width: 0 0 2px 2px;
-  border-radius: 0;
-  width: 8px;
-  height: 8px;
-  transform: translateY(-50%) rotate(-135deg);
-  background: transparent;
-}
 .st-kind { white-space: nowrap; }
 .st-year, .st-end {
   position: absolute;
@@ -593,6 +573,8 @@ body { transition: background-color .2s, color .2s; }
       x += MIN_GAP;
     });
     step.end = Math.max(lastX + 30, aboveRight + 10);
+    step.axisStart = pillLeft;
+    step.axisEnd = step.end;
     riser = step.end;
     x = Math.max(x, riser + 30);
   });
@@ -626,30 +608,64 @@ body { transition: background-color .2s, color .2s; }
   svg.append(path);
   track.prepend(svg);
 
-  steps.forEach(step => step.items.forEach(entry => {
-    const node = make('span', 'st-node', entry.group);
-    node.classList.toggle('is-ongoing', entry.ongoing);
-    node.classList.toggle('is-point', entry.point);
-    node.classList.toggle('is-approx', entry.approx);
-    node.setAttribute('aria-hidden', 'true');
-    node.style.left = `${entry.x}px`;
-    node.style.top = `${step.y}px`;
-    const stem = make('span', 'st-stem', entry.group);
-    stem.style.left = `${entry.x}px`;
-    stem.style.top = `${entry.side === 'above' ? step.y - STEM : step.y + 6}px`;
-    stem.style.height = `${STEM - 6}px`;
-    track.append(node, stem);
+  const pointFor = timestamp => {
+    const date = new Date(timestamp);
+    const year = date.getUTCFullYear();
+    const stepIndex = steps.findIndex(step => step.year === year);
+    const resolvedIndex = stepIndex >= 0 ? stepIndex : steps.length - 1;
+    const step = steps[resolvedIndex];
+    const yearStart = Date.UTC(year, 0, 1);
+    const yearEnd = Date.UTC(year + 1, 0, 1);
+    const progress = Math.max(0, Math.min(1, (timestamp - yearStart) / (yearEnd - yearStart)));
+    return {
+      x: step.axisStart + progress * (step.axisEnd - step.axisStart),
+      y: step.y,
+      stepIndex: resolvedIndex,
+    };
+  };
+  const durationPathFor = entry => {
+    const start = pointFor(entry.s);
+    const end = pointFor(entry.e);
+    let value = `M ${start.x} ${start.y}`;
+    for (let i = start.stepIndex + 1; i <= end.stepIndex; i++) {
+      value += ` H ${steps[i - 1].axisEnd} V ${steps[i].y}`;
+    }
+    return `${value} H ${end.x}`;
+  };
+  entries.forEach(entry => {
+    entry.anchor = pointFor(entry.s);
     if (!entry.point) {
-      const duration = make('span', 'st-duration', entry.group);
-      duration.setAttribute('aria-hidden', 'true');
+      const duration = document.createElementNS(ns, 'path');
+      duration.setAttribute('class', 'st-duration-path');
+      duration.dataset.group = entry.group;
       duration.classList.toggle('is-ongoing', entry.ongoing);
       duration.classList.toggle('is-approx', entry.approx);
-      const months = Math.max(1, (entry.e - entry.s) / (365.25 / 12 * 864e5));
-      duration.style.left = `${entry.x}px`;
-      duration.style.top = `${step.y + (entry.side === 'above' ? -10 : 6)}px`;
-      duration.style.width = `${Math.min(220, Math.max(24, months * 3))}px`;
-      track.append(duration);
+      duration.setAttribute('d', durationPathFor(entry));
+      svg.append(duration);
     }
+  });
+
+  const nodes = new Set();
+  steps.forEach(step => step.items.forEach(entry => {
+    const key = `${Math.round(entry.anchor.x)}:${Math.round(entry.anchor.y)}`;
+    if (!nodes.has(key)) {
+      const node = make('span', 'st-node', entry.group);
+      node.classList.toggle('is-ongoing', entry.ongoing);
+      node.classList.toggle('is-point', entry.point);
+      node.classList.toggle('is-approx', entry.approx);
+      node.setAttribute('aria-hidden', 'true');
+      node.style.left = `${entry.anchor.x}px`;
+      node.style.top = `${entry.anchor.y}px`;
+      track.append(node);
+      nodes.add(key);
+    }
+    const connector = document.createElementNS(ns, 'path');
+    connector.setAttribute('class', 'st-card-connector');
+    connector.dataset.group = entry.group;
+    const cardX = entry.box.l + entry.w / 2;
+    const cardY = entry.side === 'above' ? entry.box.b + shift : entry.box.t + shift;
+    connector.setAttribute('d', `M ${entry.anchor.x} ${entry.anchor.y} L ${cardX} ${cardY}`);
+    svg.append(connector);
     entry.card.classList.add(entry.side);
     entry.card.style.left = `${entry.box.l}px`;
     entry.card.style.top = `${entry.box.t + shift}px`;
