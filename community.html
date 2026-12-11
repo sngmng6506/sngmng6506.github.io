@@ -68,12 +68,31 @@ footer { margin-top: 16px; color: var(--muted); font-size: .8125rem; }
     --link: #a9d1bb;
   }
 }
+main { position: relative; }
+.site-pages { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 20px; font-size: .875rem; }
+.site-pages a {
+  display: inline-block;
+  padding: 4px 10px;
+  border-left: 2px solid var(--rule);
+}
+.site-pages a:hover { border-color: var(--link); }
+@media (min-width: 76rem) {
+  .site-pages { flex-direction: column; align-items: flex-start; position: absolute; top: clamp(32px, 8vw, 92px); right: calc(100% + 12px); white-space: nowrap; }
+}
+.site-pages a[aria-current="page"] { border-color: var(--link); font-weight: 700; }
 </style>
 </head>
 <body>
 <main>
+<nav class="site-pages" aria-label="Site pages">
+<a href="./">Home</a>
+<a href="./education.html">Education &amp; Research</a>
+<a href="./slop-websites.html">Slop Websites</a>
+<a href="./certifications.html">Certifications</a>
+<a href="./community.html" aria-current="page">Study &amp; Community</a>
+<a href="./attempts.html">Attempts</a>
+</nav>
 <header>
-<nav class="links" aria-label="Site navigation"><a href="./">← Home</a></nav>
 <h1 style="margin-top: 16px">Study &amp; Community</h1>
 </header>
 <section aria-label="Study &amp; Community"><p>Organizer of an IT &amp; AI study group (weekly, every Saturday) since 2026.01. <a href="https://www.somoim.co.kr/eb377bbe-e53f-46c2-a0a3-89b7dd98667c1">Study group</a></p></section>
