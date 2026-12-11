@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Certifications · Sangmyeong Lee">
+<title>Certifications · Sangmyeong Lee</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #fbfaf7;
+  --ink: #252824;
+  --muted: #555b53;
+  --rule: #d8dcd3;
+  --link: #315e4d;
+  --serif: Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.7 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+main { max-width: 48rem; margin-inline: auto; padding: clamp(32px, 8vw, 92px) 24px 56px; }
+header, section { border-bottom: 1px solid var(--rule); }
+header { padding-bottom: 25px; }
+section { padding-block: 31px; }
+h1, h2 { font-family: var(--serif); line-height: 1.15; font-weight: 400; }
+h1 { font-size: clamp(2.6rem, 8vw, 4.25rem); margin: 0; letter-spacing: -.045em; }
+h2 { font-size: clamp(1.65rem, 4vw, 2rem); margin: 0 0 15px; letter-spacing: -.025em; }
+h3 { font-size: 1rem; line-height: 1.5; margin: 22px 0 4px; }
+h3:first-of-type { margin-top: 0; }
+p { margin: 0; }
+p + p, ul + p { margin-top: 10px; }
+.role { margin-top: 8px; font-size: 1.05rem; color: var(--muted); }
+.about { margin-top: 18px; }
+a { color: var(--link); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+.links, .section-nav { display: flex; flex-wrap: wrap; gap: 6px 17px; font-size: .875rem; }
+.profile-links { margin-top: 17px; }
+.section-nav { margin-top: 20px; }
+.section-nav a { color: var(--ink); font-weight: 650; }
+ul { margin: 6px 0 0; padding-left: 20px; }
+li + li { margin-top: 6px; }
+.entries { list-style: none; padding: 0; }
+.entries > li + li { margin-top: 0; padding-top: 15px; border-top: 1px solid var(--rule); }
+.entries > li { padding-bottom: 15px; }
+.entries > li:last-child { padding-bottom: 0; }
+.publication-title { display: block; font-weight: 650; }
+.publication-meta { display: block; color: var(--muted); font-size: .875rem; }
+.muted, time { color: var(--muted); font-size: .875rem; font-weight: 400; }
+footer { margin-top: 16px; color: var(--muted); font-size: .8125rem; }
+@media (max-width: 480px) {
+  main { padding-inline: 20px; }
+  section { padding-block: 25px; }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #1b211e;
+    --ink: #ecf0e9;
+    --muted: #b5c1b6;
+    --rule: #3c4840;
+    --link: #a9d1bb;
+  }
+}
+main { position: relative; }
+.site-pages { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 20px; font-size: .875rem; }
+.site-pages a {
+  display: inline-block;
+  padding: 4px 10px;
+  border-left: 2px solid var(--rule);
+}
+.site-pages a:hover { border-color: var(--link); }
+@media (min-width: 76rem) {
+  .site-pages { flex-direction: column; align-items: flex-start; position: absolute; top: clamp(32px, 8vw, 92px); right: calc(100% + 12px); white-space: nowrap; }
+}
+.site-pages a[aria-current="page"] { border-color: var(--link); font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+<nav class="site-pages" aria-label="Site pages">
+<a href="./">Home</a>
+<a href="./education.html">Education &amp; Research</a>
+<a href="./slop-websites.html">Slop Websites</a>
+<a href="./certifications.html" aria-current="page">Certifications</a>
+<a href="./community.html">Study &amp; Community</a>
+<a href="./attempts.html">Attempts</a>
+</nav>
+<header>
+<h1 style="margin-top: 16px">Certifications</h1>
+</header>
+<section aria-label="Certifications"><ul><li>ADsP — 2025.05.17</li><li>PCCP Lv.2 — 2026.05.14</li></ul></section>
+<footer>Sangmyeong Lee</footer>
+</main>
+</body>
+</html>

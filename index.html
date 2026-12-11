@@ -6,25 +6,99 @@
 <meta name="description" content="Sangmyeong Lee — AI engineer in manufacturing and AI-native builder. Research, projects, publications and experience.">
 <title>Sangmyeong Lee</title>
 <style>
-:root{color-scheme:light;--paper:#fff;--ink:#20201e;--sub:#62625e;--line:#e8e8e5;--accent:#364e67}
-*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
-main{max-width:1040px;margin:0 auto;padding:90px 36px 72px;display:grid;grid-template-columns:230px minmax(0,1fr);column-gap:80px;align-items:start}
-header{position:sticky;top:56px;align-self:start}h1{font-size:26px;font-weight:650;line-height:1.15;letter-spacing:-.045em;margin:0 0 12px} .intro{color:var(--sub);font-size:14px;line-height:1.6;margin:0 0 23px;max-width:210px}
-a{color:inherit;text-decoration:none}a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}.profile-links{display:grid;justify-items:start;gap:7px}.profile-links a{color:var(--sub)}.profile-links a:hover{color:var(--ink)}
-.section-nav{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:13px;color:var(--sub)}
-.content{min-width:0}section{padding:0 0 28px;margin:0 0 28px;border-bottom:1px solid var(--line)}section:last-of-type{border-bottom:0;margin-bottom:0}h2{font-size:17px;font-weight:650;letter-spacing:-.025em;line-height:1.4;margin:0 0 16px}h3{font-size:15px;font-weight:620;line-height:1.55;margin:20px 0 4px}h3:first-of-type{margin-top:0}p{margin:5px 0 10px}p:last-child{margin-bottom:0}
-.content a{text-decoration:underline;text-decoration-color:#b9b9b4;text-underline-offset:3px;text-decoration-thickness:1px}.content a:hover{text-decoration-color:currentColor}
-ul{padding-left:17px;margin:6px 0 12px}li{padding-left:2px;margin:3px 0}li::marker{color:#aaa}li ul{margin-top:6px;margin-bottom:3px}ul:last-child{margin-bottom:0}.entries{list-style:none;padding:0}.entries>li{padding:0;margin:0 0 17px}.entries>li:last-child{margin-bottom:0}time,.muted{color:var(--sub);font-size:12px;font-weight:400;white-space:normal}strong{font-weight:620}em{color:var(--sub)}footer{font-size:12px;color:var(--sub);padding-top:12px;border-top:1px solid var(--line)}
-@media(min-width:801px){.content section:first-child{padding-top:2px}}
-@media(max-width:800px){main{display:block;max-width:680px;padding:48px 24px 48px}header{position:static;padding-bottom:26px;margin-bottom:30px;border-bottom:1px solid var(--line)}h1{font-size:29px}.intro{max-width:none;margin-bottom:15px}.profile-links{display:flex;gap:8px 16px}.section-nav{display:none}section{padding-bottom:23px;margin-bottom:23px}}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#191919;--ink:#e8e8e4;--sub:#aaa9a4;--line:#363633;--accent:#b0c6db}.content a{text-decoration-color:#777}}
+:root {
+  color-scheme: light;
+  --paper: #fbfaf7;
+  --ink: #252824;
+  --muted: #555b53;
+  --rule: #d8dcd3;
+  --link: #315e4d;
+  --serif: Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.7 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+main { max-width: 48rem; margin-inline: auto; padding: clamp(32px, 8vw, 92px) 24px 56px; }
+header, section { border-bottom: 1px solid var(--rule); }
+header { padding-bottom: 25px; }
+section { padding-block: 31px; }
+h1, h2 { font-family: var(--serif); line-height: 1.15; font-weight: 400; }
+h1 { font-size: clamp(2.6rem, 8vw, 4.25rem); margin: 0; letter-spacing: -.045em; }
+h2 { font-size: clamp(1.65rem, 4vw, 2rem); margin: 0 0 15px; letter-spacing: -.025em; }
+h3 { font-size: 1rem; line-height: 1.5; margin: 22px 0 4px; }
+h3:first-of-type { margin-top: 0; }
+p { margin: 0; }
+p + p, ul + p { margin-top: 10px; }
+.role { margin-top: 8px; font-size: 1.05rem; color: var(--muted); }
+.about { margin-top: 18px; }
+a { color: var(--link); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+.links, .section-nav { display: flex; flex-wrap: wrap; gap: 6px 17px; font-size: .875rem; }
+.profile-links { margin-top: 17px; }
+.section-nav { margin-top: 20px; }
+.section-nav a { color: var(--ink); font-weight: 650; }
+ul { margin: 6px 0 0; padding-left: 20px; }
+li + li { margin-top: 6px; }
+.entries { list-style: none; padding: 0; }
+.entries > li + li { margin-top: 0; padding-top: 15px; border-top: 1px solid var(--rule); }
+.entries > li { padding-bottom: 15px; }
+.entries > li:last-child { padding-bottom: 0; }
+.publication-title { display: block; font-weight: 650; }
+.publication-meta { display: block; color: var(--muted); font-size: .875rem; }
+.publication-details { padding-inline-start: 1rem; }
+.publication-details p { margin-top: 4px; }
+.publication-details ul { padding-inline-start: 1.25rem; }
+.muted, time { color: var(--muted); font-size: .875rem; font-weight: 400; }
+footer { margin-top: 16px; color: var(--muted); font-size: .8125rem; }
+@media (max-width: 480px) {
+  main { padding-inline: 20px; }
+  section { padding-block: 25px; }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #1b211e;
+    --ink: #ecf0e9;
+    --muted: #b5c1b6;
+    --rule: #3c4840;
+    --link: #a9d1bb;
+  }
+}
+main { position: relative; }
+.site-pages { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 20px; font-size: .875rem; }
+.site-pages a {
+  display: inline-block;
+  padding: 4px 10px;
+  border-left: 2px solid var(--rule);
+}
+.site-pages a:hover { border-color: var(--link); }
+@media (min-width: 76rem) {
+  .site-pages { flex-direction: column; align-items: flex-start; position: absolute; top: clamp(32px, 8vw, 92px); right: calc(100% + 12px); white-space: nowrap; }
+}
+.site-pages a[aria-current="page"] { border-color: var(--link); font-weight: 700; }
 </style>
 </head>
-<body><main>
+<body>
+<main>
+<nav class="site-pages" aria-label="Site pages">
+<a href="./" aria-current="page">Home</a>
+<a href="./education.html">Education &amp; Research</a>
+<a href="./slop-websites.html">Slop Websites</a>
+<a href="./certifications.html">Certifications</a>
+<a href="./community.html">Study &amp; Community</a>
+<a href="./attempts.html">Attempts</a>
+</nav>
 <header>
 <h1>Sangmyeong Lee</h1>
-<p class="intro">AI Engineer in Manufacturing · AI-Native Builder</p>
+<p class="role">AI Engineer at Hanwha Momentum</p>
+<p class="about">I develop vision-based measurement and alignment systems for battery manufacturing equipment at <a href="https://m.hanwhamomentum.com/">Hanwha Momentum</a>.</p>
 <nav class="links profile-links" aria-label="External profiles and portfolio">
 <a href="https://github.com/sngmng6506">GitHub</a>
 <a href="https://lifes-ng.tistory.com/">Research Notes</a>
@@ -33,45 +107,38 @@ ul{padding-left:17px;margin:6px 0 12px}li{padding-left:2px;margin:3px 0}li::mark
 <a href="mailto:sngmng6506@gmail.com">Email</a>
 <a href="https://www.linkedin.com/in/sangmyeong-lee-a6a202268/">LinkedIn</a>
 </nav>
-<nav class="section-nav" aria-label="Page sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#other">Other</a></nav>
+<nav class="section-nav" aria-label="Page sections">
+<a href="#research">Research</a>
+<a href="#experience">Experience</a>
+<a href="#publications">Publications</a>
+<a href="#projects">Projects</a>
+</nav>
 </header>
-<div class="content">
-<section><h2>Now</h2><p>AI Engineer at <a href="https://m.hanwhamomentum.com/">Hanwha Momentum</a>.</p></section>
-<section id="projects"><h2>Side Projects &amp; Competitions</h2>
-<h3>Caffeine Flow <span class="muted">(2026.04 – Present)</span></h3>
-<ul><li>Developed a café music request platform with LLM-powered filtering tailored to each café’s policies.</li><li>Currently participating in the <a href="https://www.modoo.or.kr/member/%ED%95%98%EC%9D%B42">모두의 창업</a> startup support program to further develop and commercialize the platform.</li><li>Authored a paper on representative audio segment selection for music tagging with audio language models, accepted for poster presentation at the 2026 KIIT Fall Conference.</li></ul>
-</section>
-<section><h2>Slop Websites <span class="muted">(3/10)</span></h2>
-<h3><a href="https://stock-peek.com/">Stock Peek</a> <span class="muted">(2026.05, running)</span></h3><p>Built a Windows desktop widget that shows your watchlist quotes when you move the cursor to the screen edge.</p>
-<h3><a href="https://coin-peek.com/">Coin Peek</a> <span class="muted">(2026.10, running)</span></h3><p>After Stock Peek started getting visitors, built a crypto version for Windows and Mac that shows Upbit and Binance prices when you move the cursor to the screen edge.</p>
-<h3><a href="https://rent-or-buy-kr.app/">Rent or Buy</a> <span class="muted">(2026.10, running)</span></h3><p>Built a web calculator that shows whether buying, jeonse, or monthly rent leaves you with more money in Korea.</p>
+<section id="research">
+<h2>Research Interests</h2>
+<p>I study how to make explanations for tabular and time-series models more reliable. I’m interested in the Rashomon effect, where models with similar predictive performance can give different explanations, and in methods for stable feature selection.</p>
 </section>
 <section id="experience"><h2>Experience</h2>
 <h3>Hanwha Momentum</h3><p><strong>AI Engineer</strong> <span class="muted">(2024.12 – Present)</span></p><ul><li>Developing AI solutions for battery manufacturing equipment.</li></ul>
-<h3>Hanyang University – AI Graduate School</h3><p><strong>M.S. in Artificial Intelligence</strong> <span class="muted">(2023.03 – 2025.02)</span><br>Affiliation: <a href="https://dilab.hanyang.ac.kr/">DI Lab (Data Intelligence Lab)</a></p><p><strong>Research Focus</strong></p><ul><li>Explainable AI (XAI), tabular and time-series data</li><li>Model multiplicity and its implications for explainability<ul><li>I study why multiple high-performing models can lead to different explanations, often referred to as the Rashomon effect.</li></ul></li></ul>
-<h3>The Catholic University of Korea – Department of Physics</h3><p><strong>B.S. in Physics</strong> <span class="muted">(2016.03 – 2023.02)</span></p><ul><li>Major GPA: 4.14/4.5</li></ul><p><strong>Undergraduate Research Experience</strong></p><ul><li>Undergraduate researcher at <a href="https://nslab-cuk.github.io/">Network &amp; Systems Lab (NSLab)</a> (2022)</li><li>Participated in research on medical knowledge graph representation learning<ul><li><a href="https://arxiv.org/abs/2309.03219">Companion Animal Disease Diagnostics Based on Literal-Aware Medical Knowledge Graph Representation Learning</a></li></ul></li></ul>
+</section>
+<section id="publications"><h2>Publications</h2><ul class="entries">
+<li><span class="publication-title"><a href="https://arxiv.org/pdf/2309.03219">Companion Animal Disease Diagnostics Based on Literal-Aware Medical Knowledge Graph Representation Learning</a> (Co-author)</span><div class="publication-details"><span class="publication-meta"><em>IEEE Access</em>, 2023</span><p>Medical knowledge graph representation learning for companion animal disease diagnosis.</p></div></li>
+<li><span class="publication-title"><strong>An XAI Model for Semiconductor Manufacturing Processes</strong> (Two poster papers)</span><div class="publication-details"><span class="publication-meta"><em>KISM 2023 (Korean International Semiconductor Conference on Manufacturing Technology)</em>, 2023.11 · <a href="https://kism.kr/2023/download/KISM2023_Program_20231103_Web.pdf">Program</a></span><ul><li><em>Based on Confidence Interval Visualization for the Impact of Process Parameters</em> (P1-042, <strong>First Author</strong>): Visualized confidence intervals of process parameter effects to support uncertainty-aware interpretation of semiconductor manufacturing data.</li><li><em>With Exploring Process Parameter Interactions based on Uncertainty</em> (P1-043, Co-author): Analyzed process parameter interactions using XAI and uncertainty quantification.</li></ul></div></li>
+<li><span class="publication-title"><a lang="ko" href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11862086">확률적 게이트를 통한 일반화 가법 모형의 안정적인 희소성 제약</a> (Stable Sparsity Constraint in Generalized Additive Models via Stochastic Gate) (<strong>First Author</strong>)</span><div class="publication-details"><span class="publication-meta"><em>KCC 2024</em></span><p>Proposed stable sparsity constraints for generalized additive models to improve interpretability for tabular data.</p></div></li>
+<li><span class="publication-title"><a lang="ko" href="https://lib.hanyang.ac.kr/search/i-discovery/23237461?type=biblios-list-view">희소한 일반화 가법 모형에서 신뢰할 수 있는 특징 선택을 위한 안정성 순위 기반 앙상블 기법</a> (A Stability Rank-Based Ensemble Approach towards Reliable Feature Selection in Sparse Generalized Additive Models) (<strong>First Author</strong>)</span><div class="publication-details"><span class="publication-meta"><em>Master's Thesis</em>, 2025</span><p>Robust variable selection and interpretability for tabular models.</p></div></li>
+<li><span class="publication-title"><strong lang="ko">오디오 언어모델의 음악 태깅을 위한 시간적 특성을 반영한 커널 기반 대표 구간 선택</strong> (Representative Segment Selection Using a Kernel Incorporating Temporal Features for Music Tagging with Audio Language Model)</span><div class="publication-details"><span class="publication-meta"><em>KIIT 2026 Fall Conference</em>, 2026.11 · <a href="https://ki-it.or.kr/conference/fallconf26/notice/article/1284">Program</a></span><p>Proposed a temporal-aware kernel-based representative segment selection method for music tagging using audio language models, developed in conjunction with a government-supported startup competition program.</p></div></li>
+</ul></section>
+<section id="projects"><h2>Side Projects &amp; Competitions</h2>
+<h3>Caffeine Flow <span class="muted">(2026.04 – Present)</span></h3>
+<ul><li>Developed a café music request platform with LLM-powered filtering tailored to each café’s policies.</li><li>Currently participating in the <a href="https://www.modoo.or.kr/member/%ED%95%98%EC%9D%B42">모두의 창업</a> startup support program to further develop and commercialize the platform.</li><li>Authored a paper on representative audio segment selection for music tagging with audio language models, accepted for poster presentation at the 2026 KIIT Fall Conference.</li></ul>
 </section>
 <section><h2>Industry Projects</h2><ul class="entries">
 <li><strong>Vision-based Defect Detection PoC</strong> <span class="muted">(2025)</span><br>Trained and evaluated YOLO- and DETR-based models for industrial defect detection.</li>
 <li><strong>LLM-based Chatbot PoC</strong> <span class="muted">(Industry–Academia Project, 2025)</span><br>Implemented and compared RAG, TAG, and fine-tuning approaches for an industrial chatbot.</li>
 <li><strong>Vision-based Measurement and Alignment System</strong> <span class="muted">(2026 – Present)</span><br>Developing vision-based measurement (µm) and alignment control algorithms for battery manufacturing equipment.</li>
 </ul></section>
-<section><h2>Graduate School Projects</h2><ul class="entries">
-<li><strong>National Security Research Institute (NSR)</strong> — Research Lead <span class="muted">(2023.04 – 2023.09)</span><br>Analyzed the relationship between training data information content and time-series anomaly detection performance.</li>
-<li><strong>Samsung Electronics</strong> — Research Engineer <span class="muted">(2023.10 – 2024.04)</span><br>Developed explainable AI models for semiconductor process data analysis with uncertainty-aware interpretations.</li>
-<li><strong>Hyundai Motor Company</strong> — Research Lead <span class="muted">(2024.03 – 2024.11)</span><br>Developed interpretable AI models for vehicle load prediction and prognostics.</li>
-</ul></section>
-<section id="publications"><h2>Publications</h2><ul class="entries">
-<li><a href="https://arxiv.org/pdf/2309.03219">Companion Animal Disease Diagnostics Based on Literal-Aware Medical Knowledge Graph Representation Learning</a> (Co-author)<br><em>IEEE Access</em>, 2023<br>Medical knowledge graph representation learning for companion animal disease diagnosis.</li>
-<li><strong>An XAI Model for Semiconductor Manufacturing Processes</strong> (Two poster papers)<br><em>KISM 2023 (Korean International Semiconductor Conference on Manufacturing Technology)</em>, 2023.11 · <a href="https://kism.kr/2023/download/KISM2023_Program_20231103_Web.pdf">Program</a><ul><li><em>Based on Confidence Interval Visualization for the Impact of Process Parameters</em> (P1-042, <strong>First Author</strong>): Visualized confidence intervals of process parameter effects to support uncertainty-aware interpretation of semiconductor manufacturing data.</li><li><em>With Exploring Process Parameter Interactions based on Uncertainty</em> (P1-043, Co-author): Analyzed process parameter interactions using XAI and uncertainty quantification.</li></ul></li>
-<li><a lang="ko" href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11862086">확률적 게이트를 통한 일반화 가법 모형의 안정적인 희소성 제약</a> (Stable Sparsity Constraint in Generalized Additive Models via Stochastic Gate) (<strong>First Author</strong>)<br><em>KCC 2024</em><br>Proposed stable sparsity constraints for generalized additive models to improve interpretability for tabular data.</li>
-<li><a lang="ko" href="https://lib.hanyang.ac.kr/search/i-discovery/23237461?type=biblios-list-view">희소한 일반화 가법 모형에서 신뢰할 수 있는 특징 선택을 위한 안정성 순위 기반 앙상블 기법</a> (A Stability Rank-Based Ensemble Approach towards Reliable Feature Selection in Sparse Generalized Additive Models) (<strong>First Author</strong>)<br><em>Master's Thesis</em>, 2025<br>Robust variable selection and interpretability for tabular models.</li>
-<li><strong lang="ko">오디오 언어모델의 음악 태깅을 위한 시간적 특성을 반영한 커널 기반 대표 구간 선택</strong> (Representative Segment Selection Using a Kernel Incorporating Temporal Features for Music Tagging with Audio Language Model)<br><em>KIIT 2026 Fall Conference</em>, 2026.11 · <a href="https://ki-it.or.kr/conference/fallconf26/notice/article/1284">Program</a><br>Proposed a temporal-aware kernel-based representative segment selection method for music tagging using audio language models, developed in conjunction with a government-supported startup competition program.</li>
-</ul></section>
-<section id="other"><h2>Certifications</h2><ul><li>ADsP — 2025.05.17</li><li>PCCP Lv.2 — 2026.05.14</li></ul></section>
 <section><h2>Tech Stack</h2><p><strong>Core Stack:</strong> Python, FastAPI, PyTorch</p><p><strong>Experienced:</strong> JavaScript, C++, Node.js, NestJS</p></section>
-<section><h2>Study &amp; Community</h2><p>Organizer of an IT &amp; AI study group (weekly, every Saturday) since 2026.01. <a href="https://www.somoim.co.kr/eb377bbe-e53f-46c2-a0a3-89b7dd98667c1">Study group</a></p></section>
-<section><h2>Attempts</h2><h3>SK hynix AI Hackathon <span class="muted">(2026.10)</span></h3><ul><li><strong>Result:</strong> Passed the first preliminary round, but was eliminated in the second.</li><li><strong>Takeaway:</strong> After submission, AI-generated questions revealed gaps in my understanding of the technical concepts behind my implementation.</li></ul></section>
-<section><h2>Contact</h2><div class="links"><a href="mailto:sngmng6506@gmail.com">Email</a><a href="https://www.linkedin.com/in/sangmyeong-lee-a6a202268/">LinkedIn</a><a href="https://github.com/sngmng6506">GitHub</a></div></section>
 <footer>Sangmyeong Lee</footer>
-</div></main></body></html>
+</main>
+</body>
+</html>
