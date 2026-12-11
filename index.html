@@ -178,139 +178,25 @@ main section > ul:not(.entries):not(.tech-list),
 :root[data-theme="dark"] .st [data-group="build"] { --k: #e5b07a; }
 :root[data-theme="dark"] .st [data-group="competition"] { --k: #f08aa5; }
 :root[data-theme="dark"] .st [data-group="other"] { --k: #b9c0b5; }
-.st-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
-.st-hint { margin: 0 0 12px; color: var(--muted); font-size: .75rem; }
-.st-range { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
-.st-legend { display: flex; flex: 1; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: .75rem; }
-.st-legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 50%; background: var(--k); vertical-align: -1px; }
-.st-nav { display: flex; gap: 6px; }
-.st-nav[hidden] { display: none; }
-.st-nav button {
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: var(--paper);
-  color: var(--ink);
-  font: 1.125rem/1 var(--font);
-  cursor: pointer;
+.st { container-type: inline-size; }
+.st-period { color: var(--muted); font-size: .8125rem; margin-bottom: 12px; }
+.st-axis, .st-row { display: grid; grid-template-columns: minmax(9rem, 32%) minmax(0, 1fr); gap: 12px; align-items: center; }
+.st-years { grid-column: 2; position: relative; height: 22px; color: var(--muted); font-size: .75rem; }
+.st-years span { position: absolute; white-space: nowrap; }
+.st-group { border-top: 1px solid var(--rule); padding: 8px 0; }
+.st-group h3 { margin: 0 0 3px; color: var(--muted); font-size: .8125rem; }
+.st-row, .st-mobile a { color: var(--ink); text-decoration: none; font-size: .875rem; line-height: 1.35; padding-block: 4px; }
+.st a:hover { text-decoration: underline; color: var(--link); }
+.st-plot { position: relative; height: 19px; background: repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px var(--year-width)); }
+.st-mark { position: absolute; top: 6px; height: 7px; min-width: 3px; border-radius: 5px; background: var(--k, var(--link)); }
+.st-point { width: 8px; height: 8px; border-radius: 50%; }
+.st-mobile { display: none; }
+.st-mobile a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; min-height: 44px; }
+.st-date { color: var(--muted); font-size: .75rem; }
+@container (max-width: 470px) {
+  .st-desktop { display: none; }
+  .st-mobile { display: block; }
 }
-.st-nav button:hover { border-color: var(--link); color: var(--link); }
-.st-nav button:disabled { opacity: .35; cursor: default; }
-.st-scroll {
-  overflow-x: auto;
-  overflow-y: hidden;
-  cursor: grab;
-  scrollbar-width: thin;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent);
-  mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent);
-}
-.st-scroll.is-dragging { cursor: grabbing; user-select: none; }
-.st-track { position: relative; }
-.st-svg { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
-.st-svg .st-path { fill: none; stroke: var(--link); stroke-width: 2; stroke-linejoin: round; }
-.st-duration-path {
-  fill: none;
-  stroke: var(--k);
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: .92;
-}
-.st-duration-path.is-approx { stroke-dasharray: 5 5; }
-.st-duration-path.is-ongoing { stroke-dasharray: 8 3; }
-.st-card-connector {
-  fill: none;
-  stroke: var(--k, var(--rule));
-  stroke-width: 1;
-  opacity: .65;
-}
-.st-node {
-  --k: var(--muted);
-  position: absolute;
-  z-index: 2;
-  width: 12px;
-  height: 12px;
-  margin: -6px 0 0 -6px;
-  border: 2px solid var(--k);
-  border-radius: 50%;
-  background: var(--paper);
-}
-.st-node.is-ongoing { background: var(--k); box-shadow: 0 0 0 4px color-mix(in srgb, var(--k) 22%, transparent); }
-.st-node.is-point { border-radius: 2px; transform: rotate(45deg); }
-.st-node.is-approx { border-style: dashed; }
-.st-stem { position: absolute; width: 1px; margin-left: -.5px; background: color-mix(in srgb, var(--k) 45%, transparent); }
-.st-card {
-  --k: var(--muted);
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  width: max-content;
-  max-width: 172px;
-  padding: 4px 8px 5px;
-  border-left: 2px solid var(--k);
-  border-radius: 0 6px 6px 0;
-  background: color-mix(in srgb, var(--k) 10%, var(--paper));
-  box-shadow: 0 4px 14px -12px color-mix(in srgb, var(--ink) 55%, transparent);
-  font-size: .78rem;
-  line-height: 1.3;
-}
-.st-card:hover { z-index: 3; box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--k) 80%, transparent); }
-.st-kind { display: block; color: var(--k); font-size: .625rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.st-card a { display: block; color: var(--ink); font-weight: 600; text-decoration: none; }
-.st-card a:hover { color: var(--link); text-decoration: underline; }
-.st-when {
-  position: absolute;
-  left: 8px;
-  bottom: calc(100% + 7px);
-  z-index: 5;
-  width: max-content;
-  max-width: 180px;
-  padding: 4px 7px;
-  border: 1px solid var(--rule);
-  border-radius: 5px;
-  background: var(--paper);
-  color: var(--muted);
-  box-shadow: 0 5px 18px color-mix(in srgb, var(--ink) 12%, transparent);
-  font-size: .7rem;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(3px);
-  transition: opacity .14s, transform .14s, visibility .14s;
-  pointer-events: none;
-}
-.st-card:hover .st-when,
-.st-card:focus-within .st-when,
-.st-card.is-open .st-when {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-.st-card.above .st-when {
-  top: calc(100% + 7px);
-  bottom: auto;
-}
-.st-when .muted { font-size: inherit; }
-.st-kind { white-space: nowrap; }
-.st-year, .st-end {
-  position: absolute;
-  white-space: nowrap;
-  z-index: 2;
-  padding: 0 9px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: var(--paper);
-  font-size: .75rem;
-  font-weight: 700;
-  line-height: 1.6;
-  font-variant-numeric: tabular-nums;
-}
-.st-end.is-now { border-color: var(--link); background: var(--link); color: var(--paper); }
-.st-end.is-start { color: var(--muted); font-weight: 600; }
 .gh-summary { margin-bottom: 12px; color: var(--muted); font-size: .875rem; }
 .gh-scroll { overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
 #github-activity {
@@ -401,15 +287,14 @@ body { transition: background-color .2s, color .2s; }
 <section id="experience"><h2>Career</h2>
 <h3 class="company-title"><a href="https://m.hanwhamomentum.com/" target="_blank" rel="noopener noreferrer">Hanwha Momentum</a></h3>
 <div class="entry-details">
-<p data-timeline="work" data-title="AI Engineer, Hanwha Momentum"><strong>AI Engineer</strong> <span class="muted">(<time datetime="2024-12">2024.12</time> – Present)</span></p><ul><li>Developing AI solutions for battery manufacturing equipment.</li></ul>
+<p id="hanwha-momentum" data-timeline="work" data-title="AI Engineer, Hanwha Momentum"><strong>AI Engineer</strong> <span class="muted">(<time datetime="2024-12">2024.12</time> – Present)</span></p><ul><li>Developing AI solutions for battery manufacturing equipment.</li></ul>
 </div>
 </section>
 <section id="timeline" aria-labelledby="timeline-heading"><h2 id="timeline-heading">Timeline</h2>
 <div class="st" id="st">
-<div class="st-head"><div class="st-legend" aria-hidden="true"><span data-group="work">Work</span><span data-group="research">Research</span><span data-group="education">Education</span><span data-group="build">Projects</span><span data-group="competition">Competitions</span><span data-group="other">Certifications &amp; Community</span></div>
-<div class="st-nav" hidden><button type="button" data-dir="-1" aria-label="Earlier">&#8249;</button><button type="button" data-dir="1" aria-label="Later">&#8250;</button></div></div>
-<p class="st-hint"><span class="st-range"></span> · Hover or tap an item for dates; drag or use the arrows to explore.</p>
-<div class="st-scroll"><div class="st-track"></div></div>
+<p class="st-period"></p>
+<div class="st-desktop"><div class="st-axis"><div class="st-years"></div></div></div>
+<div class="st-mobile"></div>
 </div>
 </section>
 <section id="github-activity" aria-labelledby="github-heading"><h2 id="github-heading">GitHub Activity</h2>
@@ -469,263 +354,80 @@ body { transition: background-color .2s, color .2s; }
     const [y, m, d] = v.split('-').map(Number);
     return d ? Date.UTC(y, m - 1, d + 1) : m ? Date.UTC(y, m, 1) : Date.UTC(y + 1, 0, 1);
   };
-  const span = (s, e) => {
-    const months = Math.max(1, Math.round((e - s) / (365.25 / 12 * 864e5)));
-    const years = Math.floor(months / 12), rest = months % 12;
-    return [years && `${years} yr`, rest && `${rest} mo`].filter(Boolean).join(' ');
-  };
   entries.forEach(entry => {
     const times = [...entry.dates.querySelectorAll('time')].map(t => t.getAttribute('datetime'));
     entry.ongoing = /Present/.test(entry.dates.textContent);
-    entry.approx = !times[1] && times[0].length === 4;
-    entry.point = !times[1] && !entry.ongoing && !entry.approx;
+    entry.point = !times[1] && !entry.ongoing;
     entry.s = begin(times[0]);
     entry.e = times[1] ? finish(times[1]) : entry.ongoing ? now : finish(times[0]);
-    entry.duration = times[1] || entry.ongoing ? span(entry.s, entry.e) : '';
+    entry.dateLabel = entry.dates.textContent.trim().replace(/^\(|\)$/g, '');
     entry.year = new Date(entry.s).getUTCFullYear();
   });
-  entries.sort((a, b) => a.s - b.s || a.e - b.e);
-  const steps = [];
-  entries.forEach(entry => {
-    if (!steps.length || steps[steps.length - 1].year !== entry.year) steps.push({ year: entry.year, items: [] });
-    steps[steps.length - 1].items.push(entry);
-  });
-
-  const STEP = 26, STEM = 18, MIN_GAP = 30, PAD = 6;
-  const track = root.querySelector('.st-track');
-  const list = document.createElement('ol');
-  list.className = 'st-list';
-  list.style.cssText = 'list-style:none;margin:0;padding:0';
-  track.append(list);
-  const make = (tag, cls, group) => {
-    const el = document.createElement(tag);
-    el.className = cls;
-    if (group) el.dataset.group = group;
-    return el;
-  };
-  const pill = (cls, text) => {
-    const el = make('span', cls);
-    el.setAttribute('aria-hidden', 'true');
-    el.textContent = text;
-    track.append(el);
-    return el;
-  };
-  steps.forEach(step => step.items.forEach(entry => {
-    const card = make('li', 'st-card', entry.group);
-    card.setAttribute('aria-label', `${entry.title}, ${entry.dates.textContent.trim()}${entry.duration ? `, ${entry.duration}` : ''}`);
-    const kind = make('span', 'st-kind');
-    kind.textContent = entry.kind + (entry.ongoing ? ' \u00b7 ongoing' : '');
-    const link = make('a', '');
+  const firstYear = new Date(Math.min(...entries.map(e => e.s))).getUTCFullYear();
+  const lastYear = new Date(Math.max(...entries.map(e => Math.max(e.s, e.e - 1)))).getUTCFullYear();
+  const yearCount = lastYear - firstYear + 1;
+  function position(timestamp) {
+    const year = new Date(timestamp).getUTCFullYear();
+    const start = Date.UTC(year, 0, 1);
+    const fraction = (timestamp - start) / (Date.UTC(year + 1, 0, 1) - start);
+    return 100 * (year - firstYear + fraction) / yearCount;
+  }
+  function append(parent, tag, className, label) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (label) element.textContent = label;
+    parent.append(element);
+    return element;
+  }
+  function addGroup(parent, label) {
+    const group = append(parent, 'div', 'st-group');
+    append(group, 'h3', '', label);
+    return group;
+  }
+  function addLink(group, entry, className) {
+    const link = append(group, 'a', className);
     link.href = entry.href;
-    link.textContent = entry.title;
-    const when = make('span', 'st-when');
-    when.setAttribute('role', 'tooltip');
-    when.append(entry.dates);
-    if (entry.duration) when.append(` \u00b7 ${entry.duration}`);
-    card.append(kind, link, when);
-    link.addEventListener('pointerdown', event => {
-      if (event.pointerType !== 'touch') return;
-      card.classList.toggle('is-open');
-      if (card.classList.contains('is-open')) event.preventDefault();
-    });
-    list.append(card);
-    entry.card = card;
-    entry.w = card.offsetWidth;
-    entry.h = card.offsetHeight;
-  }));
-
-  const boxes = [];
-  const hits = r => boxes.some(b => r.l < b.r + PAD && b.l < r.r + PAD && r.t < b.b + PAD && b.t < r.b + PAD);
-  const startPill = pill('st-end is-start', 'Start');
-  const lineStart = startPill.offsetWidth + 8;
-  let x = lineStart + 70, prefer = 'below', riser = null, lastX = x;
-  const levels = steps.length;
-  steps.forEach((step, k) => {
-    step.y = (levels - 1 - k) * STEP;
-    const yearPill = pill('st-year', step.year);
-    const pillLeft = k ? riser + 8 : lineStart + 8;
-    yearPill.style.left = `${pillLeft}px`;
-    yearPill.style.top = `${step.y - 11}px`;
-    boxes.push({ l: pillLeft, r: pillLeft + yearPill.offsetWidth, t: step.y - 11, b: step.y + 11 });
-    x = Math.max(x, pillLeft + yearPill.offsetWidth + 20);
-    let aboveRight = -Infinity;
-    step.items.forEach(entry => {
-      for (;;) {
-        const sides = prefer === 'below' ? ['below', 'above'] : ['above', 'below'];
-        const fit = sides.map(side => ({
-          side,
-          r: side === 'above'
-            ? { l: x - 8, r: x - 8 + entry.w, t: step.y - STEM - entry.h, b: step.y - STEM }
-            : { l: x - 8, r: x - 8 + entry.w, t: step.y + STEM, b: step.y + STEM + entry.h },
-        })).find(o => !hits(o.r));
-        if (fit) {
-          entry.side = fit.side;
-          entry.box = fit.r;
-          boxes.push(fit.r);
-          break;
-        }
-        x += 8;
-      }
-      entry.x = x;
-      prefer = entry.side === 'below' ? 'above' : 'below';
-      if (entry.side === 'above') aboveRight = Math.max(aboveRight, entry.box.r);
-      lastX = x;
-      x += MIN_GAP;
-    });
-    step.end = Math.max(lastX + 30, aboveRight + 10);
-    step.axisStart = pillLeft;
-    step.axisEnd = step.end;
-    riser = step.end;
-    x = Math.max(x, riser + 30);
-  });
-
-  const top = Math.min(...boxes.map(b => b.t)) - 4;
-  const bottom = Math.max(...boxes.map(b => b.b), steps[0].y + 12) + 8;
-  const shift = -top;
-  const width = lastX + 120, height = bottom - top;
-  track.style.width = `${width}px`;
-  track.style.height = `${height}px`;
-  track.querySelectorAll('.st-year').forEach(el => { el.style.top = `${parseFloat(el.style.top) + shift}px`; });
-  steps.forEach(step => { step.y += shift; });
-  startPill.style.left = '0px';
-  startPill.style.top = `${steps[0].y - 10}px`;
-  const nowPill = pill('st-end is-now', '\u2191 Now');
-  nowPill.style.left = `${lastX + 36}px`;
-  nowPill.style.top = `${steps[steps.length - 1].y - 10}px`;
-
-  let d = `M ${lineStart} ${steps[0].y}`;
-  steps.forEach((step, k) => {
-    if (k) d += ` V ${step.y}`;
-    d += ` H ${k < steps.length - 1 ? step.end : lastX + 34}`;
-  });
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('class', 'st-svg');
-  svg.setAttribute('aria-hidden', 'true');
-  const path = document.createElementNS(ns, 'path');
-  path.setAttribute('class', 'st-path');
-  path.setAttribute('d', d);
-  svg.append(path);
-  track.prepend(svg);
-
-  const pointFor = timestamp => {
-    const date = new Date(timestamp);
-    const year = date.getUTCFullYear();
-    const stepIndex = steps.findIndex(step => step.year === year);
-    const resolvedIndex = stepIndex >= 0 ? stepIndex : steps.length - 1;
-    const step = steps[resolvedIndex];
-    const yearStart = Date.UTC(year, 0, 1);
-    const yearEnd = Date.UTC(year + 1, 0, 1);
-    const progress = Math.max(0, Math.min(1, (timestamp - yearStart) / (yearEnd - yearStart)));
-    return {
-      x: step.axisStart + progress * (step.axisEnd - step.axisStart),
-      y: step.y,
-      stepIndex: resolvedIndex,
-    };
-  };
-  const durationPathFor = entry => {
-    const start = pointFor(entry.s);
-    const end = pointFor(entry.e);
-    let value = `M ${start.x} ${start.y}`;
-    for (let i = start.stepIndex + 1; i <= end.stepIndex; i++) {
-      value += ` H ${steps[i - 1].axisEnd} V ${steps[i].y}`;
+    link.title = entry.dateLabel;
+    link.setAttribute('aria-label', entry.title + ', ' + entry.dateLabel);
+    append(link, 'span', '', entry.title);
+    return link;
+  }
+  entries.sort((a, b) => a.s - b.s || a.title.localeCompare(b.title));
+  const desktop = root.querySelector('.st-desktop');
+  const mobile = root.querySelector('.st-mobile');
+  root.querySelector('.st-period').textContent = firstYear + ' – ' + lastYear;
+  root.style.setProperty('--year-width', 100 / yearCount + '%');
+  const years = root.querySelector('.st-years');
+  const stride = Math.ceil(yearCount / 6);
+  for (let year = firstYear; year <= lastYear; year++) {
+    if (year !== lastYear && ((year - firstYear) % stride || (year !== firstYear && lastYear - year < stride))) continue;
+    const label = append(years, 'span', '', String(year));
+    label.style.left = 100 * (year - firstYear) / yearCount + '%';
+  }
+  const groups = { education: 'Education', work: 'Work', research: 'Research', build: 'Projects', competition: 'Competitions', other: 'Certifications & Community' };
+  for (const [key, label] of Object.entries(groups)) {
+    const items = entries.filter(entry => entry.group === key);
+    if (!items.length) continue;
+    const group = addGroup(desktop, label);
+    group.dataset.group = key;
+    for (const entry of items) {
+      const link = addLink(group, entry, 'st-row');
+      const plot = append(link, 'span', 'st-plot');
+      plot.setAttribute('aria-hidden', 'true');
+      const mark = append(plot, 'span', entry.point ? 'st-mark st-point' : 'st-mark');
+      const start = position(entry.s);
+      mark.style.left = 'min(' + start + '%, calc(100% - ' + (entry.point ? 8 : 3) + 'px))';
+      if (!entry.point) mark.style.width = Math.max(0, position(entry.e) - start) + '%';
     }
-    return `${value} H ${end.x}`;
-  };
-  entries.forEach(entry => {
-    entry.anchor = pointFor(entry.s);
-    if (!entry.point) {
-      const duration = document.createElementNS(ns, 'path');
-      duration.setAttribute('class', 'st-duration-path');
-      duration.dataset.group = entry.group;
-      duration.classList.toggle('is-ongoing', entry.ongoing);
-      duration.classList.toggle('is-approx', entry.approx);
-      duration.setAttribute('d', durationPathFor(entry));
-      svg.append(duration);
+  }
+  let yearGroup, displayedYear;
+  for (const entry of entries.slice().reverse()) {
+    if (entry.year !== displayedYear) {
+      displayedYear = entry.year;
+      yearGroup = addGroup(mobile, String(displayedYear));
     }
-  });
-
-  const nodes = new Set();
-  steps.forEach(step => step.items.forEach(entry => {
-    const key = `${Math.round(entry.anchor.x)}:${Math.round(entry.anchor.y)}`;
-    if (!nodes.has(key)) {
-      const node = make('span', 'st-node', entry.group);
-      node.classList.toggle('is-ongoing', entry.ongoing);
-      node.classList.toggle('is-point', entry.point);
-      node.classList.toggle('is-approx', entry.approx);
-      node.setAttribute('aria-hidden', 'true');
-      node.style.left = `${entry.anchor.x}px`;
-      node.style.top = `${entry.anchor.y}px`;
-      track.append(node);
-      nodes.add(key);
-    }
-    const connector = document.createElementNS(ns, 'path');
-    connector.setAttribute('class', 'st-card-connector');
-    connector.dataset.group = entry.group;
-    const cardX = entry.box.l + entry.w / 2;
-    const cardY = entry.side === 'above' ? entry.box.b + shift : entry.box.t + shift;
-    connector.setAttribute('d', `M ${entry.anchor.x} ${entry.anchor.y} L ${cardX} ${cardY}`);
-    svg.append(connector);
-    entry.card.classList.add(entry.side);
-    entry.card.style.left = `${entry.box.l}px`;
-    entry.card.style.top = `${entry.box.t + shift}px`;
-  }));
-
-  const scroller = root.querySelector('.st-scroll');
-  const nav = root.querySelector('.st-nav');
-  const range = root.querySelector('.st-range');
-  const [prev, next] = nav.querySelectorAll('button');
-  const sync = () => {
-    const max = scroller.scrollWidth - scroller.clientWidth;
-    nav.hidden = max < 4;
-    prev.disabled = scroller.scrollLeft < 4;
-    next.disabled = scroller.scrollLeft > max - 4;
-    const years = [...track.querySelectorAll('.st-year')].map(el => ({
-      year: Number(el.textContent),
-      x: parseFloat(el.style.left),
-    }));
-    const visible = years.filter(({ x }) => x >= scroller.scrollLeft - 20 && x <= scroller.scrollLeft + scroller.clientWidth + 20);
-    if (visible.length) {
-      const first = visible[0].year;
-      const last = visible[visible.length - 1].year;
-      range.textContent = first === last ? String(first) : `${first}–${last}`;
-    } else {
-      const viewportMiddle = scroller.scrollLeft + scroller.clientWidth / 2;
-      const nearest = years.reduce((best, item) =>
-        Math.abs(item.x - viewportMiddle) < Math.abs(best.x - viewportMiddle) ? item : best
-      , years[0]);
-      range.textContent = nearest?.year ? String(nearest.year) : '';
-    }
-  };
-  nav.addEventListener('click', e => {
-    const dir = Number(e.target.closest('button')?.dataset.dir);
-    if (dir) scroller.scrollBy({ left: dir * scroller.clientWidth * .8, behavior: 'smooth' });
-  });
-  scroller.addEventListener('scroll', sync, { passive: true });
-  new ResizeObserver(sync).observe(scroller);
-  let drag = null;
-  scroller.addEventListener('pointerdown', e => {
-    if (e.pointerType !== 'mouse' || e.button) return;
-    drag = { x: e.clientX, left: scroller.scrollLeft, moved: false };
-  });
-  window.addEventListener('pointermove', e => {
-    if (!drag) return;
-    const dx = e.clientX - drag.x;
-    if (Math.abs(dx) > 4) {
-      drag.moved = true;
-      scroller.classList.add('is-dragging');
-    }
-    scroller.scrollLeft = drag.left - dx;
-  });
-  window.addEventListener('pointerup', () => {
-    if (drag?.moved) scroller.addEventListener('click', e => e.preventDefault(), { capture: true, once: true });
-    drag = null;
-    scroller.classList.remove('is-dragging');
-  });
-  requestAnimationFrame(() => {
-    scroller.scrollLeft = scroller.scrollWidth;
-    requestAnimationFrame(sync);
-  });
+    append(addLink(yearGroup, entry, ''), 'span', 'st-date', entry.dateLabel);
+  }
 })();
 </script>
 <script>
