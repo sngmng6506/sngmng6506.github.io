@@ -110,58 +110,95 @@ main { min-width: 0; }
   padding-inline-start: var(--indent, 1.25rem);
 }
 .entry-details { display: block; }
-.ms [data-group="work"] { --k: #2f6b52; }
-.ms [data-group="research"] { --k: #3c5d8f; }
-.ms [data-group="education"] { --k: #7a4f86; }
-.ms [data-group="build"] { --k: #a0612a; }
-.ms [data-group="other"] { --k: #6f736b; }
-:root[data-theme="dark"] .ms [data-group="work"] { --k: #8fd0ad; }
-:root[data-theme="dark"] .ms [data-group="research"] { --k: #a3bdf0; }
-:root[data-theme="dark"] .ms [data-group="education"] { --k: #d1aee0; }
-:root[data-theme="dark"] .ms [data-group="build"] { --k: #e5b07a; }
-:root[data-theme="dark"] .ms [data-group="other"] { --k: #b9c0b5; }
-.ms-legend { display: none; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 16px; color: var(--muted); font-size: .75rem; }
-.ms-legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 2px; background: var(--k); vertical-align: -1px; }
-.ms-legend .ms-legend-key::before { display: none; }
-.ms-legend .ms-legend-approx { padding: 0 6px; border: 1px dashed var(--muted); border-radius: 4px; line-height: 1.3; }
-.ms-plot { position: relative; }
-.ms-list { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0; }
-.ms-list li + li { margin-top: 4px; }
-.ms-label a { color: var(--ink); text-decoration: none; }
-.ms-label a:hover { color: var(--link); text-decoration: underline; }
-.ms-bar, .ms-grid, .ms-axis { display: none; }
-.ms.is-ready .ms-legend { display: flex; }
-.ms.is-ready .ms-grid { display: block; position: absolute; inset: 0 0 28px; pointer-events: none; }
-.ms-grid i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--rule); opacity: .7; }
-.ms-grid i.ms-now { width: 0; background: none; border-left: 1px dashed var(--link); opacity: 1; }
-.ms.is-ready .ms-axis { display: block; position: relative; height: 22px; margin-top: 6px; border-top: 1px solid var(--rule); }
-.ms-axis span { position: absolute; top: 4px; padding-left: 4px; color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.ms-axis span.ms-now { padding: 0 4px 0 0; transform: translateX(-100%); color: var(--link); }
-.ms.is-ready .ms-list li { position: relative; min-height: 30px; margin: 0; border-radius: 4px; }
-.ms.is-ready .ms-list li:hover { background: color-mix(in srgb, var(--k) 7%, transparent); }
-.ms.is-ready .ms-bar {
-  display: block;
+.tl [data-group="work"] { --k: #2f6b52; }
+.tl [data-group="research"] { --k: #3c5d8f; }
+.tl [data-group="education"] { --k: #7a4f86; }
+.tl [data-group="build"] { --k: #a0612a; }
+.tl [data-group="other"] { --k: #6f736b; }
+:root[data-theme="dark"] .tl [data-group="work"] { --k: #8fd0ad; }
+:root[data-theme="dark"] .tl [data-group="research"] { --k: #a3bdf0; }
+:root[data-theme="dark"] .tl [data-group="education"] { --k: #d1aee0; }
+:root[data-theme="dark"] .tl [data-group="build"] { --k: #e5b07a; }
+:root[data-theme="dark"] .tl [data-group="other"] { --k: #b9c0b5; }
+.tl-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 18px; color: var(--muted); font-size: .75rem; }
+.tl-legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 50%; background: var(--k); vertical-align: -1px; }
+.tl-list { position: relative; list-style: none; margin: 0; padding: 0; }
+.tl-list::before {
+  content: "";
   position: absolute;
-  top: 15px;
-  left: calc(var(--s) * 100%);
-  width: max(10px, calc((var(--e) - var(--s)) * 100%));
-  height: 10px;
-  margin-top: -5px;
-  border-radius: 5px;
-  background: var(--k);
+  left: 50%;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: linear-gradient(to top, var(--rule), var(--link));
 }
-.ms.is-ready li.is-approx .ms-bar { background: color-mix(in srgb, var(--k) 16%, var(--paper)); border: 1px dashed var(--k); }
-.ms.is-ready li.is-ongoing .ms-bar { border-radius: 5px 0 0 5px; background: linear-gradient(to right, var(--k) calc(100% - 28px), color-mix(in srgb, var(--k) 20%, transparent)); }
-.ms.is-ready li.is-ongoing.is-approx .ms-bar { background: linear-gradient(to right, color-mix(in srgb, var(--k) 16%, var(--paper)) calc(100% - 28px), transparent); border-right: 0; }
-.ms.is-ready li.is-clipped .ms-bar { border-radius: 0 5px 5px 0; background: linear-gradient(to right, color-mix(in srgb, var(--k) 15%, transparent), var(--k) 36px); }
-.ms.is-ready li.is-point .ms-bar { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 2px; transform: rotate(45deg); }
-.ms.is-ready .ms-label { position: absolute; top: 15px; transform: translateY(-50%); white-space: nowrap; font-size: .875rem; line-height: 1.4; }
-.ms.is-ready li.at-right .ms-label { left: calc(var(--e) * 100% + 12px); }
-.ms.is-ready li.at-left .ms-label { right: calc((1 - var(--s)) * 100% + 12px); text-align: right; }
-.ms.is-ready li.stack { padding-bottom: 16px; }
-.ms.is-ready li.stack .ms-label { position: static; display: block; padding: 4px 0 0 calc(var(--s) * 100%); transform: none; white-space: normal; }
-.ms.is-ready li.stack.stack-end .ms-label { padding: 4px calc((1 - var(--e)) * 100%) 0 0; text-align: right; }
-.ms.is-ready li.stack .ms-bar { top: calc(100% - 9px); }
+.tl-list:empty::before { display: none; }
+.tl-cap, .tl-year { position: relative; z-index: 1; display: flex; justify-content: center; margin: 14px 0; }
+.tl-cap:first-child { margin-top: 0; }
+.tl-cap:last-child { margin-bottom: 0; }
+.tl-cap span, .tl-year span {
+  padding: 1px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: .8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.tl-now span { border-color: var(--link); background: var(--link); color: var(--paper); }
+.tl-start span { color: var(--muted); font-weight: 600; }
+.tl-item { --k: var(--muted); position: relative; width: 50%; padding: 4px 0; }
+.tl-item + .tl-item { margin-top: -24px; }
+.tl-item.left { padding-right: 28px; text-align: right; }
+.tl-item.right { margin-left: 50%; padding-left: 28px; }
+.tl-item::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 26px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--k);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.tl-item::after { content: ""; position: absolute; top: 31px; width: 18px; height: 2px; background: color-mix(in srgb, var(--k) 45%, transparent); }
+.tl-item.left::before { right: -6px; }
+.tl-item.left::after { right: 8px; }
+.tl-item.right::before { left: -6px; }
+.tl-item.right::after { left: 8px; }
+.tl-item.is-ongoing::before { background: var(--k); box-shadow: 0 0 0 4px color-mix(in srgb, var(--k) 22%, transparent); }
+.tl-item.is-point::before { border-radius: 2px; transform: rotate(45deg); }
+.tl-item.is-approx::before { border-style: dashed; }
+.tl-card {
+  display: inline-block;
+  max-width: 100%;
+  padding: 7px 12px 8px;
+  border: 1px solid color-mix(in srgb, var(--k) 25%, var(--rule));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--k) 6%, var(--paper));
+  text-align: left;
+  transition: transform .15s, box-shadow .15s;
+}
+.tl-item.left .tl-card { border-right: 3px solid var(--k); }
+.tl-item.right .tl-card { border-left: 3px solid var(--k); }
+.tl-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -12px color-mix(in srgb, var(--k) 70%, transparent); }
+.tl-kind { display: block; color: var(--k); font-size: .6875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.tl-card a { display: block; color: var(--ink); font-weight: 600; line-height: 1.35; text-decoration: none; }
+.tl-card a:hover { color: var(--link); text-decoration: underline; }
+.tl-when { display: block; margin-top: 2px; color: var(--muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.tl-when .muted { font-size: inherit; }
+@media (max-width: 560px) {
+  .tl-list::before { left: 7px; }
+  .tl-cap, .tl-year { justify-content: flex-start; }
+  .tl-item, .tl-item.left, .tl-item.right { width: auto; margin-left: 0; padding: 4px 0 4px 28px; text-align: left; }
+  .tl-item + .tl-item { margin-top: 4px; }
+  .tl-item.left::before, .tl-item.right::before { left: 1px; right: auto; }
+  .tl-item.left::after, .tl-item.right::after { left: 15px; right: auto; width: 11px; }
+  .tl-item.left .tl-card { border-right-width: 1px; border-left: 3px solid var(--k); }
+}
 .gh-summary { margin-bottom: 12px; color: var(--muted); font-size: .875rem; }
 .gh-scroll { overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
 #github-activity {
@@ -248,37 +285,9 @@ body { transition: background-color .2s, color .2s; }
 <p class="role entry-details">AI Engineer at Hanwha Momentum</p>
 </header>
 <section id="timeline" aria-labelledby="timeline-heading"><h2 id="timeline-heading">Timeline</h2>
-<div class="ms" id="ms" data-from="2022">
-<div class="ms-legend" aria-hidden="true"><span data-group="work">Work</span><span data-group="research">Research</span><span data-group="education">Education</span><span data-group="build">Projects</span><span data-group="other">Certifications &amp; Community</span><span class="ms-legend-key">&#9670; milestone</span><span class="ms-legend-key ms-legend-approx">year only</span></div>
-<div class="ms-plot">
-<div class="ms-grid" aria-hidden="true"></div>
-<ol class="ms-list">
-<li data-group="research"><span class="ms-label"><a href="./education.html#publications">KIIT 2026 Fall Conference poster</a> <span class="muted">(<time datetime="2026-11">2026.11</time>)</span></span><span class="ms-bar" aria-hidden="true"></span></li>
-<li data-group="build"><span class="ms-label"><a href="./attempts.html">SK hynix AI Hackathon</a> <span class="muted">(<time datetime="2026-10">2026.10</time>)</span></span><span class="ms-bar" aria-hidden="true"></span></li>
-<li data-group="build"><span class="ms-label"><a href="./side-projects.html#slop-websites">Coin Peek</a> <span class="muted">(<time datetime="2026-10">2026.10</time> – Present)</span></span><span class="ms-bar" aria-hidden="true"></span></li>
-<li data-group="build"><span class="ms-label"><a href="./side-projects.html#slop-websites">Rent or Buy</a> <span class="muted">(<time datetime="2026-10">2026.10</time> – Present)</span></span><span class="ms-bar" aria-hidden="true"></span></li>
-<li data-group="other"><span class="ms-label"><a href="./certifications.html">PCCP Lv.2</a> <span class="muted">(<time datetime="2026-05-14">2026.05.14</time>)</span></span><span class="ms-bar" aria-hidden="true"></span></li>
-<li data-group="build"><span class="ms-label"><a href="./side-projects.html#slop-websites">Stock Peek</a> <span class="muted">(<time datetime="2026-05">2026.05</time> – Present)</span></span><span class="ms-bar" aria-hidden="true"></span></li>
-<li data-group="build"><span class="ms-label"><a href="./side-projects.html#projects">Caffeine Flow</a> <span class="muted">(<time datetime="2026-04">2026.04</time> – Present)</span></span><span class="ms-bar" aria-hidden="true"></span></li>
-<li data-group="other"><span class="ms-label"><a href="./community.html">IT &amp; AI study group organizer</a> <span class="muted">(<time datetime="2026-01">2026.01</time> – Present)</span></span><span class="ms-bar" aria-hidden="true"></span></li>
-<li data-group="work"><span class="ms-label"><a href="#industry-projects">Vision-based Measurement and Alignment System</a> <span class="muted">(<time datetime="2026">2026</time> – Present)</span></span><span class="ms-bar" aria-hidden="true"></span></li>
-<li data-group="other"><span class="ms-label"><a href="./certifications.html">ADsP</a> <span class="muted">(<time datetime="2025-05-17">2025.05.17</time>)</span></span><span class="ms-bar" aria-hidden="true"></span></li>
-<li data-group="research"><span class="ms-label"><a href="./education.html#publications">Master's thesis</a> <span class="muted">(<time datetime="2025">2025</time>)</span></span><span class="ms-bar" aria-hidden="true"></span></li>
-<li data-group="work"><span class="ms-label"><a href="#industry-projects">Vision-based Defect Detection PoC</a> <span class="muted">(<time datetime="2025">2025</time>)</span></span><span class="ms-bar" aria-hidden="true"></span></li>
-<li data-group="work"><span class="ms-label"><a href="#industry-projects">LLM-based Chatbot PoC</a> <span class="muted">(<time datetime="2025">2025</time>)</span></span><span class="ms-bar" aria-hidden="true"></span></li>
-<li data-group="work"><span class="ms-label"><a href="#experience">AI Engineer, Hanwha Momentum</a> <span class="muted">(<time datetime="2024-12">2024.12</time> – Present)</span></span><span class="ms-bar" aria-hidden="true"></span></li>
-<li data-group="research"><span class="ms-label"><a href="./education.html#graduate-projects">Hyundai Motor Company project</a> <span class="muted">(<time datetime="2024-03">2024.03</time> – <time datetime="2024-11">2024.11</time>)</span></span><span class="ms-bar" aria-hidden="true"></span></li>
-<li data-group="research"><span class="ms-label"><a href="./education.html#publications">KCC 2024 paper</a> <span class="muted">(<time datetime="2024">2024</time>)</span></span><span class="ms-bar" aria-hidden="true"></span></li>
-<li data-group="research"><span class="ms-label"><a href="./education.html#publications">KISM 2023 posters</a> <span class="muted">(<time datetime="2023-11">2023.11</time>)</span></span><span class="ms-bar" aria-hidden="true"></span></li>
-<li data-group="research"><span class="ms-label"><a href="./education.html#graduate-projects">Samsung Electronics project</a> <span class="muted">(<time datetime="2023-10">2023.10</time> – <time datetime="2024-04">2024.04</time>)</span></span><span class="ms-bar" aria-hidden="true"></span></li>
-<li data-group="research"><span class="ms-label"><a href="./education.html#graduate-projects">NSR project</a> <span class="muted">(<time datetime="2023-04">2023.04</time> – <time datetime="2023-09">2023.09</time>)</span></span><span class="ms-bar" aria-hidden="true"></span></li>
-<li data-group="education"><span class="ms-label"><a href="./education.html#education">M.S. in AI, Hanyang University</a> <span class="muted">(<time datetime="2023-03">2023.03</time> – <time datetime="2025-02">2025.02</time>)</span></span><span class="ms-bar" aria-hidden="true"></span></li>
-<li data-group="research"><span class="ms-label"><a href="./education.html#publications">IEEE Access paper</a> <span class="muted">(<time datetime="2023">2023</time>)</span></span><span class="ms-bar" aria-hidden="true"></span></li>
-<li data-group="research"><span class="ms-label"><a href="./education.html#education">Undergraduate researcher, NSLab</a> <span class="muted">(<time datetime="2022">2022</time>)</span></span><span class="ms-bar" aria-hidden="true"></span></li>
-<li data-group="education"><span class="ms-label"><a href="./education.html#education">B.S. in Physics, The Catholic University of Korea</a> <span class="muted">(<time datetime="2016-03">2016.03</time> – <time datetime="2023-02">2023.02</time>)</span></span><span class="ms-bar" aria-hidden="true"></span></li>
-</ol>
-<div class="ms-axis" aria-hidden="true"></div>
-</div>
+<div class="tl" id="tl">
+<div class="tl-legend" aria-hidden="true"><span data-group="work">Work</span><span data-group="research">Research</span><span data-group="education">Education</span><span data-group="build">Projects</span><span data-group="other">Certifications &amp; Community</span></div>
+<ol class="tl-list"></ol>
 </div>
 </section>
 <section id="github-activity" aria-labelledby="github-heading"><h2 id="github-heading">GitHub Activity</h2>
@@ -289,13 +298,13 @@ body { transition: background-color .2s, color .2s; }
 <section id="experience"><h2>Experience</h2>
 <h3>Hanwha Momentum</h3>
 <div class="entry-details">
-<p><strong>AI Engineer</strong> <span class="muted">(<time datetime="2024-12">2024.12</time> – Present)</span></p><ul><li>Developing AI solutions for battery manufacturing equipment.</li></ul>
+<p data-timeline="work" data-title="AI Engineer, Hanwha Momentum"><strong>AI Engineer</strong> <span class="muted">(<time datetime="2024-12">2024.12</time> – Present)</span></p><ul><li>Developing AI solutions for battery manufacturing equipment.</li></ul>
 </div>
 </section>
 <section id="industry-projects"><h2>Industry Projects</h2><ul class="entries">
-<li><strong>Vision-based Defect Detection PoC</strong> <span class="muted">(<time datetime="2025">2025</time>)</span><span class="entry-details">Trained and evaluated YOLO- and DETR-based models for industrial defect detection.</span></li>
-<li><strong>LLM-based Chatbot PoC</strong> <span class="muted">(<time datetime="2025">2025</time>)</span><span class="entry-details">Industry–academia project. Implemented and compared RAG, TAG, and fine-tuning approaches for an industrial chatbot.</span></li>
-<li><strong>Vision-based Measurement and Alignment System</strong> <span class="muted">(<time datetime="2026">2026</time> – Present)</span><span class="entry-details">Developing vision-based measurement (µm) and alignment control algorithms for battery manufacturing equipment.</span></li>
+<li data-timeline="work"><strong>Vision-based Defect Detection PoC</strong> <span class="muted">(<time datetime="2025">2025</time>)</span><span class="entry-details">Trained and evaluated YOLO- and DETR-based models for industrial defect detection.</span></li>
+<li data-timeline="work"><strong>LLM-based Chatbot PoC</strong> <span class="muted">(<time datetime="2025">2025</time>)</span><span class="entry-details">Industry–academia project. Implemented and compared RAG, TAG, and fine-tuning approaches for an industrial chatbot.</span></li>
+<li data-timeline="work"><strong>Vision-based Measurement and Alignment System</strong> <span class="muted">(<time datetime="2026">2026</time> – Present)</span><span class="entry-details">Developing vision-based measurement (µm) and alignment control algorithms for battery manufacturing equipment.</span></li>
 </ul></section>
 
 <section><h2>Tech Stack</h2>
@@ -306,80 +315,105 @@ body { transition: background-color .2s, color .2s; }
 </main>
 </div>
 <script>
-(() => {
-  const root = document.getElementById('ms');
+(async () => {
+  const root = document.getElementById('tl');
   if (!root) return;
-  const list = root.querySelector('.ms-list');
-  const day = 864e5;
-  const from = Date.UTC(Number(root.dataset.from), 0, 1);
+  const list = root.querySelector('.tl-list');
+  const kinds = { work: 'Work', research: 'Research', education: 'Education', build: 'Project', other: 'Other' };
+  const collect = (doc, url) => [...doc.querySelectorAll('[data-timeline]')].map(el => {
+    const dates = el.querySelector('.muted time')?.closest('.muted');
+    if (!dates) return null;
+    let title = el.dataset.title;
+    if (!title) {
+      const inner = /^H[1-6]$/.test(el.tagName) ? null : el.querySelector('strong, a');
+      const source = (inner || el).cloneNode(true);
+      source.querySelectorAll('.muted').forEach(n => n.remove());
+      title = source.textContent.replace(/\s+/g, ' ').trim();
+    }
+    const anchor = el.closest('[id]')?.id;
+    return {
+      group: el.dataset.timeline,
+      kind: el.dataset.kind || kinds[el.dataset.timeline] || '',
+      title,
+      href: url + (anchor ? `#${anchor}` : ''),
+      dates: document.importNode(dates, true),
+    };
+  }).filter(Boolean);
+  const pages = [...new Set([...document.querySelectorAll('.site-pages a[href^="./"]')]
+    .map(a => a.getAttribute('href')).filter(href => href !== './'))];
+  const fetched = await Promise.all(pages.map(async page => {
+    try {
+      const res = await fetch(page);
+      return res.ok ? collect(new DOMParser().parseFromString(await res.text(), 'text/html'), page) : [];
+    } catch (e) {
+      return [];
+    }
+  }));
+  const entries = collect(document, '').concat(...fetched);
+  if (!entries.length) return;
+
   const now = Date.now();
-  const to = Date.UTC(new Date().getFullYear() + 1, 0, 1);
-  const frac = x => Math.min(1, Math.max(0, (x - from) / (to - from)));
   const begin = v => { const [y, m = 1, d = 1] = v.split('-').map(Number); return Date.UTC(y, m - 1, d); };
   const finish = v => {
     const [y, m, d] = v.split('-').map(Number);
     return d ? Date.UTC(y, m - 1, d + 1) : m ? Date.UTC(y, m, 1) : Date.UTC(y + 1, 0, 1);
   };
-  const rows = [...list.children].map(li => {
-    const times = [...li.querySelectorAll('time')].map(el => el.getAttribute('datetime'));
-    const ongoing = /Present/.test(li.querySelector('.muted').textContent);
-    const approx = times[0].length === 4;
-    let s = begin(times[0]), e;
-    if (times[1]) e = finish(times[1]);
-    else if (ongoing) e = now;
-    else if (approx) e = finish(times[0]);
-    else s = e = (begin(times[0]) + finish(times[0])) / 2;
-    li.classList.toggle('is-ongoing', ongoing);
-    li.classList.toggle('is-approx', approx);
-    li.classList.toggle('is-point', !times[1] && !ongoing && !approx);
-    li.classList.toggle('is-clipped', s < from);
-    li.style.setProperty('--s', frac(s).toFixed(4));
-    li.style.setProperty('--e', frac(e).toFixed(4));
-    li.querySelector('.ms-bar').title = li.querySelector('.ms-label').textContent;
-    return { li, s, e };
-  });
-  rows.sort((a, b) => b.s - a.s || b.e - a.e).forEach(r => list.append(r.li));
-
-  const grid = root.querySelector('.ms-grid');
-  const axis = root.querySelector('.ms-axis');
-  for (let y = new Date(from).getUTCFullYear(); Date.UTC(y, 0, 1) < to; y++) {
-    const left = `${frac(Date.UTC(y, 0, 1)) * 100}%`;
-    const line = document.createElement('i');
-    line.style.left = left;
-    grid.append(line);
-    const label = document.createElement('span');
-    label.style.left = left;
-    label.textContent = y;
-    axis.append(label);
-  }
-  const nowLeft = `${frac(now) * 100}%`;
-  const nowLine = document.createElement('i');
-  nowLine.className = 'ms-now';
-  nowLine.style.left = nowLeft;
-  grid.append(nowLine);
-  const nowLabel = document.createElement('span');
-  nowLabel.className = 'ms-now';
-  nowLabel.style.left = nowLeft;
-  nowLabel.textContent = 'Today';
-  axis.append(nowLabel);
-  root.classList.add('is-ready');
-
-  const place = () => {
-    const width = list.clientWidth;
-    rows.forEach(({ li }) => {
-      li.classList.remove('at-right', 'at-left', 'stack', 'stack-end');
-      li.classList.add('at-right');
-      const need = li.querySelector('.ms-label').offsetWidth + 14;
-      const s = parseFloat(li.style.getPropertyValue('--s'));
-      const e = parseFloat(li.style.getPropertyValue('--e'));
-      li.classList.remove('at-right');
-      if ((1 - e) * width >= need) li.classList.add('at-right');
-      else if (s * width >= need) li.classList.add('at-left');
-      else li.classList.add('stack', ...(s > .5 ? ['stack-end'] : []));
-    });
+  const span = (s, e) => {
+    const months = Math.max(1, Math.round((e - s) / (365.25 / 12 * 864e5)));
+    const years = Math.floor(months / 12), rest = months % 12;
+    return [years && `${years} yr`, rest && `${rest} mo`].filter(Boolean).join(' ');
   };
-  place();
-  new ResizeObserver(place).observe(list);
+  entries.forEach(entry => {
+    const times = [...entry.dates.querySelectorAll('time')].map(t => t.getAttribute('datetime'));
+    entry.ongoing = /Present/.test(entry.dates.textContent);
+    entry.approx = !times[1] && times[0].length === 4;
+    entry.point = !times[1] && !entry.ongoing && !entry.approx;
+    entry.s = begin(times[0]);
+    entry.e = times[1] ? finish(times[1]) : entry.ongoing ? now : finish(times[0]);
+    entry.duration = times[1] || entry.ongoing ? span(entry.s, entry.e) : '';
+  });
+  entries.sort((a, b) => b.s - a.s || b.e - a.e);
+
+  const marker = (cls, text) => {
+    const li = document.createElement('li');
+    li.className = cls;
+    li.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('span');
+    label.textContent = text;
+    li.append(label);
+    return li;
+  };
+  list.append(marker('tl-cap tl-now', '\u2191 Now'));
+  let year = null;
+  entries.forEach((entry, i) => {
+    const y = new Date(entry.s).getUTCFullYear();
+    if (y !== year) {
+      year = y;
+      list.append(marker('tl-year', y));
+    }
+    const li = document.createElement('li');
+    li.className = `tl-item ${i % 2 ? 'right' : 'left'}`;
+    li.classList.toggle('is-ongoing', entry.ongoing);
+    li.classList.toggle('is-point', entry.point);
+    li.classList.toggle('is-approx', entry.approx);
+    li.dataset.group = entry.group;
+    const card = document.createElement('div');
+    card.className = 'tl-card';
+    const kind = document.createElement('span');
+    kind.className = 'tl-kind';
+    kind.textContent = entry.kind + (entry.ongoing ? ' \u00b7 ongoing' : '');
+    const link = document.createElement('a');
+    link.href = entry.href;
+    link.textContent = entry.title;
+    const when = document.createElement('span');
+    when.className = 'tl-when';
+    when.append(entry.dates);
+    if (entry.duration) when.append(` \u00b7 ${entry.duration}`);
+    card.append(kind, link, when);
+    li.append(card);
+    list.append(li);
+  });
+  list.append(marker('tl-cap tl-start', 'Start'));
 })();
 </script>
 <script>
