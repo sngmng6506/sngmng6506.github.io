@@ -114,11 +114,13 @@ main { min-width: 0; }
 .st [data-group="research"] { --k: #3c5d8f; }
 .st [data-group="education"] { --k: #7a4f86; }
 .st [data-group="build"] { --k: #a0612a; }
+.st [data-group="competition"] { --k: #b33f5f; }
 .st [data-group="other"] { --k: #6f736b; }
 :root[data-theme="dark"] .st [data-group="work"] { --k: #8fd0ad; }
 :root[data-theme="dark"] .st [data-group="research"] { --k: #a3bdf0; }
 :root[data-theme="dark"] .st [data-group="education"] { --k: #d1aee0; }
 :root[data-theme="dark"] .st [data-group="build"] { --k: #e5b07a; }
+:root[data-theme="dark"] .st [data-group="competition"] { --k: #f08aa5; }
 :root[data-theme="dark"] .st [data-group="other"] { --k: #b9c0b5; }
 .st-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
 .st-legend { display: flex; flex: 1; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: .75rem; }
@@ -290,7 +292,7 @@ body { transition: background-color .2s, color .2s; }
 </header>
 <section id="timeline" aria-labelledby="timeline-heading"><h2 id="timeline-heading">Timeline</h2>
 <div class="st" id="st">
-<div class="st-head"><div class="st-legend" aria-hidden="true"><span data-group="work">Work</span><span data-group="research">Research</span><span data-group="education">Education</span><span data-group="build">Projects</span><span data-group="other">Certifications &amp; Community</span></div>
+<div class="st-head"><div class="st-legend" aria-hidden="true"><span data-group="work">Work</span><span data-group="research">Research</span><span data-group="education">Education</span><span data-group="build">Projects</span><span data-group="competition">Competitions</span><span data-group="other">Certifications &amp; Community</span></div>
 <div class="st-nav" hidden><button type="button" data-dir="-1" aria-label="Earlier">&#8249;</button><button type="button" data-dir="1" aria-label="Later">&#8250;</button></div></div>
 <div class="st-scroll"><div class="st-track"></div></div>
 </div>
@@ -335,9 +337,10 @@ body { transition: background-color .2s, color .2s; }
       title = source.textContent.replace(/\s+/g, ' ').trim();
     }
     const anchor = el.closest('[id]')?.id;
+    const kind = el.dataset.kind || kinds[el.dataset.timeline] || '';
     return {
-      group: el.dataset.timeline,
-      kind: el.dataset.kind || kinds[el.dataset.timeline] || '',
+      group: kind === 'Competition' ? 'competition' : el.dataset.timeline,
+      kind,
       title,
       href: url + (anchor ? `#${anchor}` : ''),
       dates: document.importNode(dates, true),
