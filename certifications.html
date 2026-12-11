@@ -13,6 +13,7 @@
   --muted: #555b53;
   --rule: #d8dcd3;
   --link: #315e4d;
+  --indent: 1.25rem;
   --font: "Segoe UI", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
@@ -104,7 +105,7 @@ main { min-width: 0; }
   display: flex;
   flex-wrap: wrap;
   gap: 4px 14px;
-  padding-inline-start: var(--indent);
+  padding-inline-start: var(--indent, 1.25rem);
 }
 @media (min-width: 62rem) {
   .site-pages .site-group-links { display: grid; justify-items: start; gap: 6px; }
