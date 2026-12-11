@@ -41,9 +41,9 @@ a:hover { text-decoration-thickness: 2px; }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 .links { display: flex; flex-wrap: wrap; gap: 6px 17px; font-size: .875rem; }
 .profile-links { margin-top: 17px; }
-ul { margin: 6px 0 0; padding-left: 20px; }
+ul { margin: 6px 0 0; padding-inline-start: var(--indent, 1.25rem); }
 li + li { margin-top: 6px; }
-.entries { list-style: none; padding: 0; }
+.entries { list-style: none; }
 .entries > li + li { margin-top: 18px; }
 .muted, time { color: var(--muted); font-size: .875rem; font-weight: 400; }
 footer { margin-top: 42px; color: var(--muted); font-size: .8125rem; }
@@ -106,6 +106,10 @@ main { min-width: 0; }
 @media (min-width: 62rem) {
   .site-pages .site-group-links { display: grid; justify-items: start; gap: 6px; }
 }
+.entry-details, .website-list > p {
+  padding-inline-start: var(--indent, 1.25rem);
+}
+.entry-details { display: block; }
 </style>
 </head>
 <body>
@@ -150,9 +154,9 @@ main { min-width: 0; }
 <h3>Hanwha Momentum</h3><p><strong>AI Engineer</strong> <span class="muted">(2024.12 – Present)</span></p><ul><li>Developing AI solutions for battery manufacturing equipment.</li></ul>
 </section>
 <section><h2>Industry Projects</h2><ul class="entries">
-<li><strong>Vision-based Defect Detection PoC</strong> <span class="muted">(2025)</span><br>Trained and evaluated YOLO- and DETR-based models for industrial defect detection.</li>
-<li><strong>LLM-based Chatbot PoC</strong> <span class="muted">(Industry–Academia Project, 2025)</span><br>Implemented and compared RAG, TAG, and fine-tuning approaches for an industrial chatbot.</li>
-<li><strong>Vision-based Measurement and Alignment System</strong> <span class="muted">(2026 – Present)</span><br>Developing vision-based measurement (µm) and alignment control algorithms for battery manufacturing equipment.</li>
+<li><strong>Vision-based Defect Detection PoC</strong> <span class="muted">(2025)</span><span class="entry-details">Trained and evaluated YOLO- and DETR-based models for industrial defect detection.</span></li>
+<li><strong>LLM-based Chatbot PoC</strong> <span class="muted">(Industry–Academia Project, 2025)</span><span class="entry-details">Implemented and compared RAG, TAG, and fine-tuning approaches for an industrial chatbot.</span></li>
+<li><strong>Vision-based Measurement and Alignment System</strong> <span class="muted">(2026 – Present)</span><span class="entry-details">Developing vision-based measurement (µm) and alignment control algorithms for battery manufacturing equipment.</span></li>
 </ul></section>
 
 <section><h2>Tech Stack</h2><p><strong>Core Stack:</strong> Python, FastAPI, PyTorch</p><p><strong>Experienced:</strong> JavaScript, C++, Node.js, NestJS</p></section>
