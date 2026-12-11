@@ -13,7 +13,7 @@
   --muted: #555b53;
   --rule: #d8dcd3;
   --link: #315e4d;
-  --serif: Georgia, "Times New Roman", serif;
+  --font: "Segoe UI", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 24px; }
@@ -21,14 +21,14 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 16px/1.7 system-ui, sans-serif;
+  font: 16px/1.65 var(--font);
   overflow-wrap: anywhere;
 }
 header { padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
 section { padding-top: 34px; }
-h1, h2 { font-family: var(--serif); line-height: 1.15; font-weight: 400; }
-h1 { font-size: clamp(2.3rem, 6vw, 3.4rem); margin: 0; letter-spacing: -.045em; }
-h2 { font-size: clamp(1.45rem, 3vw, 1.75rem); margin: 0 0 15px; letter-spacing: -.025em; }
+h1, h2 { line-height: 1.25; font-weight: 650; }
+h1 { font-size: clamp(2.3rem, 6vw, 3.4rem); margin: 0; letter-spacing: -.035em; }
+h2 { font-size: clamp(1.45rem, 3vw, 1.75rem); margin: 0 0 15px; letter-spacing: -.02em; }
 h3 { font-size: 1rem; line-height: 1.5; margin: 22px 0 4px; }
 h3:first-of-type { margin-top: 0; }
 p { margin: 0; }
