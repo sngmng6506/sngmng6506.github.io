@@ -115,16 +115,22 @@ main { min-width: 0; }
 .company-title a:hover { color: var(--link); text-decoration-color: var(--link); }
 .tech-group + .tech-group { margin-top: 14px; }
 .tech-group h3 { margin: 0 0 7px; color: var(--muted); font-size: .8125rem; font-weight: 650; text-transform: uppercase; letter-spacing: .045em; }
-.tech-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.tech-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .tech-list li {
-  padding: 3px 9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 7px 10px;
   border: 1px solid var(--rule);
-  border-radius: 999px;
+  border-radius: 8px;
   background: color-mix(in srgb, var(--link) 7%, var(--paper));
   color: var(--ink);
   font-size: .875rem;
   line-height: 1.4;
 }
+.tech-list img { width: 24px; height: 24px; object-fit: contain; flex: 0 0 auto; }
+.tech-list li:hover { border-color: color-mix(in srgb, var(--link) 55%, var(--rule)); }
 .st [data-group="work"] { --k: #2f6b52; }
 .st [data-group="research"] { --k: #3c5d8f; }
 .st [data-group="education"] { --k: #7a4f86; }
@@ -326,8 +332,8 @@ body { transition: background-color .2s, color .2s; }
 </section>
 <section><h2>Tech Stack</h2>
 <div class="entry-details">
-<div class="tech-group"><h3>Core Stack</h3><ul class="tech-list"><li>Python</li><li>FastAPI</li><li>PyTorch</li></ul></div>
-<div class="tech-group"><h3>Experienced</h3><ul class="tech-list"><li>JavaScript</li><li>C++</li><li>Node.js</li><li>NestJS</li></ul></div>
+<div class="tech-group"><h3>Core Stack</h3><ul class="tech-list"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="">Python</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" alt="">FastAPI</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg" alt="">PyTorch</li></ul></div>
+<div class="tech-group"><h3>Experienced</h3><ul class="tech-list"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="">JavaScript</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="">C++</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="">Node.js</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nestjs/nestjs-original.svg" alt="">NestJS</li></ul></div>
 </div></section>
 <footer>Sangmyeong Lee</footer>
 </main>
