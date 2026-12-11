@@ -98,6 +98,20 @@ main { min-width: 0; }
 }
 .site-pages { column-gap: 28px; row-gap: 16px; }
 .site-pages .site-group { display: grid; justify-items: start; gap: 4px; }
+
+@media (max-width: 48rem) {
+  .site-pages {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    padding-bottom: 8px;
+    margin-bottom: 24px;
+    scrollbar-width: thin;
+  }
+  .site-pages .site-group { flex: 0 0 auto; }
+  .site-pages .site-group-links { flex-wrap: nowrap; white-space: nowrap; }
+}
 .site-group-label { color: var(--ink); font-weight: 650; }
 .site-pages .site-group-links {
   display: flex;

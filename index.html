@@ -106,6 +106,19 @@ main { min-width: 0; }
 @media (min-width: 62rem) {
   .site-pages .site-group-links { display: grid; justify-items: start; gap: 6px; }
 }
+@media (max-width: 48rem) {
+  .site-pages {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    padding-bottom: 8px;
+    margin-bottom: 24px;
+    scrollbar-width: thin;
+  }
+  .site-pages .site-group { flex: 0 0 auto; }
+  .site-pages .site-group-links { flex-wrap: nowrap; white-space: nowrap; }
+}
 .entry-details, .website-list > p {
   padding-inline-start: var(--indent, 1.25rem);
 }
@@ -148,7 +161,8 @@ main { min-width: 0; }
 :root[data-theme="dark"] .st [data-group="build"] { --k: #e5b07a; }
 :root[data-theme="dark"] .st [data-group="competition"] { --k: #f08aa5; }
 :root[data-theme="dark"] .st [data-group="other"] { --k: #b9c0b5; }
-.st-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+.st-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
+.st-hint { margin: 0 0 12px; color: var(--muted); font-size: .75rem; }
 .st-legend { display: flex; flex: 1; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: .75rem; }
 .st-legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 50%; background: var(--k); vertical-align: -1px; }
 .st-nav { display: flex; gap: 6px; }
@@ -204,7 +218,8 @@ main { min-width: 0; }
   padding: 4px 8px 5px;
   border-left: 2px solid var(--k);
   border-radius: 0 6px 6px 0;
-  background: color-mix(in srgb, var(--k) 7%, var(--paper));
+  background: color-mix(in srgb, var(--k) 10%, var(--paper));
+  box-shadow: 0 4px 14px -12px color-mix(in srgb, var(--ink) 55%, transparent);
   font-size: .78rem;
   line-height: 1.3;
 }
@@ -266,7 +281,7 @@ main { min-width: 0; }
   height: 34px;
   padding: 0 11px;
   border: 1px solid var(--rule);
-  border-radius: 50%;
+  border-radius: 999px;
   background: var(--paper);
   color: var(--ink);
   font: 1rem/1 var(--font);
@@ -327,6 +342,7 @@ body { transition: background-color .2s, color .2s; }
 <div class="st" id="st">
 <div class="st-head"><div class="st-legend" aria-hidden="true"><span data-group="work">Work</span><span data-group="research">Research</span><span data-group="education">Education</span><span data-group="build">Projects</span><span data-group="competition">Competitions</span><span data-group="other">Certifications &amp; Community</span></div>
 <div class="st-nav" hidden><button type="button" data-dir="-1" aria-label="Earlier">&#8249;</button><button type="button" data-dir="1" aria-label="Later">&#8250;</button></div></div>
+<p class="st-hint">Drag or use the arrows to explore the timeline. Latest years are shown first.</p>
 <div class="st-scroll"><div class="st-track"></div></div>
 </div>
 </section>
