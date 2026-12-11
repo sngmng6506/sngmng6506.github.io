@@ -111,6 +111,32 @@ main { min-width: 0; }
   padding-inline-start: var(--indent, 1.25rem);
 }
 .entry-details { display: block; }
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline-year { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: 1rem; }
+.timeline-year + .timeline-year { margin-top: 14px; }
+.timeline-year > h3 { margin: 0; font-size: .9375rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.timeline-items { list-style: none; margin: 0; padding: 0 0 0 1rem; border-left: 1px solid var(--rule); }
+.timeline-items li { position: relative; }
+.timeline-items li + li { margin-top: 4px; }
+.timeline-items li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1rem - 4px);
+  top: .65em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--muted);
+}
+.timeline-kind { display: inline-block; min-width: 5.5rem; color: var(--muted); font-size: .75rem; letter-spacing: .02em; text-transform: uppercase; }
+.timeline-items a { color: var(--ink); text-decoration: none; }
+.timeline-items a:hover { color: var(--link); text-decoration: underline; }
+@media (max-width: 480px) {
+  .timeline-year { grid-template-columns: 2.75rem minmax(0, 1fr); gap: .75rem; }
+  .timeline-kind { display: block; min-width: 0; line-height: 1.4; }
+  .timeline-items li + li { margin-top: 8px; }
+}
 </style>
 </head>
 <body>
@@ -150,13 +176,52 @@ main { min-width: 0; }
 <p class="role entry-details">AI Engineer at Hanwha Momentum</p>
 <p class="about entry-details">I develop vision-based measurement and alignment systems for battery manufacturing equipment at <a href="https://m.hanwhamomentum.com/" target="_blank" rel="noopener noreferrer">Hanwha Momentum</a>.</p>
 </header>
+<section id="timeline" aria-labelledby="timeline-heading"><h2 id="timeline-heading">Timeline</h2>
+<ol class="timeline">
+<li class="timeline-year"><h3>2026</h3><ul class="timeline-items">
+<li><span class="timeline-kind">Paper</span> <a href="./education.html#publications">KIIT 2026 Fall Conference poster</a> <span class="muted">(<time datetime="2026-11">2026.11</time>)</span></li>
+<li><span class="timeline-kind">Competition</span> <a href="./attempts.html">SK hynix AI Hackathon</a> <span class="muted">(<time datetime="2026-10">2026.10</time>)</span></li>
+<li><span class="timeline-kind">Website</span> <a href="./side-projects.html#slop-websites">Coin Peek</a> <span class="muted">(<time datetime="2026-10">2026.10</time> – Present)</span></li>
+<li><span class="timeline-kind">Website</span> <a href="./side-projects.html#slop-websites">Rent or Buy</a> <span class="muted">(<time datetime="2026-10">2026.10</time> – Present)</span></li>
+<li><span class="timeline-kind">Certification</span> <a href="./certifications.html">PCCP Lv.2</a> <span class="muted">(<time datetime="2026-05-14">2026.05.14</time>)</span></li>
+<li><span class="timeline-kind">Website</span> <a href="./side-projects.html#slop-websites">Stock Peek</a> <span class="muted">(<time datetime="2026-05">2026.05</time> – Present)</span></li>
+<li><span class="timeline-kind">Startup</span> <a href="./side-projects.html#projects">Caffeine Flow</a> <span class="muted">(<time datetime="2026-04">2026.04</time> – Present)</span></li>
+<li><span class="timeline-kind">Community</span> <a href="./community.html">IT &amp; AI study group organizer</a> <span class="muted">(<time datetime="2026-01">2026.01</time> – Present)</span></li>
+<li><span class="timeline-kind">Work</span> <a href="#industry-projects">Vision-based Measurement and Alignment System</a> <span class="muted">(<time datetime="2026">2026</time> – Present)</span></li>
+</ul></li>
+<li class="timeline-year"><h3>2025</h3><ul class="timeline-items">
+<li><span class="timeline-kind">Certification</span> <a href="./certifications.html">ADsP</a> <span class="muted">(<time datetime="2025-05-17">2025.05.17</time>)</span></li>
+<li><span class="timeline-kind">Paper</span> <a href="./education.html#publications">Master's thesis</a> <span class="muted">(<time datetime="2025">2025</time>)</span></li>
+<li><span class="timeline-kind">Work</span> <a href="#industry-projects">Vision-based Defect Detection PoC</a> <span class="muted">(<time datetime="2025">2025</time>)</span></li>
+<li><span class="timeline-kind">Work</span> <a href="#industry-projects">LLM-based Chatbot PoC</a> <span class="muted">(<time datetime="2025">2025</time>)</span></li>
+</ul></li>
+<li class="timeline-year"><h3>2024</h3><ul class="timeline-items">
+<li><span class="timeline-kind">Work</span> <a href="#experience">AI Engineer, Hanwha Momentum</a> <span class="muted">(<time datetime="2024-12">2024.12</time> – Present)</span></li>
+<li><span class="timeline-kind">Research</span> <a href="./education.html#graduate-projects">Hyundai Motor Company project</a> <span class="muted">(<time datetime="2024-03">2024.03</time> – <time datetime="2024-11">2024.11</time>)</span></li>
+<li><span class="timeline-kind">Paper</span> <a href="./education.html#publications">KCC 2024 paper</a> <span class="muted">(<time datetime="2024">2024</time>)</span></li>
+</ul></li>
+<li class="timeline-year"><h3>2023</h3><ul class="timeline-items">
+<li><span class="timeline-kind">Paper</span> <a href="./education.html#publications">KISM 2023 posters</a> <span class="muted">(<time datetime="2023-11">2023.11</time>)</span></li>
+<li><span class="timeline-kind">Research</span> <a href="./education.html#graduate-projects">Samsung Electronics project</a> <span class="muted">(<time datetime="2023-10">2023.10</time> – <time datetime="2024-04">2024.04</time>)</span></li>
+<li><span class="timeline-kind">Research</span> <a href="./education.html#graduate-projects">NSR project</a> <span class="muted">(<time datetime="2023-04">2023.04</time> – <time datetime="2023-09">2023.09</time>)</span></li>
+<li><span class="timeline-kind">Education</span> <a href="./education.html#education">M.S. in AI, Hanyang University</a> <span class="muted">(<time datetime="2023-03">2023.03</time> – <time datetime="2025-02">2025.02</time>)</span></li>
+<li><span class="timeline-kind">Paper</span> <a href="./education.html#publications">IEEE Access paper</a> <span class="muted">(<time datetime="2023">2023</time>)</span></li>
+</ul></li>
+<li class="timeline-year"><h3>2022</h3><ul class="timeline-items">
+<li><span class="timeline-kind">Research</span> <a href="./education.html#education">Undergraduate researcher, NSLab</a> <span class="muted">(<time datetime="2022">2022</time>)</span></li>
+</ul></li>
+<li class="timeline-year"><h3>2016</h3><ul class="timeline-items">
+<li><span class="timeline-kind">Education</span> <a href="./education.html#education">B.S. in Physics, The Catholic University of Korea</a> <span class="muted">(<time datetime="2016-03">2016.03</time> – <time datetime="2023-02">2023.02</time>)</span></li>
+</ul></li>
+</ol>
+</section>
 <section id="experience"><h2>Experience</h2>
 <h3>Hanwha Momentum</h3>
 <div class="entry-details">
 <p><strong>AI Engineer</strong> <span class="muted">(<time datetime="2024-12">2024.12</time> – Present)</span></p><ul><li>Developing AI solutions for battery manufacturing equipment.</li></ul>
 </div>
 </section>
-<section><h2>Industry Projects</h2><ul class="entries">
+<section id="industry-projects"><h2>Industry Projects</h2><ul class="entries">
 <li><strong>Vision-based Defect Detection PoC</strong> <span class="muted">(<time datetime="2025">2025</time>)</span><span class="entry-details">Trained and evaluated YOLO- and DETR-based models for industrial defect detection.</span></li>
 <li><strong>LLM-based Chatbot PoC</strong> <span class="muted">(<time datetime="2025">2025</time>)</span><span class="entry-details">Industry–academia project. Implemented and compared RAG, TAG, and fine-tuning approaches for an industrial chatbot.</span></li>
 <li><strong>Vision-based Measurement and Alignment System</strong> <span class="muted">(<time datetime="2026">2026</time> – Present)</span><span class="entry-details">Developing vision-based measurement (µm) and alignment control algorithms for battery manufacturing equipment.</span></li>
