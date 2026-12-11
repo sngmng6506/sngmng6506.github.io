@@ -163,6 +163,7 @@ main { min-width: 0; }
 :root[data-theme="dark"] .st [data-group="other"] { --k: #b9c0b5; }
 .st-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
 .st-hint { margin: 0 0 12px; color: var(--muted); font-size: .75rem; }
+.st-range { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
 .st-legend { display: flex; flex: 1; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: .75rem; }
 .st-legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 50%; background: var(--k); vertical-align: -1px; }
 .st-nav { display: flex; gap: 6px; }
@@ -258,7 +259,8 @@ main { min-width: 0; }
 .gh-graph {
   display: grid;
   grid-template-rows: auto repeat(7, auto);
-  gap: 2px;
+  gap: 1.5px;
+  width: min(100%, 34rem);
 }
 .gh-graph span { aspect-ratio: 1; border-radius: 2px; background: var(--c0); }
 .gh-graph span[data-l="1"] { background: var(--c1); }
@@ -266,7 +268,7 @@ main { min-width: 0; }
 .gh-graph span[data-l="3"] { background: var(--c3); }
 .gh-graph span[data-l="4"] { background: var(--c4); }
 .gh-graph .gh-month { aspect-ratio: auto; background: none; color: var(--muted); font-size: .6875rem; line-height: 1.4; white-space: nowrap; }
-.gh-legend { display: flex; align-items: center; justify-content: flex-end; gap: 3px; margin-top: 8px; color: var(--muted); font-size: .75rem; }
+.gh-legend { display: flex; align-items: center; justify-content: flex-end; gap: 3px; width: min(100%, 34rem); margin-top: 6px; color: var(--muted); font-size: .75rem; }
 .gh-legend i { width: 10px; height: 10px; border-radius: 2px; background: var(--c0); }
 .gh-legend span { margin-inline: 4px; }
 .gh-legend[hidden] { display: none; }
@@ -342,7 +344,7 @@ body { transition: background-color .2s, color .2s; }
 <div class="st" id="st">
 <div class="st-head"><div class="st-legend" aria-hidden="true"><span data-group="work">Work</span><span data-group="research">Research</span><span data-group="education">Education</span><span data-group="build">Projects</span><span data-group="competition">Competitions</span><span data-group="other">Certifications &amp; Community</span></div>
 <div class="st-nav" hidden><button type="button" data-dir="-1" aria-label="Earlier">&#8249;</button><button type="button" data-dir="1" aria-label="Later">&#8250;</button></div></div>
-<p class="st-hint">Drag or use the arrows to explore the timeline. Latest years are shown first.</p>
+<p class="st-hint"><span class="st-range"></span> · Drag or use the arrows to explore the timeline.</p>
 <div class="st-scroll"><div class="st-track"></div></div>
 </div>
 </section>
@@ -553,12 +555,29 @@ body { transition: background-color .2s, color .2s; }
 
   const scroller = root.querySelector('.st-scroll');
   const nav = root.querySelector('.st-nav');
+  const range = root.querySelector('.st-range');
   const [prev, next] = nav.querySelectorAll('button');
   const sync = () => {
     const max = scroller.scrollWidth - scroller.clientWidth;
     nav.hidden = max < 4;
     prev.disabled = scroller.scrollLeft < 4;
     next.disabled = scroller.scrollLeft > max - 4;
+    const years = [...track.querySelectorAll('.st-year')].map(el => ({
+      year: Number(el.textContent),
+      x: parseFloat(el.style.left),
+    }));
+    const visible = years.filter(({ x }) => x >= scroller.scrollLeft - 20 && x <= scroller.scrollLeft + scroller.clientWidth + 20);
+    if (visible.length) {
+      const first = visible[0].year;
+      const last = visible[visible.length - 1].year;
+      range.textContent = first === last ? String(first) : `${first}–${last}`;
+    } else {
+      const viewportMiddle = scroller.scrollLeft + scroller.clientWidth / 2;
+      const nearest = years.reduce((best, item) =>
+        Math.abs(item.x - viewportMiddle) < Math.abs(best.x - viewportMiddle) ? item : best
+      , years[0]);
+      range.textContent = nearest?.year ? String(nearest.year) : '';
+    }
   };
   nav.addEventListener('click', e => {
     const dir = Number(e.target.closest('button')?.dataset.dir);
@@ -585,8 +604,10 @@ body { transition: background-color .2s, color .2s; }
     drag = null;
     scroller.classList.remove('is-dragging');
   });
-  scroller.scrollLeft = scroller.scrollWidth;
-  sync();
+  requestAnimationFrame(() => {
+    scroller.scrollLeft = scroller.scrollWidth;
+    requestAnimationFrame(sync);
+  });
 })();
 </script>
 <script>
