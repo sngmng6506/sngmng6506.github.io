@@ -110,6 +110,21 @@ main { min-width: 0; }
   padding-inline-start: var(--indent, 1.25rem);
 }
 .entry-details { display: block; }
+.company-title { margin-bottom: 0; }
+.company-title a { color: var(--ink); text-decoration-color: var(--rule); }
+.company-title a:hover { color: var(--link); text-decoration-color: var(--link); }
+.tech-group + .tech-group { margin-top: 14px; }
+.tech-group h3 { margin: 0 0 7px; color: var(--muted); font-size: .8125rem; font-weight: 650; text-transform: uppercase; letter-spacing: .045em; }
+.tech-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.tech-list li {
+  padding: 3px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--link) 7%, var(--paper));
+  color: var(--ink);
+  font-size: .875rem;
+  line-height: 1.4;
+}
 .st [data-group="work"] { --k: #2f6b52; }
 .st [data-group="research"] { --k: #3c5d8f; }
 .st [data-group="education"] { --k: #7a4f86; }
@@ -289,7 +304,7 @@ body { transition: background-color .2s, color .2s; }
 <main>
 <header>
 <h1>Sangmyeong Lee</h1>
-<p class="role entry-details">AI Engineer at Hanwha Momentum</p>
+<p class="role entry-details">AI Engineer</p>
 </header>
 <section id="timeline" aria-labelledby="timeline-heading"><h2 id="timeline-heading">Timeline</h2>
 <div class="st" id="st">
@@ -304,7 +319,7 @@ body { transition: background-color .2s, color .2s; }
 <div class="gh-legend" id="gh-legend" hidden aria-hidden="true"><span>Less</span><i></i><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i><span>More</span></div>
 </section>
 <section id="experience"><h2>Experience</h2>
-<h3>Hanwha Momentum</h3>
+<h3 class="company-title"><a href="https://m.hanwhamomentum.com/" target="_blank" rel="noopener noreferrer">Hanwha Momentum</a></h3>
 <div class="entry-details">
 <p data-timeline="work" data-title="AI Engineer, Hanwha Momentum"><strong>AI Engineer</strong> <span class="muted">(<time datetime="2024-12">2024.12</time> – Present)</span></p><ul><li>Developing AI solutions for battery manufacturing equipment.</li></ul>
 </div>
@@ -312,7 +327,8 @@ body { transition: background-color .2s, color .2s; }
 
 <section><h2>Tech Stack</h2>
 <div class="entry-details">
-<p><strong>Core Stack:</strong> Python, FastAPI, PyTorch</p><p><strong>Experienced:</strong> JavaScript, C++, Node.js, NestJS</p>
+<div class="tech-group"><h3>Core Stack</h3><ul class="tech-list"><li>Python</li><li>FastAPI</li><li>PyTorch</li></ul></div>
+<div class="tech-group"><h3>Experienced</h3><ul class="tech-list"><li>JavaScript</li><li>C++</li><li>Node.js</li><li>NestJS</li></ul></div>
 </div></section>
 <footer>Sangmyeong Lee</footer>
 </main>
