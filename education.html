@@ -13,8 +13,7 @@
   --muted: #555b53;
   --rule: #d8dcd3;
   --link: #315e4d;
-  --indent: 1.25rem;
-  --serif: Georgia, "Times New Roman", serif;
+  --font: "Segoe UI", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 24px; }
@@ -22,16 +21,14 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 16px/1.7 system-ui, sans-serif;
+  font: 16px/1.65 var(--font);
   overflow-wrap: anywhere;
 }
-main { max-width: 48rem; margin-inline: auto; padding: clamp(32px, 8vw, 92px) 24px 56px; }
-header, section { border-bottom: 1px solid var(--rule); }
-header { padding-bottom: 25px; }
-section { padding-block: 31px; }
-h1, h2 { font-family: var(--serif); line-height: 1.15; font-weight: 400; }
-h1 { font-size: clamp(2.6rem, 8vw, 4.25rem); margin: 0; letter-spacing: -.045em; }
-h2 { font-size: clamp(1.65rem, 4vw, 2rem); margin: 0 0 15px; letter-spacing: -.025em; }
+header { padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+section { padding-top: 34px; }
+h1, h2 { line-height: 1.25; font-weight: 650; }
+h1 { font-size: clamp(2.3rem, 6vw, 3.4rem); margin: 0; letter-spacing: -.035em; }
+h2 { font-size: clamp(1.45rem, 3vw, 1.75rem); margin: 0 0 15px; letter-spacing: -.02em; }
 h3 { font-size: 1rem; line-height: 1.5; margin: 22px 0 4px; }
 h3:first-of-type { margin-top: 0; }
 p { margin: 0; }
@@ -45,19 +42,16 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 .profile-links { margin-top: 17px; }
 .section-nav { margin-top: 20px; }
 .section-nav a { color: var(--ink); font-weight: 650; }
-ul { margin: 6px 0 0; padding-inline-start: var(--indent); }
+ul { margin: 6px 0 0; padding-left: 20px; }
 li + li { margin-top: 6px; }
 .entries { list-style: none; padding: 0; }
-.entries > li + li { margin-top: 0; padding-top: 15px; border-top: 1px solid var(--rule); }
-.entries > li { padding-bottom: 15px; }
-.entries > li:last-child { padding-bottom: 0; }
+.entries > li + li { margin-top: 18px; }
 .publication-title { display: block; font-weight: 650; }
 .publication-meta { display: block; color: var(--muted); font-size: .875rem; }
 .muted, time { color: var(--muted); font-size: .875rem; font-weight: 400; }
-footer { margin-top: 16px; color: var(--muted); font-size: .8125rem; }
+footer { margin-top: 42px; color: var(--muted); font-size: .8125rem; }
 @media (max-width: 480px) {
-  main { padding-inline: 20px; }
-  section { padding-block: 25px; }
+  section { padding-top: 27px; }
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -69,22 +63,44 @@ footer { margin-top: 16px; color: var(--muted); font-size: .8125rem; }
     --link: #a9d1bb;
   }
 }
-main { position: relative; }
-.site-pages { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 20px; font-size: .875rem; }
-.site-pages a {
-  display: inline-block;
-  padding: 4px 10px;
-  border-left: 2px solid var(--rule);
+.site-layout {
+  width: min(100% - 40px, 42rem);
+  margin-inline: auto;
+  padding-block: clamp(28px, 6vw, 76px) 56px;
 }
-.site-pages a:hover { border-color: var(--link); }
-@media (min-width: 76rem) {
-  .site-pages { flex-direction: column; align-items: flex-start; position: absolute; top: clamp(32px, 8vw, 92px); right: calc(100% + 12px); white-space: nowrap; }
+main { min-width: 0; }
+.site-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-block-end: 32px;
+  font-size: .875rem;
 }
-.site-pages a[aria-current="page"] { border-color: var(--link); font-weight: 700; }
+.site-pages a, .profile-links a { color: var(--muted); text-decoration: none; }
+.site-pages a:hover, .profile-links a:hover { color: var(--link); text-decoration: underline; }
+.site-pages a[aria-current="page"] { color: var(--ink); font-weight: 700; }
+@media (min-width: 62rem) {
+  .site-layout {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 42rem);
+    align-items: start;
+    gap: 3.5rem;
+    width: min(100% - 64px, 56.5rem);
+  }
+  .site-pages {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    position: sticky;
+    top: 32px;
+    padding-top: 8px;
+    margin: 0;
+  }
+}
 </style>
 </head>
 <body>
-<main>
+<div class="site-layout">
 <nav class="site-pages" aria-label="Site pages">
 <a href="./">Home</a>
 <a href="./education.html" aria-current="page">Education &amp; Research</a>
@@ -93,9 +109,14 @@ main { position: relative; }
 <a href="./community.html">Study &amp; Community</a>
 <a href="./attempts.html">Attempts</a>
 </nav>
+<main>
 <header>
 <h1 style="margin-top: 16px">Education &amp; Research</h1>
 </header>
+<section id="research">
+<h2>Research Interests</h2>
+<p>I study how to make explanations for tabular and time-series models more reliable. I’m interested in the Rashomon effect, where models with similar predictive performance can give different explanations, and in methods for stable feature selection.</p>
+</section>
 <section>
 <h2>Education</h2>
 <h3>Hanyang University – AI Graduate School</h3><p><strong>M.S. in Artificial Intelligence</strong> <span class="muted">(2023.03 – 2025.02)</span><br>Affiliation: <a href="https://dilab.hanyang.ac.kr/">DI Lab (Data Intelligence Lab)</a></p>
@@ -108,5 +129,6 @@ main { position: relative; }
 </ul></section>
 <footer>Sangmyeong Lee</footer>
 </main>
+</div>
 </body>
 </html>
