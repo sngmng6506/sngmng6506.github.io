@@ -48,6 +48,7 @@ li + li { margin-top: 6px; }
 .entries { list-style: none; }
 .entries > li + li { margin-top: 18px; }
 .muted, time { color: var(--muted); font-size: .875rem; font-weight: 400; }
+.muted { white-space: nowrap; }
 footer { margin-top: 42px; color: var(--muted); font-size: .8125rem; }
 @media (max-width: 480px) {
   section { padding-top: 27px; }
@@ -151,7 +152,7 @@ main { min-width: 0; }
 <header>
 <h1 style="margin-top: 16px">Attempts</h1>
 </header>
-<section class="website-list" aria-label="Competition attempts"><h2>SK hynix AI Hackathon <span class="muted">(2026.10)</span></h2><ul><li><strong>Result:</strong> Passed the first preliminary round, but was eliminated in the second.</li><li><strong>Takeaway:</strong> After submission, AI-generated questions revealed gaps in my understanding of the technical concepts behind my implementation.</li></ul></section>
+<section class="website-list" aria-label="Competition attempts"><h2>SK hynix AI Hackathon <span class="muted">(<time datetime="2026-10">2026.10</time>)</span></h2><ul><li><strong>Result:</strong> Passed the first preliminary round, but was eliminated in the second.</li><li><strong>Takeaway:</strong> After submission, AI-generated questions revealed gaps in my understanding of the technical concepts behind my implementation.</li></ul></section>
 <footer>Sangmyeong Lee</footer>
 </main>
 </div>

@@ -46,6 +46,7 @@ li + li { margin-top: 6px; }
 .entries { list-style: none; padding-inline-start: 0; }
 .entries > li + li { margin-top: 18px; }
 .muted, time { color: var(--muted); font-size: .875rem; font-weight: 400; }
+.muted { white-space: nowrap; }
 footer { margin-top: 42px; color: var(--muted); font-size: .8125rem; }
 @media (max-width: 480px) {
   section { padding-top: 27px; }
@@ -152,13 +153,13 @@ main { min-width: 0; }
 <section id="experience"><h2>Experience</h2>
 <h3>Hanwha Momentum</h3>
 <div class="entry-details">
-<p><strong>AI Engineer</strong> <span class="muted">(2024.12 – Present)</span></p><ul><li>Developing AI solutions for battery manufacturing equipment.</li></ul>
+<p><strong>AI Engineer</strong> <span class="muted">(<time datetime="2024-12">2024.12</time> – Present)</span></p><ul><li>Developing AI solutions for battery manufacturing equipment.</li></ul>
 </div>
 </section>
 <section><h2>Industry Projects</h2><ul class="entries">
-<li><strong>Vision-based Defect Detection PoC</strong> <span class="muted">(2025)</span><span class="entry-details">Trained and evaluated YOLO- and DETR-based models for industrial defect detection.</span></li>
-<li><strong>LLM-based Chatbot PoC</strong> <span class="muted">(Industry–Academia Project, 2025)</span><span class="entry-details">Implemented and compared RAG, TAG, and fine-tuning approaches for an industrial chatbot.</span></li>
-<li><strong>Vision-based Measurement and Alignment System</strong> <span class="muted">(2026 – Present)</span><span class="entry-details">Developing vision-based measurement (µm) and alignment control algorithms for battery manufacturing equipment.</span></li>
+<li><strong>Vision-based Defect Detection PoC</strong> <span class="muted">(<time datetime="2025">2025</time>)</span><span class="entry-details">Trained and evaluated YOLO- and DETR-based models for industrial defect detection.</span></li>
+<li><strong>LLM-based Chatbot PoC</strong> <span class="muted">(<time datetime="2025">2025</time>)</span><span class="entry-details">Industry–academia project. Implemented and compared RAG, TAG, and fine-tuning approaches for an industrial chatbot.</span></li>
+<li><strong>Vision-based Measurement and Alignment System</strong> <span class="muted">(<time datetime="2026">2026</time> – Present)</span><span class="entry-details">Developing vision-based measurement (µm) and alignment control algorithms for battery manufacturing equipment.</span></li>
 </ul></section>
 
 <section><h2>Tech Stack</h2>
