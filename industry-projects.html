@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Industry projects by Sangmyeong Lee.">
+<title>Industry Projects · Sangmyeong Lee</title>
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #fbfaf7;
+  --ink: #252824;
+  --muted: #555b53;
+  --rule: #d8dcd3;
+  --link: #315e4d;
+  --indent: 1.25rem;
+  --font: "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.65 var(--font);
+  overflow-wrap: anywhere;
+}
+header { padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+section { padding-top: 34px; }
+h1, h2 { line-height: 1.25; font-weight: 650; }
+h1 { font-size: clamp(2.3rem, 6vw, 3.4rem); margin: 0; letter-spacing: -.035em; }
+h2 { font-size: clamp(1.45rem, 3vw, 1.75rem); margin: 0 0 15px; letter-spacing: -.02em; }
+h3 { font-size: 1rem; line-height: 1.5; margin: 22px 0 4px; }
+h3:first-of-type { margin-top: 0; }
+p { margin: 0; }
+p + p, ul + p { margin-top: 10px; }
+.role { margin-top: 8px; font-size: 1.05rem; color: var(--muted); }
+.about { margin-top: 18px; }
+a { color: var(--link); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+.links, .section-nav { display: flex; flex-wrap: wrap; gap: 6px 17px; font-size: .875rem; }
+.profile-links { margin-top: 17px; }
+.section-nav { margin-top: 20px; }
+.section-nav a { color: var(--ink); font-weight: 650; }
+ul { margin: 6px 0 0; padding-inline-start: var(--indent, 1.25rem); }
+li + li { margin-top: 6px; }
+.entries { list-style: none; }
+.entries > li + li { margin-top: 18px; }
+.muted, time { color: var(--muted); font-size: .875rem; font-weight: 400; }
+.muted { white-space: nowrap; }
+footer { margin-top: 42px; color: var(--muted); font-size: .8125rem; }
+@media (max-width: 480px) {
+  section { padding-top: 27px; }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1b211e;
+  --ink: #ecf0e9;
+  --muted: #b5c1b6;
+  --rule: #3c4840;
+  --link: #a9d1bb;
+}
+.company-projects { list-style: none; margin: 8px 0 0; padding-inline-start: var(--indent); }
+.company-projects > li { padding-inline-start: 1rem; border-left: 2px solid var(--rule); }
+.company-projects > li + li { margin-top: 18px; }
+.company-projects h3 { margin: 0 0 3px; }
+.company-projects p { color: var(--muted); }
+.site-layout {
+  width: min(100% - 40px, 42rem);
+  margin-inline: auto;
+  padding-block: clamp(28px, 6vw, 76px) 56px;
+}
+main { min-width: 0; }
+.site-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-block-end: 32px;
+  font-size: .875rem;
+}
+.site-pages a, .profile-links a { color: var(--muted); text-decoration: none; }
+.site-pages a:hover, .profile-links a:hover { color: var(--link); text-decoration: underline; }
+.site-pages a[aria-current="page"] { color: var(--ink); font-weight: 700; }
+@media (min-width: 62rem) {
+  .site-layout {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 42rem);
+    align-items: start;
+    gap: 3.5rem;
+    width: min(100% - 64px, 56.5rem);
+  }
+  .site-pages {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    position: sticky;
+    top: 32px;
+    padding-top: 8px;
+    margin: 0;
+  }
+}
+.site-pages { column-gap: 28px; row-gap: 16px; }
+.site-pages .site-group { display: grid; justify-items: start; gap: 4px; }
+.site-group-label { color: var(--ink); font-weight: 650; }
+.site-pages .site-group-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding-inline-start: var(--indent, 1.25rem);
+}
+@media (min-width: 62rem) {
+  .site-pages .site-group-links { display: grid; justify-items: start; gap: 6px; }
+}
+.entry-details, .website-list > p {
+  padding-inline-start: var(--indent, 1.25rem);
+}
+.entry-details { display: block; }
+.theme-toggle {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  min-width: 70px;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1 var(--font);
+  cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--link); color: var(--link); }
+.theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.theme-toggle::before { content: "\263E Dark"; font-size: .8125rem; }
+:root[data-theme="dark"] .theme-toggle::before { content: "\2600 Light"; }
+body { transition: background-color .2s, color .2s; }
+</style>
+</head>
+<body>
+<button class="theme-toggle" type="button" aria-label="Toggle dark mode" onclick="const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; localStorage.setItem('theme', t);"></button>
+<div class="site-layout">
+<nav class="site-pages" aria-label="Site pages">
+<div class="site-group">
+<p class="site-group-label">Main</p>
+<div class="site-group-links">
+<a href="./">Home</a>
+<a href="./industry-projects.html" aria-current="page">Industry Projects</a>
+<a href="./education.html">Education &amp; Research</a>
+<a href="./side-projects.html">Side Projects &amp; Competitions</a>
+<a href="./certifications.html">Certifications</a>
+<a href="./community.html">Study &amp; Community</a>
+<a href="./attempts.html">Attempts</a>
+<a href="https://github.com/sngmng6506/sngmng6506/blob/main/portfolio_260808.pdf" target="_blank" rel="noopener noreferrer">Portfolio (PDF)</a>
+</div>
+</div>
+<div class="site-group">
+<p class="site-group-label">Blog</p>
+<div class="site-group-links">
+<a href="https://lifes-ng.tistory.com/" target="_blank" rel="noopener noreferrer">Research Notes</a>
+<a href="https://velog.io/@sngmng6506/posts" target="_blank" rel="noopener noreferrer">Engineering Notes</a>
+</div>
+</div>
+<div class="site-group">
+<p class="site-group-label">Contact</p>
+<div class="site-group-links">
+<a href="mailto:sngmng6506@gmail.com">Email</a>
+<a href="https://github.com/sngmng6506" target="_blank" rel="noopener noreferrer">GitHub</a>
+<a href="https://www.linkedin.com/in/sangmyeong-lee-a6a202268/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+</div>
+</div>
+</nav>
+<main>
+<header>
+<h1 style="margin-top: 16px">Industry Projects</h1>
+</header>
+<section id="hanwha-momentum"><h2>Hanwha Momentum</h2>
+<ul class="company-projects">
+<li data-timeline="work" data-kind="Industry" data-title="Vision-based Defect Detection PoC"><h3>Vision-based Defect Detection PoC <span class="muted">(<time datetime="2025">2025</time>)</span></h3><p>Trained and evaluated YOLO- and DETR-based models for industrial defect detection.</p></li>
+<li data-timeline="work" data-kind="Industry" data-title="LLM-based Chatbot PoC"><h3>LLM-based Chatbot PoC <span class="muted">(<time datetime="2025">2025</time>)</span></h3><p>Industry–academia project. Implemented and compared RAG, TAG, and fine-tuning approaches for an industrial chatbot.</p></li>
+<li data-timeline="work" data-kind="Industry" data-title="Vision-based Measurement and Alignment System"><h3>Vision-based Measurement and Alignment System <span class="muted">(<time datetime="2026">2026</time> – Present)</span></h3><p>Developing vision-based measurement (µm) and alignment control algorithms for battery manufacturing equipment. Also implemented contamination detection algorithms and an automatic camera exposure control feature.</p></li>
+</ul></section>
+<footer>Sangmyeong Lee</footer>
+</main>
+</div>
+</body>
+</html>

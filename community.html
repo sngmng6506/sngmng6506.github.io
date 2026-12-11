@@ -119,11 +119,11 @@ main { min-width: 0; }
   z-index: 10;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
+  min-width: 70px;
+  height: 34px;
+  padding: 0 11px;
   border: 1px solid var(--rule);
-  border-radius: 50%;
+  border-radius: 999px;
   background: var(--paper);
   color: var(--ink);
   font: 1rem/1 var(--font);
@@ -131,8 +131,8 @@ main { min-width: 0; }
 }
 .theme-toggle:hover { border-color: var(--link); color: var(--link); }
 .theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
-.theme-toggle::before { content: "\263E"; }
-:root[data-theme="dark"] .theme-toggle::before { content: "\2600"; }
+.theme-toggle::before { content: "\263E Dark"; font-size: .8125rem; }
+:root[data-theme="dark"] .theme-toggle::before { content: "\2600 Light"; }
 body { transition: background-color .2s, color .2s; }
 </style>
 </head>
@@ -144,6 +144,7 @@ body { transition: background-color .2s, color .2s; }
 <p class="site-group-label">Main</p>
 <div class="site-group-links">
 <a href="./">Home</a>
+<a href="./industry-projects.html">Industry Projects</a>
 <a href="./education.html">Education &amp; Research</a>
 <a href="./side-projects.html">Side Projects &amp; Competitions</a>
 <a href="./certifications.html">Certifications</a>

@@ -132,7 +132,7 @@ main { min-width: 0; }
   height: 30px;
   padding: 0;
   border: 1px solid var(--rule);
-  border-radius: 50%;
+  border-radius: 999px;
   background: var(--paper);
   color: var(--ink);
   font: 1.125rem/1 var(--font);
@@ -236,9 +236,9 @@ main { min-width: 0; }
   z-index: 10;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
+  min-width: 70px;
+  height: 34px;
+  padding: 0 11px;
   border: 1px solid var(--rule);
   border-radius: 50%;
   background: var(--paper);
@@ -248,8 +248,8 @@ main { min-width: 0; }
 }
 .theme-toggle:hover { border-color: var(--link); color: var(--link); }
 .theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
-.theme-toggle::before { content: "\263E"; }
-:root[data-theme="dark"] .theme-toggle::before { content: "\2600"; }
+.theme-toggle::before { content: "\263E Dark"; font-size: .8125rem; }
+:root[data-theme="dark"] .theme-toggle::before { content: "\2600 Light"; }
 body { transition: background-color .2s, color .2s; }
 </style>
 </head>
@@ -261,6 +261,7 @@ body { transition: background-color .2s, color .2s; }
 <p class="site-group-label">Main</p>
 <div class="site-group-links">
 <a href="./" aria-current="page">Home</a>
+<a href="./industry-projects.html">Industry Projects</a>
 <a href="./education.html">Education &amp; Research</a>
 <a href="./side-projects.html">Side Projects &amp; Competitions</a>
 <a href="./certifications.html">Certifications</a>
@@ -308,11 +309,6 @@ body { transition: background-color .2s, color .2s; }
 <p data-timeline="work" data-title="AI Engineer, Hanwha Momentum"><strong>AI Engineer</strong> <span class="muted">(<time datetime="2024-12">2024.12</time> – Present)</span></p><ul><li>Developing AI solutions for battery manufacturing equipment.</li></ul>
 </div>
 </section>
-<section id="industry-projects"><h2>Industry Projects</h2><ul class="entries">
-<li data-timeline="work"><strong>Vision-based Defect Detection PoC</strong> <span class="muted">(<time datetime="2025">2025</time>)</span><span class="entry-details">Trained and evaluated YOLO- and DETR-based models for industrial defect detection.</span></li>
-<li data-timeline="work"><strong>LLM-based Chatbot PoC</strong> <span class="muted">(<time datetime="2025">2025</time>)</span><span class="entry-details">Industry–academia project. Implemented and compared RAG, TAG, and fine-tuning approaches for an industrial chatbot.</span></li>
-<li data-timeline="work"><strong>Vision-based Measurement and Alignment System</strong> <span class="muted">(<time datetime="2026">2026</time> – Present)</span><span class="entry-details">Developing vision-based measurement (µm) and alignment control algorithms for battery manufacturing equipment.</span></li>
-</ul></section>
 
 <section><h2>Tech Stack</h2>
 <div class="entry-details">
