@@ -284,3 +284,25 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
 }
 @media (min-width: 62rem) { .site-pages { max-height: calc(100vh - 64px); overflow-y: auto; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+
+/* Official institution symbols: keep their original proportions and colours. */
+.institution-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+.institution-heading > span, .institution-heading > a { min-width: 0; }
+.institution-mark {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  object-position: center;
+}
+.institution-mark-hanwha { padding: 8px; }
+@media (max-width: 480px) {
+  .institution-heading { gap: 10px; }
+}
