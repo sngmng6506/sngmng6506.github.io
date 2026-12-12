@@ -170,7 +170,7 @@ main section > ul:not(.entries):not(.tech-list),
 .st-group { border-top: 1px solid var(--rule); padding: 8px 0; }
 .st-group h3 { margin: 0 0 3px; color: var(--muted); font-size: .8125rem; }
 .st-row { color: var(--ink); text-decoration: none; font-size: .875rem; line-height: 1.35; padding-block: 4px; }
-.st a:hover { text-decoration: underline; color: var(--link); }
+.st a:hover { text-decoration: none; color: var(--ink); }
 .st-plot { position: relative; height: 19px; background-image: var(--year-grid, none); }
 .st[data-compressed="true"] .st-plot::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--compressed-end); border-right: 1px dashed var(--muted); background: color-mix(in srgb, var(--muted) 5%, transparent); pointer-events: none; }
 .st-mark { position: absolute; top: 6px; height: 7px; min-width: 3px; border-radius: 5px; background: var(--k, var(--link)); }
