@@ -1,0 +1,43 @@
+name: Refresh contribution snapshot
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: contribution-snapshot
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and validate public contributions
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, pathlib, datetime
+          url = 'https://github-contributions-api.jogruber.de/v4/sngmng6506?y=last'
+          with urllib.request.urlopen(url, timeout=20) as response:
+              data = json.load(response)
+          days = data['contributions']
+          if not isinstance(days, list) or not 300 <= len(days) <= 380:
+              raise ValueError('Unexpected contribution count')
+          for day in days:
+              datetime.date.fromisoformat(day['date'])
+              if type(day['count']) is not int or day['count'] < 0 or type(day['level']) is not int or not 0 <= day['level'] <= 4:
+                  raise ValueError('Invalid contribution record')
+          path = pathlib.Path('assets/contributions.json')
+          path.parent.mkdir(exist_ok=True)
+          path.write_text(json.dumps({'contributions': days}, separators=(',', ':')) + '\n', encoding='utf-8')
+          PY
+      - name: Save changed snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/contributions.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh public contribution snapshot"
+            git push
+          fi
