@@ -3,6 +3,12 @@
   if (!root) return;
   const kinds = { work: 'Work', research: 'Research', education: 'Education', build: 'Project', other: 'Other' };
   const status = document.querySelector('.timeline-status');
+  // Fallback for older cached detail-page markup; prefer the current page mark.
+  const institutionMarks = {
+  "hanwha-momentum": "https://www.hanwhamomentum.com/_resource/momentum/images/company/ci/ci_logo_b.png",
+  "hanyang-ms": "https://www.hanyang.ac.kr/documents/20122/350734610/HYU_symbol_basic_th.png/8b1ae965-0eb2-07de-565e-e6ce688e7356?download=true&t=1776057163083",
+  "catholic-university-bs": "https://www.catholic.ac.kr/_res/cuk/ko/img/common/menu01/simbol_img01.jpg"
+};
   const shortTitles = {
     'catholic-university-bs': 'B.S. Physics',
     'hanyang-ms': 'M.S. AI',
@@ -36,7 +42,7 @@
       kind,
       title,
       shortTitle: shortTitles[anchor] || title,
-      institutionMark: institutionMark?.getAttribute('src') || null,
+      institutionMark: institutionMark?.getAttribute('src') || institutionMarks[anchor] || null,
       institutionMarkHanwha: institutionMark?.classList.contains('institution-mark-hanwha') || false,
       href: url + (anchor ? `#${anchor}` : ''),
       dates: document.importNode(dates, true),
@@ -45,7 +51,9 @@
   const pages = [...new Set([...document.querySelectorAll('.site-pages a[href^="./"]')]
     .map(a => a.getAttribute('href')).filter(href => href !== './'))];
   const fetched = await Promise.allSettled(pages.map(async page => {
-    const res = await fetch(page, { signal: AbortSignal.timeout(8000) });
+    const source = new URL(page, document.baseURI);
+    source.searchParams.set('v', '20261212-marks2');
+    const res = await fetch(source, { cache: 'no-cache', signal: AbortSignal.timeout(8000) });
     if (!res.ok) throw new Error('Page unavailable');
     return collect(new DOMParser().parseFromString(await res.text(), 'text/html'), page);
   }));
@@ -111,8 +119,8 @@
       const mark = document.createElement('img');
       mark.className = 'st-institution-mark' + (entry.institutionMarkHanwha ? ' st-institution-mark-hanwha' : '');
       mark.alt = '';
-      mark.width = 20;
-      mark.height = 20;
+      mark.width = 14;
+      mark.height = 14;
       mark.decoding = 'async';
       mark.referrerPolicy = 'no-referrer';
       mark.addEventListener('error', () => mark.remove(), { once: true });
