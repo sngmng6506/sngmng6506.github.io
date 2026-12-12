@@ -164,20 +164,34 @@
     label.dataset.short = '’' + String(year).slice(-2);
     label.style.left = position(Date.UTC(year, 0, 1)) + '%';
   }
+  let motionObserver;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    motionObserver = new IntersectionObserver(changes => {
+      for (const change of changes) {
+        if (!change.isIntersecting) continue;
+        change.target.classList.add('is-revealed');
+        motionObserver.unobserve(change.target);
+      }
+    }, { threshold: 0.15 });
+  }
   const groups = { education: 'Education', work: 'Work', research: 'Research', build: 'Projects', competition: 'Competitions', other: 'Certifications & Community' };
   for (const [key, label] of Object.entries(groups)) {
     const items = entries.filter(entry => entry.group === key);
     if (!items.length) continue;
     const group = addGroup(desktop, label);
     group.dataset.group = key;
-    for (const entry of items) {
+    for (const [index, entry] of items.entries()) {
       const link = addLink(group, entry, 'st-row');
+      link.style.setProperty('--reveal-delay', Math.min(index, 5) * 55 + 'ms');
       const plot = append(link, 'span', 'st-plot');
       plot.setAttribute('aria-hidden', 'true');
       const mark = append(plot, 'span', entry.point ? 'st-mark st-point' : 'st-mark');
       const start = position(entry.s);
       mark.style.left = 'min(' + start + '%, calc(100% - ' + (entry.point ? 8 : 3) + 'px))';
       if (!entry.point) mark.style.width = Math.max(0, position(entry.e) - start) + '%';
+      if (motionObserver) motionObserver.observe(link);
+      else if (!reduceMotion) link.classList.add('is-revealed');
     }
   }
 })();
