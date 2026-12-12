@@ -441,3 +441,7 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
 
 /* Logo slot remains reserved even when no image exists or loading fails. */
 .st-mark-slot .project-mark { flex-basis: auto; max-width: 100%; }
+
+/* Optical size correction: preserve the Hyundai logo box and shrink only its visible artwork. */
+.project-mark-wide,
+:root[data-theme="dark"] .project-mark-wide { padding: .18em .32em; }
