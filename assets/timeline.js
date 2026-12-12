@@ -28,12 +28,16 @@
       title = source.textContent.replace(/\s+/g, ' ').trim();
     }
     const anchor = el.closest('[id]')?.id;
+    const institutionMark = [...doc.querySelectorAll('img[data-timeline-mark-for]')]
+      .find(img => img.dataset.timelineMarkFor === anchor);
     const kind = el.dataset.kind || kinds[el.dataset.timeline] || '';
     return {
       group: kind === 'Competition' ? 'competition' : el.dataset.timeline,
       kind,
       title,
       shortTitle: shortTitles[anchor] || title,
+      institutionMark: institutionMark?.getAttribute('src') || null,
+      institutionMarkHanwha: institutionMark?.classList.contains('institution-mark-hanwha') || false,
       href: url + (anchor ? `#${anchor}` : ''),
       dates: document.importNode(dates, true),
     };
@@ -102,7 +106,20 @@
     link.href = entry.href;
     link.title = entry.title + ' · ' + entry.dateLabel;
     link.setAttribute('aria-label', entry.title + ', ' + entry.dateLabel);
-    const title = append(link, 'span', '', '');
+    const label = append(link, 'span', 'st-label');
+    if (entry.institutionMark) {
+      const mark = document.createElement('img');
+      mark.className = 'st-institution-mark' + (entry.institutionMarkHanwha ? ' st-institution-mark-hanwha' : '');
+      mark.alt = '';
+      mark.width = 20;
+      mark.height = 20;
+      mark.decoding = 'async';
+      mark.referrerPolicy = 'no-referrer';
+      mark.addEventListener('error', () => mark.remove(), { once: true });
+      mark.src = entry.institutionMark;
+      label.append(mark);
+    }
+    const title = append(label, 'span', 'st-label-text');
     append(title, 'span', 'st-full', entry.title);
     if (entry.shortTitle !== entry.title) {
       append(title, 'span', 'st-short', entry.shortTitle);
