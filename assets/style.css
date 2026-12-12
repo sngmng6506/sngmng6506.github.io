@@ -429,3 +429,11 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
   .st-hover-card:not([hidden]) { animation: st-card-in .15s ease-out both; }
 }
 @keyframes st-card-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Research partners: preserve each source logo's aspect ratio and match text height. */
+.project-mark { object-fit: contain; box-sizing: border-box; height: 1em; border-radius: 2px; }
+.project-mark-wordmark { width: 3em; flex-basis: 3em; }
+.project-mark-wide { width: 1.65em; flex-basis: 1.65em; }
+.project-mark-nsr { width: 1.7em; flex-basis: 1.7em; background: #fff; }
+:root[data-theme="dark"] .project-mark-wordmark,
+:root[data-theme="dark"] .project-mark-wide { background: #f4f6f7; padding: 1px 2px; }

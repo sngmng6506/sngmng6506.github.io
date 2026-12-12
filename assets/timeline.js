@@ -5,11 +5,15 @@
   const status = document.querySelector('.timeline-status');
   // Fallback for older cached detail-page markup; prefer the current page mark.
   const institutionMarks = {
+  "samsung-project": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Samsung_wordmark.svg",
+  "hyundai-project": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Hyundai_symbol.svg",
+  "nsr-project": "https://static.wixstatic.com/media/a52ed6_9e3aa1ea1bab4f70b6f4879c041a57da~mv2.png/v1/fill/w_938%2Ch_511%2Cal_c%2Clg_1%2Cq_90/a52ed6_9e3aa1ea1bab4f70b6f4879c041a57da~mv2.png",
   "nslab": "./assets/nslab-mark.svg",
   "hanwha-momentum": "https://www.hanwhamomentum.com/_resource/momentum/images/company/ci/ci_logo_b.png",
   "hanyang-ms": "https://www.hanyang.ac.kr/documents/20122/350734610/HYU_symbol_basic_th.png/8b1ae965-0eb2-07de-565e-e6ce688e7356?download=true&t=1776057163083",
   "catholic-university-bs": "https://www.catholic.ac.kr/_res/cuk/ko/img/common/menu01/simbol_img01.jpg"
 };
+  const projectMarkVariants = {"samsung-project":"wordmark","hyundai-project":"wide","nsr-project":"nsr"};
   const shortTitles = {
     'catholic-university-bs': 'B.S. Physics',
     'hanyang-ms': 'M.S. AI',
@@ -45,6 +49,7 @@
       shortTitle: shortTitles[anchor] || title,
       institutionMark: institutionMark?.getAttribute('src') || institutionMarks[anchor] || null,
       institutionMarkHanwha: institutionMark?.classList.contains('institution-mark-hanwha') || false,
+      projectMarkVariant: projectMarkVariants[anchor] || null,
       href: url + (anchor ? `#${anchor}` : ''),
       dates: document.importNode(dates, true),
     };
@@ -53,7 +58,7 @@
     .map(a => a.getAttribute('href')).filter(href => href !== './'))];
   const fetched = await Promise.allSettled(pages.map(async page => {
     const source = new URL(page, document.baseURI);
-    source.searchParams.set('v', '20261212-nslab1');
+    source.searchParams.set('v', '20261212-project-marks1');
     const res = await fetch(source, { cache: 'no-cache', signal: AbortSignal.timeout(8000) });
     if (!res.ok) throw new Error('Page unavailable');
     return collect(new DOMParser().parseFromString(await res.text(), 'text/html'), page);
@@ -116,6 +121,7 @@
     if (entry.institutionMark) {
       const mark = document.createElement('img');
       mark.className = 'st-institution-mark' + (entry.institutionMarkHanwha ? ' st-institution-mark-hanwha' : '');
+      if (entry.projectMarkVariant) mark.classList.add('project-mark', 'project-mark-' + entry.projectMarkVariant);
       mark.alt = '';
       mark.width = 14;
       mark.height = 14;
