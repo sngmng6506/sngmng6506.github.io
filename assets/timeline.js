@@ -170,6 +170,42 @@
       }
     }, { threshold: 0.15 });
   }
+  // A single, noninteractive tooltip avoids native link/status popups and layout shifts.
+  const hoverCard = append(document.body, 'div', 'st-hover-card');
+  hoverCard.hidden = true;
+  hoverCard.setAttribute('aria-hidden', 'true'); // Dates already exist in each accessible row.
+  const hoverTitle = append(hoverCard, 'span', 'st-hover-title');
+  const hoverDate = append(hoverCard, 'span', 'st-hover-date');
+  const hoverMedia = window.matchMedia('(hover: hover) and (pointer: fine)');
+  let hoveredRow = null;
+  function clearHover() {
+    if (hoveredRow) hoveredRow.classList.remove('st-highlighted');
+    hoveredRow = null;
+    root.classList.remove('st-inspecting');
+    hoverCard.hidden = true;
+  }
+  function showHover(row, entry, plot, event) {
+    if (!hoverMedia.matches || event.pointerType !== 'mouse') return;
+    clearHover();
+    hoveredRow = row;
+    row.classList.add('st-highlighted');
+    root.classList.add('st-inspecting');
+    hoverTitle.textContent = entry.title;
+    hoverDate.textContent = entry.dateLabel;
+    hoverCard.style.setProperty('--hover-accent', getComputedStyle(row).getPropertyValue('--k').trim() || 'var(--link)');
+    hoverCard.hidden = false;
+    const bounds = plot.getBoundingClientRect();
+    const card = hoverCard.getBoundingClientRect();
+    const margin = 12;
+    const left = Math.max(margin, Math.min(event.clientX - card.width / 2, window.innerWidth - card.width - margin));
+    const above = bounds.top - card.height - 10;
+    const top = above >= margin ? above : Math.min(bounds.bottom + 10, window.innerHeight - card.height - margin);
+    hoverCard.style.left = left + 'px';
+    hoverCard.style.top = Math.max(margin, top) + 'px';
+  }
+  window.addEventListener('scroll', clearHover, { passive: true });
+  window.addEventListener('resize', clearHover, { passive: true });
+  window.addEventListener('blur', clearHover);
   const groups = { education: 'Education', work: 'Work', research: 'Research', build: 'Projects', competition: 'Competitions', other: 'Certifications & Community' };
   for (const [key, label] of Object.entries(groups)) {
     const items = entries.filter(entry => entry.group === key);
@@ -191,6 +227,9 @@
         append(mark, 'span', 'st-glint');
       }
       if (entry.point || entry.ongoing) append(mark, 'span', 'st-halo');
+      row.addEventListener('pointerenter', event => showHover(row, entry, plot, event));
+      row.addEventListener('pointerleave', () => { if (hoveredRow === row) clearHover(); });
+      row.addEventListener('pointercancel', clearHover);
       if (motionObserver) {
         row.classList.add('motion-pending');
         motionObserver.observe(row);
