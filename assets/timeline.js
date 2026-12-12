@@ -118,6 +118,10 @@
   function addRow(group, entry) {
     const row = append(group, 'div', 'st-row');
     const label = append(row, 'span', 'st-label');
+    const title = append(label, 'span', 'st-label-text');
+    append(title, 'span', 'st-full', entry.title);
+    append(title, 'span', 'st-short', entry.shortTitle);
+    append(title, 'span', 'st-date-accessible', ', ' + entry.dateLabel);
     if (entry.institutionMark) {
       const mark = document.createElement('img');
       mark.className = 'st-institution-mark' + (entry.institutionMarkHanwha ? ' st-institution-mark-hanwha' : '');
@@ -129,12 +133,8 @@
       mark.referrerPolicy = 'no-referrer';
       mark.addEventListener('error', () => mark.remove(), { once: true });
       mark.src = entry.institutionMark;
-      label.append(mark);
+      title.append(mark);
     }
-    const title = append(label, 'span', 'st-label-text');
-    append(title, 'span', 'st-full', entry.title);
-    append(title, 'span', 'st-short', entry.shortTitle);
-    append(title, 'span', 'st-date-accessible', ', ' + entry.dateLabel);
     return row;
   }
   entries.sort((a, b) => a.s - b.s || a.title.localeCompare(b.title));
