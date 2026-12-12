@@ -445,3 +445,6 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
 /* Optical size correction: preserve the Hyundai logo box and shrink only its visible artwork. */
 .project-mark-wide,
 :root[data-theme="dark"] .project-mark-wide { padding: .18em .32em; }
+
+/* Publication and competition logo: fit original artwork in the existing logo slot. */
+.project-mark-academic { width: 2em; height: 1em; background: #fff; padding: .06em .12em; }
