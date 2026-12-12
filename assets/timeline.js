@@ -255,7 +255,7 @@
     ];
   }
   const { roots, children } = buildHierarchy(entries);
-  const groups = { education: 'Education & Research', work: 'Work', research: 'Other Research', build: 'Projects', competition: 'Competitions', other: 'Certifications & Community' };
+  const groups = { work: 'Work', education: 'Education & Research', research: 'Other Research', build: 'Projects', competition: 'Competitions', other: 'Certifications & Community' };
   for (const [key, label] of Object.entries(groups)) {
     const items = roots.filter(entry => entry.group === key);
     if (!items.length) continue;
