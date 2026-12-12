@@ -178,13 +178,19 @@
     group.dataset.group = key;
     for (const [index, entry] of items.entries()) {
       const row = addRow(group, entry);
-      row.style.setProperty('--reveal-delay', Math.min(index, 5) * 55 + 'ms');
+      const start = position(entry.s);
+      const delay = Math.round(start * 5) + Math.min(index, 5) * 45;
+      row.style.setProperty('--reveal-delay', delay + 'ms');
+      if (entry.ongoing) row.classList.add('st-ongoing');
       const plot = append(row, 'span', 'st-plot');
       plot.setAttribute('aria-hidden', 'true');
       const mark = append(plot, 'span', entry.point ? 'st-mark st-point' : 'st-mark');
-      const start = position(entry.s);
       mark.style.left = 'min(' + start + '%, calc(100% - ' + (entry.point ? 8 : 3) + 'px))';
-      if (!entry.point) mark.style.width = Math.max(0, position(entry.e) - start) + '%';
+      if (!entry.point) {
+        mark.style.width = Math.max(0, position(entry.e) - start) + '%';
+        append(mark, 'span', 'st-glint');
+      }
+      if (entry.point || entry.ongoing) append(mark, 'span', 'st-halo');
       if (motionObserver) {
         row.classList.add('motion-pending');
         motionObserver.observe(row);

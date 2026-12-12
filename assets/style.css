@@ -346,7 +346,7 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
   }
   .st-row.is-revealed .st-mark {
     transform-origin: left center;
-    animation: st-bar-reveal .65s cubic-bezier(.2,.75,.3,1) var(--reveal-delay, 0ms) backwards;
+    animation: st-bar-reveal .85s cubic-bezier(.15,.75,.25,1) var(--reveal-delay, 0ms) backwards;
   }
   .st-row.is-revealed .st-point {
     transform-origin: center;
@@ -364,3 +364,38 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
 
 /* Inline laboratory mark, aligned to the text baseline. */
 .institution-mark-inline { display: inline-block; width: 1em; height: 1em; margin: 0 .35em 0 0; vertical-align: -.12em; object-fit: contain; }
+
+/* Timeline motion: decorative effects stay inside the real date geometry. */
+.st-glint { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.st-glint::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 25%, rgba(255,255,255,.48) 50%, transparent 75%);
+  transform: translateX(-110%); opacity: 0;
+}
+.st-halo {
+  position: absolute; right: 0; top: 50%;
+  width: 8px; height: 8px; border-radius: 50%;
+  transform: translateY(-50%); pointer-events: none;
+}
+.st-point .st-halo { inset: 0; width: auto; height: auto; transform: none; }
+.st-halo::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--k, var(--link)); border-radius: 50%; opacity: 0; }
+@keyframes st-glint-pass {
+  0% { transform: translateX(-110%); opacity: 0; }
+  20%, 75% { opacity: .85; }
+  100% { transform: translateX(110%); opacity: 0; }
+}
+@keyframes st-halo-ring {
+  0% { transform: scale(.85); opacity: .8; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .st-row.is-revealed .st-glint::after {
+    animation: st-glint-pass .95s ease-in-out calc(var(--reveal-delay, 0ms) + 850ms);
+  }
+  .st-row.is-revealed .st-point .st-halo::after {
+    animation: st-halo-ring .85s ease-out calc(var(--reveal-delay, 0ms) + 350ms);
+  }
+  .st-row.is-revealed.st-ongoing .st-halo::after {
+    animation: st-halo-ring 1.45s ease-out calc(var(--reveal-delay, 0ms) + 900ms) 2;
+  }
+}
