@@ -217,7 +217,7 @@ main section > ul:not(.entries):not(.tech-list),
   display: grid;
   grid-template-rows: auto repeat(7, auto);
   gap: 1.5px;
-  width: min(100%, 34rem);
+  width: 100%;
 }
 .gh-graph span { aspect-ratio: 1; border-radius: 2px; background: var(--c0); }
 .gh-graph span[data-l="1"] { background: var(--c1); }
@@ -225,10 +225,16 @@ main section > ul:not(.entries):not(.tech-list),
 .gh-graph span[data-l="3"] { background: var(--c3); }
 .gh-graph span[data-l="4"] { background: var(--c4); }
 .gh-graph .gh-month { aspect-ratio: auto; background: none; color: var(--muted); font-size: .6875rem; line-height: 1.4; white-space: nowrap; }
-.gh-legend { display: flex; align-items: center; justify-content: flex-end; gap: 3px; width: min(100%, 34rem); margin-top: 6px; color: var(--muted); font-size: .75rem; }
+.gh-legend { display: flex; align-items: center; justify-content: flex-end; gap: 3px; width: 100%; margin-top: 6px; color: var(--muted); font-size: .75rem; }
 .gh-legend i { width: 10px; height: 10px; border-radius: 2px; background: var(--c0); }
 .gh-legend span { margin-inline: 4px; }
 .gh-legend[hidden] { display: none; }
+@media (max-width: 560px) {
+  .gh-graph { gap: 1px; }
+  .gh-graph span:not(.gh-month) { border-radius: 1px; min-width: 0; }
+  .gh-graph .gh-month { font-size: .625rem; }
+  .gh-graph .gh-month-secondary { visibility: hidden; }
+}
 .theme-toggle {
   position: fixed;
   top: 14px;
@@ -469,10 +475,10 @@ body { transition: background-color .2s, color .2s; }
     const pad = new Date(days[0].date + 'T00:00:00Z').getUTCDay();
     const weeks = Math.ceil((days.length + pad) / 7);
     const graph = document.getElementById('gh-graph');
-    graph.style.gridTemplateColumns = `repeat(${weeks}, minmax(9px, 1fr))`;
+    graph.style.gridTemplateColumns = `repeat(${weeks}, minmax(0, 1fr))`;
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const frag = document.createDocumentFragment();
-    let lastMonth = -1, lastLabelWeek = -9;
+    let lastMonth = -1, lastLabelWeek = -9, labelCount = 0;
     days.forEach((d, i) => {
       const idx = i + pad, week = Math.floor(idx / 7), day = idx % 7;
       const month = Number(d.date.slice(5, 7)) - 1;
@@ -481,6 +487,7 @@ body { transition: background-color .2s, color .2s; }
         if (week - lastLabelWeek >= 3 && week <= weeks - 3) {
           const label = document.createElement('span');
           label.className = 'gh-month';
+          if (labelCount++ % 2 === 1) label.classList.add('gh-month-secondary');
           label.textContent = months[month];
           label.style.gridArea = `1 / ${week + 1} / 2 / span 3`;
           frag.append(label);
