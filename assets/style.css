@@ -311,12 +311,13 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
 }
 
 /* Reuse institution symbols in timeline labels without changing the time axis. */
-.st-label { display: block; min-width: 0; }
+.st-label { display: grid; grid-template-columns: 3em minmax(0, 1fr); align-items: start; gap: .45em; min-width: 0; }
+.st-mark-slot { display: flex; align-items: center; justify-content: center; height: 1.35em; min-width: 0; }
 .st-label-text { min-width: 0; overflow-wrap: anywhere; }
-.st-institution-mark { display: inline-block; width: 1em; height: 1em; margin: 0 0 0 .35em; vertical-align: -.12em; object-fit: contain; object-position: center; }
+.st-institution-mark { display: block; flex: 0 0 auto; width: 1em; height: 1em; max-width: 100%; margin: 0; object-fit: contain; object-position: center; }
 .st-institution-mark-hanwha { padding: 0; }
 @container (max-width: 470px) {
-  .st-institution-mark { margin-left: .3em; }
+  .st-label { grid-template-columns: 2.5em minmax(0, 1fr); gap: .3em; }
 }
 
 /* Motion is decorative: the original data and chart geometry are unchanged. */
@@ -437,3 +438,6 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
 .project-mark-nsr { width: 1.7em; flex-basis: 1.7em; background: #fff; }
 :root[data-theme="dark"] .project-mark-wordmark,
 :root[data-theme="dark"] .project-mark-wide { background: #f4f6f7; padding: 1px 2px; }
+
+/* Logo slot remains reserved even when no image exists or loading fails. */
+.st-mark-slot .project-mark { flex-basis: auto; max-width: 100%; }

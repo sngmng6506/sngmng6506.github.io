@@ -118,6 +118,8 @@
   function addRow(group, entry) {
     const row = append(group, 'div', 'st-row');
     const label = append(row, 'span', 'st-label');
+    const markSlot = append(label, 'span', 'st-mark-slot');
+    markSlot.setAttribute('aria-hidden', 'true');
     const title = append(label, 'span', 'st-label-text');
     append(title, 'span', 'st-full', entry.title);
     append(title, 'span', 'st-short', entry.shortTitle);
@@ -133,7 +135,7 @@
       mark.referrerPolicy = 'no-referrer';
       mark.addEventListener('error', () => mark.remove(), { once: true });
       mark.src = entry.institutionMark;
-      title.append(mark);
+      markSlot.append(mark);
     }
     return row;
   }
