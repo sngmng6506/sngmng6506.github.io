@@ -5,171 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Certifications · Sangmyeong Lee">
 <title>Certifications · Sangmyeong Lee</title>
-<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark';</script>
-<style>
-:root {
-  color-scheme: light;
-  --paper: #fbfaf7;
-  --ink: #252824;
-  --muted: #555b53;
-  --rule: #d8dcd3;
-  --link: #315e4d;
-  --indent: 1.25rem;
-  --font: "Segoe UI", system-ui, sans-serif;
-}
-* { box-sizing: border-box; }
-html { scroll-padding-top: 24px; }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: 16px/1.65 var(--font);
-  overflow-wrap: anywhere;
-}
-header { padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
-section { padding-top: 34px; }
-h1, h2 { line-height: 1.25; font-weight: 650; }
-h1 { font-size: clamp(2.3rem, 6vw, 3.4rem); margin: 0; letter-spacing: -.035em; }
-h2 { font-size: clamp(1.45rem, 3vw, 1.75rem); margin: 0 0 15px; letter-spacing: -.02em; }
-h3 { font-size: 1rem; line-height: 1.5; margin: 22px 0 4px; }
-h3:first-of-type { margin-top: 0; }
-p { margin: 0; }
-p + p, ul + p { margin-top: 10px; }
-.role { margin-top: 8px; font-size: 1.05rem; color: var(--muted); }
-.about { margin-top: 18px; }
-a { color: var(--link); text-underline-offset: .2em; }
-a:hover { text-decoration-thickness: 2px; }
-a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
-.links, .section-nav { display: flex; flex-wrap: wrap; gap: 6px 17px; font-size: .875rem; }
-.profile-links { margin-top: 17px; }
-.section-nav { margin-top: 20px; }
-.section-nav a { color: var(--ink); font-weight: 650; }
-ul { margin: 6px 0 0; padding-inline-start: var(--indent, 1.25rem); }
-li + li { margin-top: 6px; }
-.entries { list-style: none; }
-.entries > li + li { margin-top: 18px; }
-.muted, time { color: var(--muted); font-size: .875rem; font-weight: 400; }
-.muted { white-space: nowrap; }
-footer { margin-top: 42px; color: var(--muted); font-size: .8125rem; }
-@media (max-width: 480px) {
-  section { padding-top: 27px; }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --paper: #1b211e;
-  --ink: #ecf0e9;
-  --muted: #b5c1b6;
-  --rule: #3c4840;
-  --link: #a9d1bb;
-}
-.site-layout {
-  width: min(100% - 40px, 42rem);
-  margin-inline: auto;
-  padding-block: clamp(28px, 6vw, 76px) 56px;
-}
-main { min-width: 0; }
-.site-pages {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  margin-block-end: 32px;
-  font-size: .875rem;
-}
-.site-pages a, .profile-links a { color: var(--muted); text-decoration: none; }
-.site-pages a:hover, .profile-links a:hover { color: var(--link); text-decoration: underline; }
-.site-pages a[aria-current="page"] { color: var(--ink); font-weight: 700; }
-@media (min-width: 62rem) {
-  .site-layout {
-    display: grid;
-    grid-template-columns: 11rem minmax(0, 42rem);
-    align-items: start;
-    gap: 3.5rem;
-    width: min(100% - 64px, 56.5rem);
-  }
-  .site-pages {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    position: sticky;
-    top: 32px;
-    padding-top: 8px;
-    margin: 0;
-  }
-}
-.site-pages { column-gap: 28px; row-gap: 16px; }
-.site-pages .site-group { display: grid; justify-items: start; gap: 4px; }
-
-@media (max-width: 48rem) {
-  .site-pages {
-    flex-wrap: nowrap;
-    align-items: flex-start;
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    padding-bottom: 8px;
-    margin-bottom: 24px;
-    scrollbar-width: thin;
-  }
-  .site-pages .site-group { flex: 0 0 auto; }
-  .site-pages .site-group-links { flex-wrap: nowrap; white-space: nowrap; }
-}
-.site-group-label { color: var(--ink); font-weight: 650; }
-.site-pages .site-group-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  padding-inline-start: var(--indent, 1.25rem);
-}
-@media (min-width: 62rem) {
-  .site-pages .site-group-links { display: grid; justify-items: start; gap: 6px; }
-}
-.entry-details, .website-list > p {
-  padding-inline-start: var(--indent, 1.25rem);
-}
-.entry-details { display: block; }
-.entry-details:not(.role),
-.entries > li,
-main section > ul:not(.entries):not(.tech-list),
-.website-list > p {
-  border-left: 2px solid var(--rule);
-  padding-inline-start: 1rem;
-}
-.entries .entry-details {
-  border-left: 0;
-  padding-inline-start: 1rem;
-}
-.entries > li + li { margin-top: 18px; }
-main section > ul {
-  list-style: none;
-  padding-inline-start: 1rem;
-}
-.theme-toggle {
-  position: fixed;
-  top: 14px;
-  right: 14px;
-  z-index: 10;
-  display: grid;
-  place-items: center;
-  min-width: 70px;
-  height: 34px;
-  padding: 0 11px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: var(--paper);
-  color: var(--ink);
-  font: 1rem/1 var(--font);
-  cursor: pointer;
-}
-.theme-toggle:hover { border-color: var(--link); color: var(--link); }
-.theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
-.theme-toggle::before { content: "\263E Dark"; font-size: .8125rem; }
-:root[data-theme="dark"] .theme-toggle::before { content: "\2600 Light"; }
-body { transition: background-color .2s, color .2s; }
-</style>
+<script src="./assets/theme.js"></script>
+<link rel="stylesheet" href="./assets/style.css">
+<link rel="canonical" href="https://sngmng6506.github.io/certifications.html">
 </head>
-<body>
-<button class="theme-toggle" type="button" aria-label="Toggle dark mode" onclick="const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; localStorage.setItem('theme', t);"></button>
+<body data-page="certifications">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="true"></button>
 <div class="site-layout">
-<nav class="site-pages" aria-label="Site pages">
+<div class="mobile-bar"><a href="./">Sangmyeong Lee</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu <span aria-hidden="true">☰</span></button></div>
+<nav id="site-navigation" class="site-pages" aria-label="Site pages">
 <div class="site-group">
 <p class="site-group-label">Main</p>
 <div class="site-group-links">
@@ -199,9 +44,9 @@ body { transition: background-color .2s, color .2s; }
 </div>
 </div>
 </nav>
-<main>
+<main id="main-content">
 <header>
-<h1 style="margin-top: 16px">Certifications</h1>
+<h1>Certifications</h1>
 </header>
 <section aria-label="Certifications"><ul><li id="adsp" data-timeline="other" data-kind="Certification">ADsP <span class="muted">(<time datetime="2025-05-17">2025.05.17</time>)</span></li><li id="pccp" data-timeline="other" data-kind="Certification">PCCP Lv.2 <span class="muted">(<time datetime="2026-05-14">2026.05.14</time>)</span></li></ul></section>
 <footer>Sangmyeong Lee</footer>

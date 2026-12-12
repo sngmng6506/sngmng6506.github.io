@@ -1,0 +1,158 @@
+(async () => {
+  const root = document.getElementById('st');
+  if (!root) return;
+  const kinds = { work: 'Work', research: 'Research', education: 'Education', build: 'Project', other: 'Other' };
+  const status = document.querySelector('.timeline-status');
+  const shortTitles = {
+    'catholic-university-bs': 'B.S. Physics',
+    'hanyang-ms': 'M.S. AI',
+    'hanwha-momentum': 'Hanwha Momentum',
+    'defect-detection': 'Defect Detection',
+    'llm-chatbot': 'LLM Chatbot',
+    'measurement-alignment': 'Vision Measurement',
+    'kiit-poster': 'KIIT 2026',
+    'nslab': 'NSLab Research',
+    'hyundai-project': 'Hyundai Motor Project',
+    'samsung-project': 'Samsung Project',
+    'study-group': 'IT & AI Study Group',
+    'sk-hynix-hackathon': 'SK hynix Hackathon'
+  };
+  const collect = (doc, url) => [...doc.querySelectorAll('[data-timeline]')].map(el => {
+    const dates = el.querySelector('.muted time')?.closest('.muted');
+    if (!dates) return null;
+    let title = el.dataset.title;
+    if (!title) {
+      const inner = /^H[1-6]$/.test(el.tagName) ? null : el.querySelector('strong, a');
+      const source = (inner || el).cloneNode(true);
+      source.querySelectorAll('.muted').forEach(n => n.remove());
+      title = source.textContent.replace(/\s+/g, ' ').trim();
+    }
+    const anchor = el.closest('[id]')?.id;
+    const kind = el.dataset.kind || kinds[el.dataset.timeline] || '';
+    return {
+      group: kind === 'Competition' ? 'competition' : el.dataset.timeline,
+      kind,
+      title,
+      shortTitle: shortTitles[anchor] || title,
+      href: url + (anchor ? `#${anchor}` : ''),
+      dates: document.importNode(dates, true),
+    };
+  }).filter(Boolean);
+  const pages = [...new Set([...document.querySelectorAll('.site-pages a[href^="./"]')]
+    .map(a => a.getAttribute('href')).filter(href => href !== './'))];
+  const fetched = await Promise.allSettled(pages.map(async page => {
+    const res = await fetch(page, { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) throw new Error('Page unavailable');
+    return collect(new DOMParser().parseFromString(await res.text(), 'text/html'), page);
+  }));
+  const failures = fetched.filter(x => x.status === 'rejected').length;
+  if (failures && status) status.textContent = 'Some activities could not be loaded. See the detailed pages.';
+  const entries = collect(document, '').concat(...fetched.filter(x => x.status === 'fulfilled').map(x => x.value));
+  if (!entries.length) return;
+
+  const now = Date.now();
+  const begin = v => { const [y, m = 1, d = 1] = v.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+  const finish = v => {
+    const [y, m, d] = v.split('-').map(Number);
+    return d ? Date.UTC(y, m - 1, d + 1) : m ? Date.UTC(y, m, 1) : Date.UTC(y + 1, 0, 1);
+  };
+  entries.forEach(entry => {
+    const times = [...entry.dates.querySelectorAll('time')].map(t => t.getAttribute('datetime'));
+    entry.ongoing = /Present/.test(entry.dates.textContent);
+    entry.point = !times[1] && !entry.ongoing;
+    entry.s = begin(times[0]);
+    entry.e = times[1] ? finish(times[1]) : entry.ongoing ? now : finish(times[0]);
+    entry.dateLabel = entry.dates.textContent.trim().replace(/^\(|\)$/g, '');
+    entry.year = new Date(entry.s).getUTCFullYear();
+  });
+  const firstYear = new Date(Math.min(...entries.map(e => e.s))).getUTCFullYear();
+  const lastYear = new Date(Math.max(...entries.map(e => Math.max(e.s, e.e - 1)))).getUTCFullYear();
+  // Compress the sparse early years before the first non-education activity.
+  // Within either segment, every year retains the same width.
+  const otherStarts = entries.filter(e => e.group !== 'education').map(e => e.s);
+  const firstActiveYear = otherStarts.length
+    ? new Date(Math.min(...otherStarts)).getUTCFullYear() : firstYear;
+  const splitYear = firstActiveYear - firstYear >= 3 ? firstActiveYear : firstYear;
+  const compressedYears = splitYear - firstYear;
+  const earlyWeight = 0.2;
+  const weightedYears = compressedYears * earlyWeight + lastYear - splitYear + 1;
+  function position(timestamp) {
+    const year = new Date(timestamp).getUTCFullYear();
+    const start = Date.UTC(year, 0, 1);
+    const fraction = (timestamp - start) / (Date.UTC(year + 1, 0, 1) - start);
+    const offset = year - firstYear + fraction;
+    const weighted = offset <= compressedYears ? offset * earlyWeight
+      : compressedYears * earlyWeight + offset - compressedYears;
+    return 100 * weighted / weightedYears;
+  }
+  function append(parent, tag, className, label) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (label) element.textContent = label;
+    parent.append(element);
+    return element;
+  }
+  function addGroup(parent, label) {
+    const group = append(parent, 'div', 'st-group');
+    append(group, 'h3', '', label);
+    return group;
+  }
+  function addLink(group, entry, className) {
+    const link = append(group, 'a', className);
+    link.href = entry.href;
+    link.title = entry.title + ' · ' + entry.dateLabel;
+    link.setAttribute('aria-label', entry.title + ', ' + entry.dateLabel);
+    const title = append(link, 'span', '', '');
+    append(title, 'span', 'st-full', entry.title);
+    if (entry.shortTitle !== entry.title) {
+      append(title, 'span', 'st-short', entry.shortTitle);
+    } else {
+      append(title, 'span', 'st-short', entry.title);
+    }
+    return link;
+  }
+  entries.sort((a, b) => a.s - b.s || a.title.localeCompare(b.title));
+  const desktop = root.querySelector('.st-desktop');
+  root.dataset.compressed = String(compressedYears > 0);
+  if (compressedYears) {
+    root.style.setProperty('--compressed-end', position(Date.UTC(splitYear, 0, 1)) + '%');
+    root.querySelector('.st-years').title = firstYear + '–' + (splitYear - 1) + ': compressed time scale';
+    root.querySelector('.st-years').setAttribute('aria-label', firstYear + '–' + (splitYear - 1) + ' compressed; ' + splitYear + '–' + lastYear + ' uniform scale');
+  }
+  const years = root.querySelector('.st-years');
+  const grid = [];
+  const stride = Math.max(1, Math.ceil((lastYear - splitYear + 1) / 5));
+  for (let year = splitYear; year <= lastYear; year++) {
+    const x = position(Date.UTC(year, 0, 1));
+    if (!(compressedYears && year === splitYear)) {
+      grid.push('linear-gradient(to right, transparent ' + x + '%, var(--rule) ' + x + '% calc(' + x + '% + 1px), transparent calc(' + x + '% + 1px))');
+    }
+  }
+  root.style.setProperty('--year-grid', grid.length ? grid.join(',') : 'none');
+  const ticks = new Set([firstYear, splitYear]);
+  for (let year = splitYear; year <= lastYear; year += stride) {
+    if (lastYear - year >= stride || year === splitYear) ticks.add(year);
+  }
+  ticks.add(lastYear);
+  for (const year of [...ticks].sort((a, b) => a - b)) {
+    const label = append(years, 'span', 'st-year', String(year));
+    label.dataset.short = '’' + String(year).slice(-2);
+    label.style.left = position(Date.UTC(year, 0, 1)) + '%';
+  }
+  const groups = { education: 'Education', work: 'Work', research: 'Research', build: 'Projects', competition: 'Competitions', other: 'Certifications & Community' };
+  for (const [key, label] of Object.entries(groups)) {
+    const items = entries.filter(entry => entry.group === key);
+    if (!items.length) continue;
+    const group = addGroup(desktop, label);
+    group.dataset.group = key;
+    for (const entry of items) {
+      const link = addLink(group, entry, 'st-row');
+      const plot = append(link, 'span', 'st-plot');
+      plot.setAttribute('aria-hidden', 'true');
+      const mark = append(plot, 'span', entry.point ? 'st-mark st-point' : 'st-mark');
+      const start = position(entry.s);
+      mark.style.left = 'min(' + start + '%, calc(100% - ' + (entry.point ? 8 : 3) + 'px))';
+      if (!entry.point) mark.style.width = Math.max(0, position(entry.e) - start) + '%';
+    }
+  }
+})();
