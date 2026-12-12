@@ -179,12 +179,9 @@ main section > ul:not(.entries):not(.tech-list),
 :root[data-theme="dark"] .st [data-group="competition"] { --k: #f08aa5; }
 :root[data-theme="dark"] .st [data-group="other"] { --k: #b9c0b5; }
 .st { container-type: inline-size; }
-.st-period { color: var(--muted); font-size: .8125rem; margin-bottom: 12px; }
 .st-axis, .st-row { display: grid; grid-template-columns: minmax(0, 32%) minmax(0, 1fr); gap: 12px; align-items: center; }
 .st-row > span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .st-years .st-year::after { display: none; content: attr(data-short); }
-.st-scale-note { display: block; margin-top: 3px; font-size: .75rem; }
-.st-scale-note:empty { display: none; }
 .st-years { grid-column: 2; position: relative; height: 22px; color: var(--muted); font-size: .75rem; }
 .st-years span { position: absolute; white-space: nowrap; }
 .st-group { border-top: 1px solid var(--rule); padding: 8px 0; }
@@ -202,7 +199,6 @@ main section > ul:not(.entries):not(.tech-list),
   .st-years { height: 18px; }
   .st-years .st-year { font-size: 0; }
   .st-years .st-year::after { display: inline; font-size: .6875rem; }
-  .st-period { margin-bottom: 9px; }
 }
 .gh-summary { margin-bottom: 12px; color: var(--muted); font-size: .875rem; }
 .gh-scroll { overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
@@ -305,7 +301,6 @@ body { transition: background-color .2s, color .2s; }
 </section>
 <section id="timeline" aria-labelledby="timeline-heading"><h2 id="timeline-heading">Timeline</h2>
 <div class="st" id="st">
-<p class="st-period"><span class="st-range"></span><span class="st-scale-note"></span></p>
 <div class="st-desktop"><div class="st-axis"><div class="st-years" aria-label="Timeline year axis"></div></div></div>
 </div>
 </section>
@@ -417,12 +412,9 @@ body { transition: background-color .2s, color .2s; }
   }
   entries.sort((a, b) => a.s - b.s || a.title.localeCompare(b.title));
   const desktop = root.querySelector('.st-desktop');
-  root.querySelector('.st-range').textContent = firstYear + ' – ' + lastYear;
   root.dataset.compressed = String(compressedYears > 0);
   if (compressedYears) {
     root.style.setProperty('--compressed-end', position(Date.UTC(splitYear, 0, 1)) + '%');
-    root.querySelector('.st-scale-note').textContent =
-      firstYear + '–' + (splitYear - 1) + ' compressed · non-uniform time scale';
   }
   const years = root.querySelector('.st-years');
   const grid = [];
