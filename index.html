@@ -180,22 +180,29 @@ main section > ul:not(.entries):not(.tech-list),
 :root[data-theme="dark"] .st [data-group="other"] { --k: #b9c0b5; }
 .st { container-type: inline-size; }
 .st-period { color: var(--muted); font-size: .8125rem; margin-bottom: 12px; }
-.st-axis, .st-row { display: grid; grid-template-columns: minmax(9rem, 32%) minmax(0, 1fr); gap: 12px; align-items: center; }
+.st-axis, .st-row { display: grid; grid-template-columns: minmax(0, 32%) minmax(0, 1fr); gap: 12px; align-items: center; }
+.st-row > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.st-years .st-year::after { display: none; content: attr(data-short); }
+.st-scale-note { display: block; margin-top: 3px; font-size: .75rem; }
+.st-scale-note:empty { display: none; }
 .st-years { grid-column: 2; position: relative; height: 22px; color: var(--muted); font-size: .75rem; }
 .st-years span { position: absolute; white-space: nowrap; }
 .st-group { border-top: 1px solid var(--rule); padding: 8px 0; }
 .st-group h3 { margin: 0 0 3px; color: var(--muted); font-size: .8125rem; }
-.st-row, .st-mobile a { color: var(--ink); text-decoration: none; font-size: .875rem; line-height: 1.35; padding-block: 4px; }
+.st-row { color: var(--ink); text-decoration: none; font-size: .875rem; line-height: 1.35; padding-block: 4px; }
 .st a:hover { text-decoration: underline; color: var(--link); }
-.st-plot { position: relative; height: 19px; background: repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px var(--year-width)); }
+.st-plot { position: relative; height: 19px; background-image: var(--year-grid, none); }
+.st[data-compressed="true"] .st-plot::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--compressed-end); border-right: 1px dashed var(--muted); background: color-mix(in srgb, var(--muted) 5%, transparent); pointer-events: none; }
 .st-mark { position: absolute; top: 6px; height: 7px; min-width: 3px; border-radius: 5px; background: var(--k, var(--link)); }
 .st-point { width: 8px; height: 8px; border-radius: 50%; }
-.st-mobile { display: none; }
-.st-mobile a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; min-height: 44px; }
-.st-date { color: var(--muted); font-size: .75rem; }
 @container (max-width: 470px) {
-  .st-desktop { display: none; }
-  .st-mobile { display: block; }
+  .st-axis, .st-row { grid-template-columns: minmax(0, 39%) minmax(0, 1fr); gap: 8px; }
+  .st-row { font-size: .75rem; min-height: 44px; }
+  .st-group { padding-block: 7px; }
+  .st-years { height: 18px; }
+  .st-years .st-year { font-size: 0; }
+  .st-years .st-year::after { display: inline; font-size: .6875rem; }
+  .st-period { margin-bottom: 9px; }
 }
 .gh-summary { margin-bottom: 12px; color: var(--muted); font-size: .875rem; }
 .gh-scroll { overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
@@ -292,9 +299,8 @@ body { transition: background-color .2s, color .2s; }
 </section>
 <section id="timeline" aria-labelledby="timeline-heading"><h2 id="timeline-heading">Timeline</h2>
 <div class="st" id="st">
-<p class="st-period"></p>
-<div class="st-desktop"><div class="st-axis"><div class="st-years"></div></div></div>
-<div class="st-mobile"></div>
+<p class="st-period"><span class="st-range"></span><span class="st-scale-note"></span></p>
+<div class="st-desktop"><div class="st-axis"><div class="st-years" aria-label="Timeline year axis"></div></div></div>
 </div>
 </section>
 <section id="github-activity" aria-labelledby="github-heading"><h2 id="github-heading">GitHub Activity</h2>
@@ -365,12 +371,23 @@ body { transition: background-color .2s, color .2s; }
   });
   const firstYear = new Date(Math.min(...entries.map(e => e.s))).getUTCFullYear();
   const lastYear = new Date(Math.max(...entries.map(e => Math.max(e.s, e.e - 1)))).getUTCFullYear();
-  const yearCount = lastYear - firstYear + 1;
+  // Compress the sparse early years before the first non-education activity.
+  // Within either segment, every year retains the same width.
+  const otherStarts = entries.filter(e => e.group !== 'education').map(e => e.s);
+  const firstActiveYear = otherStarts.length
+    ? new Date(Math.min(...otherStarts)).getUTCFullYear() : firstYear;
+  const splitYear = firstActiveYear - firstYear >= 3 ? firstActiveYear : firstYear;
+  const compressedYears = splitYear - firstYear;
+  const earlyWeight = 0.2;
+  const weightedYears = compressedYears * earlyWeight + lastYear - splitYear + 1;
   function position(timestamp) {
     const year = new Date(timestamp).getUTCFullYear();
     const start = Date.UTC(year, 0, 1);
     const fraction = (timestamp - start) / (Date.UTC(year + 1, 0, 1) - start);
-    return 100 * (year - firstYear + fraction) / yearCount;
+    const offset = year - firstYear + fraction;
+    const weighted = offset <= compressedYears ? offset * earlyWeight
+      : compressedYears * earlyWeight + offset - compressedYears;
+    return 100 * weighted / weightedYears;
   }
   function append(parent, tag, className, label) {
     const element = document.createElement(tag);
@@ -394,15 +411,32 @@ body { transition: background-color .2s, color .2s; }
   }
   entries.sort((a, b) => a.s - b.s || a.title.localeCompare(b.title));
   const desktop = root.querySelector('.st-desktop');
-  const mobile = root.querySelector('.st-mobile');
-  root.querySelector('.st-period').textContent = firstYear + ' – ' + lastYear;
-  root.style.setProperty('--year-width', 100 / yearCount + '%');
+  root.querySelector('.st-range').textContent = firstYear + ' – ' + lastYear;
+  root.dataset.compressed = String(compressedYears > 0);
+  if (compressedYears) {
+    root.style.setProperty('--compressed-end', position(Date.UTC(splitYear, 0, 1)) + '%');
+    root.querySelector('.st-scale-note').textContent =
+      firstYear + '–' + (splitYear - 1) + ' compressed · non-uniform time scale';
+  }
   const years = root.querySelector('.st-years');
-  const stride = Math.ceil(yearCount / 6);
-  for (let year = firstYear; year <= lastYear; year++) {
-    if (year !== lastYear && ((year - firstYear) % stride || (year !== firstYear && lastYear - year < stride))) continue;
-    const label = append(years, 'span', '', String(year));
-    label.style.left = 100 * (year - firstYear) / yearCount + '%';
+  const grid = [];
+  const stride = Math.max(1, Math.ceil((lastYear - splitYear + 1) / 5));
+  for (let year = splitYear; year <= lastYear; year++) {
+    const x = position(Date.UTC(year, 0, 1));
+    if (!(compressedYears && year === splitYear)) {
+      grid.push('linear-gradient(to right, transparent ' + x + '%, var(--rule) ' + x + '% calc(' + x + '% + 1px), transparent calc(' + x + '% + 1px))');
+    }
+  }
+  root.style.setProperty('--year-grid', grid.length ? grid.join(',') : 'none');
+  const ticks = new Set([firstYear, splitYear]);
+  for (let year = splitYear; year <= lastYear; year += stride) {
+    if (lastYear - year >= stride || year === splitYear) ticks.add(year);
+  }
+  ticks.add(lastYear);
+  for (const year of [...ticks].sort((a, b) => a - b)) {
+    const label = append(years, 'span', 'st-year', String(year));
+    label.dataset.short = '’' + String(year).slice(-2);
+    label.style.left = position(Date.UTC(year, 0, 1)) + '%';
   }
   const groups = { education: 'Education', work: 'Work', research: 'Research', build: 'Projects', competition: 'Competitions', other: 'Certifications & Community' };
   for (const [key, label] of Object.entries(groups)) {
@@ -419,14 +453,6 @@ body { transition: background-color .2s, color .2s; }
       mark.style.left = 'min(' + start + '%, calc(100% - ' + (entry.point ? 8 : 3) + 'px))';
       if (!entry.point) mark.style.width = Math.max(0, position(entry.e) - start) + '%';
     }
-  }
-  let yearGroup, displayedYear;
-  for (const entry of entries.slice().reverse()) {
-    if (entry.year !== displayedYear) {
-      displayedYear = entry.year;
-      yearGroup = addGroup(mobile, String(displayedYear));
-    }
-    append(addLink(yearGroup, entry, ''), 'span', 'st-date', entry.dateLabel);
   }
 })();
 </script>
