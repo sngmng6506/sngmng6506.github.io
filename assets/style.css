@@ -448,3 +448,25 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
 
 /* Publication and competition logo: fit original artwork in the existing logo slot. */
 .project-mark-academic { width: 2em; height: 1em; background: #fff; padding: .06em .12em; }
+
+/* Affiliation hierarchy: change only the label column, not the time-axis geometry. */
+.st-row { --st-logo-width: 3em; --st-logo-gap: .45em; }
+.st-row.st-parent .st-label-text { font-weight: 650; }
+.st-row.st-child { position: relative; }
+.st-row.st-child .st-label-text { padding-inline-start: 1.15em; color: var(--muted); }
+.st-row.st-child::before,
+.st-row.st-child::after {
+  content: ""; position: absolute; pointer-events: none;
+  inset-inline-start: calc(var(--st-logo-width) + var(--st-logo-gap) + .22em);
+  border-color: color-mix(in srgb, var(--k, var(--link)) 40%, var(--rule));
+  border-style: solid; border-width: 0;
+}
+.st-row.st-child::before { top: 0; bottom: 0; border-inline-start-width: 1px; }
+.st-row.st-child-last::before { bottom: 50%; }
+.st-row.st-child::after { top: 50%; width: .62em; border-top-width: 1px; }
+.st-row.st-child.st-highlighted .st-label-text { color: var(--k, var(--link)); }
+@container (max-width: 470px) {
+  .st-row { --st-logo-width: 2.5em; --st-logo-gap: .3em; }
+  .st-row.st-child .st-label-text { padding-inline-start: .85em; }
+  .st-row.st-child::after { width: .42em; }
+}

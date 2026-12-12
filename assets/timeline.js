@@ -46,6 +46,8 @@
       .find(img => img.dataset.timelineMarkFor === anchor);
     const kind = el.dataset.kind || kinds[el.dataset.timeline] || '';
     return {
+      id: anchor,
+      parentId: el.dataset.timelineParent || null,
       group: kind === 'Competition' ? 'competition' : el.dataset.timeline,
       kind,
       title,
@@ -61,7 +63,7 @@
     .map(a => a.getAttribute('href')).filter(href => href !== './'))];
   const fetched = await Promise.allSettled(pages.map(async page => {
     const source = new URL(page, document.baseURI);
-    source.searchParams.set('v', '20261212-thesis-mark1');
+    source.searchParams.set('v', '20261212-work-hierarchy1');
     const res = await fetch(source, { cache: 'no-cache', signal: AbortSignal.timeout(8000) });
     if (!res.ok) throw new Error('Page unavailable');
     return collect(new DOMParser().parseFromString(await res.text(), 'text/html'), page);
@@ -217,14 +219,39 @@
   window.addEventListener('scroll', clearHover, { passive: true });
   window.addEventListener('resize', clearHover, { passive: true });
   window.addEventListener('blur', clearHover);
+  // One-level affiliation hierarchy. Unresolved or invalid parents remain ordinary rows.
+  function orderGroup(items) {
+    const parents = new Map(items.filter(entry => entry.id && !entry.parentId).map(entry => [entry.id, entry]));
+    const children = new Map();
+    for (const entry of items) {
+      if (!entry.parentId || !parents.has(entry.parentId)) continue;
+      if (!children.has(entry.parentId)) children.set(entry.parentId, []);
+      children.get(entry.parentId).push(entry);
+    }
+    return items.flatMap(entry => {
+      if (entry.parentId && parents.has(entry.parentId)) return [];
+      const nested = children.get(entry.id) || [];
+      return [
+        { entry, role: nested.length ? 'parent' : 'standalone' },
+        ...nested.map((child, index) => ({ entry: child, role: 'child', lastChild: index === nested.length - 1, parent: entry }))
+      ];
+    });
+  }
   const groups = { education: 'Education', work: 'Work', research: 'Research', build: 'Projects', competition: 'Competitions', other: 'Certifications & Community' };
   for (const [key, label] of Object.entries(groups)) {
     const items = entries.filter(entry => entry.group === key);
     if (!items.length) continue;
     const group = addGroup(desktop, label);
     group.dataset.group = key;
-    for (const [index, entry] of items.entries()) {
+    for (const [index, item] of orderGroup(items).entries()) {
+      const { entry, role, lastChild, parent } = item;
       const row = addRow(group, entry);
+      if (role === 'parent') row.classList.add('st-parent');
+      if (role === 'child') {
+        row.classList.add('st-child');
+        if (lastChild) row.classList.add('st-child-last');
+        append(row.querySelector('.st-label-text'), 'span', 'st-date-accessible', ', project under ' + parent.title);
+      }
       const start = position(entry.s);
       const delay = Math.round(start * 5) + Math.min(index, 5) * 45;
       row.style.setProperty('--reveal-delay', delay + 'ms');
