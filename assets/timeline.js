@@ -5,6 +5,7 @@
   const status = document.querySelector('.timeline-status');
   // Fallback for older cached detail-page markup; prefer the current page mark.
   const institutionMarks = {
+  "nslab": "./assets/nslab-mark.svg",
   "hanwha-momentum": "https://www.hanwhamomentum.com/_resource/momentum/images/company/ci/ci_logo_b.png",
   "hanyang-ms": "https://www.hanyang.ac.kr/documents/20122/350734610/HYU_symbol_basic_th.png/8b1ae965-0eb2-07de-565e-e6ce688e7356?download=true&t=1776057163083",
   "catholic-university-bs": "https://www.catholic.ac.kr/_res/cuk/ko/img/common/menu01/simbol_img01.jpg"
@@ -52,7 +53,7 @@
     .map(a => a.getAttribute('href')).filter(href => href !== './'))];
   const fetched = await Promise.allSettled(pages.map(async page => {
     const source = new URL(page, document.baseURI);
-    source.searchParams.set('v', '20261212-marks2');
+    source.searchParams.set('v', '20261212-nslab1');
     const res = await fetch(source, { cache: 'no-cache', signal: AbortSignal.timeout(8000) });
     if (!res.ok) throw new Error('Page unavailable');
     return collect(new DOMParser().parseFromString(await res.text(), 'text/html'), page);
