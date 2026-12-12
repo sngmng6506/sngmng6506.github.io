@@ -449,24 +449,25 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
 /* Publication and competition logo: fit original artwork in the existing logo slot. */
 .project-mark-academic { width: 2em; height: 1em; background: #fff; padding: .06em .12em; }
 
-/* Affiliation hierarchy: change only the label column, not the time-axis geometry. */
-.st-row { --st-logo-width: 3em; --st-logo-gap: .45em; }
+/* Affiliation hierarchy: indentation stays in the label column; date geometry is unchanged. */
+.st-row { --st-logo-width: 3em; --st-logo-gap: .45em; --st-tree-step: .95em; --st-depth: 0; position: relative; }
 .st-row.st-parent .st-label-text { font-weight: 650; }
-.st-row.st-child { position: relative; }
-.st-row.st-child .st-label-text { padding-inline-start: 1.15em; color: var(--muted); }
+.st-affiliation { display: block; font-size: .82em; font-weight: 400; color: var(--muted); }
+.st-row.st-child .st-label-text { padding-inline-start: calc(var(--st-depth) * var(--st-tree-step)); color: var(--muted); }
 .st-row.st-child::before,
-.st-row.st-child::after {
+.st-row.st-child::after,
+.st-tree-continuation {
   content: ""; position: absolute; pointer-events: none;
-  inset-inline-start: calc(var(--st-logo-width) + var(--st-logo-gap) + .22em);
-  border-color: color-mix(in srgb, var(--k, var(--link)) 40%, var(--rule));
-  border-style: solid; border-width: 0;
+  inset-inline-start: calc(var(--st-logo-width) + var(--st-logo-gap) + .12em + (var(--st-depth) - 1) * var(--st-tree-step));
+  border-color: var(--rule); border-style: solid; border-width: 0;
 }
 .st-row.st-child::before { top: 0; bottom: 0; border-inline-start-width: 1px; }
 .st-row.st-child-last::before { bottom: 50%; }
-.st-row.st-child::after { top: 50%; width: .62em; border-top-width: 1px; }
+.st-row.st-child::after { top: 50%; width: .58em; border-top-width: 1px; }
+.st-tree-lines { position: absolute; inset: 0; pointer-events: none; }
+.st-tree-continuation { top: 0; bottom: 0; border-inline-start-width: 1px; inset-inline-start: calc(var(--st-logo-width) + var(--st-logo-gap) + .12em + var(--st-level) * var(--st-tree-step)); }
 .st-row.st-child.st-highlighted .st-label-text { color: var(--k, var(--link)); }
 @container (max-width: 470px) {
-  .st-row { --st-logo-width: 2.5em; --st-logo-gap: .3em; }
-  .st-row.st-child .st-label-text { padding-inline-start: .85em; }
-  .st-row.st-child::after { width: .42em; }
+  .st-row { --st-logo-width: 2.5em; --st-logo-gap: .3em; --st-tree-step: .75em; }
+  .st-row.st-child::after { width: .4em; }
 }

@@ -48,6 +48,7 @@
     return {
       id: anchor,
       parentId: el.dataset.timelineParent || null,
+      affiliation: el.dataset.timelineAffiliation || null,
       group: kind === 'Competition' ? 'competition' : el.dataset.timeline,
       kind,
       title,
@@ -63,7 +64,7 @@
     .map(a => a.getAttribute('href')).filter(href => href !== './'))];
   const fetched = await Promise.allSettled(pages.map(async page => {
     const source = new URL(page, document.baseURI);
-    source.searchParams.set('v', '20261212-work-hierarchy1');
+    source.searchParams.set('v', '20261212-research-hierarchy1');
     const res = await fetch(source, { cache: 'no-cache', signal: AbortSignal.timeout(8000) });
     if (!res.ok) throw new Error('Page unavailable');
     return collect(new DOMParser().parseFromString(await res.text(), 'text/html'), page);
@@ -128,6 +129,7 @@
     const title = append(label, 'span', 'st-label-text');
     append(title, 'span', 'st-full', entry.title);
     append(title, 'span', 'st-short', entry.shortTitle);
+    if (entry.affiliation) append(title, 'span', 'st-affiliation', entry.affiliation);
     append(title, 'span', 'st-date-accessible', ', ' + entry.dateLabel);
     if (entry.institutionMark) {
       const mark = document.createElement('img');
@@ -219,38 +221,64 @@
   window.addEventListener('scroll', clearHover, { passive: true });
   window.addEventListener('resize', clearHover, { passive: true });
   window.addEventListener('blur', clearHover);
-  // One-level affiliation hierarchy. Unresolved or invalid parents remain ordinary rows.
-  function orderGroup(items) {
-    const parents = new Map(items.filter(entry => entry.id && !entry.parentId).map(entry => [entry.id, entry]));
-    const children = new Map();
+  // Cross-category affiliation tree. Cycles and missing parents are safely detached.
+  function buildHierarchy(items) {
+    const byId = new Map(items.filter(entry => entry.id).map(entry => [entry.id, entry]));
+    const parentOf = new Map();
     for (const entry of items) {
-      if (!entry.parentId || !parents.has(entry.parentId)) continue;
-      if (!children.has(entry.parentId)) children.set(entry.parentId, []);
-      children.get(entry.parentId).push(entry);
+      const parent = byId.get(entry.parentId);
+      if (!parent || parent === entry) continue;
+      const seen = new Set([entry]);
+      let cursor = parent;
+      while (cursor && !seen.has(cursor)) {
+        seen.add(cursor);
+        cursor = byId.get(cursor.parentId);
+      }
+      if (cursor) continue;
+      parentOf.set(entry, parent);
     }
-    return items.flatMap(entry => {
-      if (entry.parentId && parents.has(entry.parentId)) return [];
-      const nested = children.get(entry.id) || [];
-      return [
-        { entry, role: nested.length ? 'parent' : 'standalone' },
-        ...nested.map((child, index) => ({ entry: child, role: 'child', lastChild: index === nested.length - 1, parent: entry }))
-      ];
-    });
+    const children = new Map();
+    for (const [entry, parent] of parentOf) {
+      if (!children.has(parent)) children.set(parent, []);
+      children.get(parent).push(entry);
+    }
+    return { roots: items.filter(entry => !parentOf.has(entry)), children };
   }
-  const groups = { education: 'Education', work: 'Work', research: 'Research', build: 'Projects', competition: 'Competitions', other: 'Certifications & Community' };
+  function flattenTree(entry, children, depth = 0, parent = null, continuations = [], lastChild = true) {
+    const nested = children.get(entry) || [];
+    return [
+      { entry, depth, parent, lastChild, continuations, hasChildren: nested.length > 0 },
+      ...nested.flatMap((child, index) => flattenTree(child, children, depth + 1, entry,
+        depth ? [...continuations, !lastChild] : [], index === nested.length - 1))
+    ];
+  }
+  const { roots, children } = buildHierarchy(entries);
+  const groups = { education: 'Education & Research', work: 'Work', research: 'Other Research', build: 'Projects', competition: 'Competitions', other: 'Certifications & Community' };
   for (const [key, label] of Object.entries(groups)) {
-    const items = entries.filter(entry => entry.group === key);
+    const items = roots.filter(entry => entry.group === key);
     if (!items.length) continue;
     const group = addGroup(desktop, label);
     group.dataset.group = key;
-    for (const [index, item] of orderGroup(items).entries()) {
-      const { entry, role, lastChild, parent } = item;
+    const ordered = items.flatMap(entry => flattenTree(entry, children));
+    for (const [index, item] of ordered.entries()) {
+      const { entry, depth, parent, lastChild, continuations, hasChildren } = item;
       const row = addRow(group, entry);
-      if (role === 'parent') row.classList.add('st-parent');
-      if (role === 'child') {
+      row.dataset.group = entry.group;
+      row.style.setProperty('--st-depth', String(depth));
+      if (hasChildren) row.classList.add('st-parent');
+      if (depth) {
         row.classList.add('st-child');
         if (lastChild) row.classList.add('st-child-last');
-        append(row.querySelector('.st-label-text'), 'span', 'st-date-accessible', ', project under ' + parent.title);
+        const labelText = row.querySelector('.st-label-text');
+        const tree = append(row, 'span', 'st-tree-lines');
+        tree.setAttribute('aria-hidden', 'true');
+        continuations.forEach((continued, index) => {
+          if (continued) {
+            const line = append(tree, 'span', 'st-tree-continuation');
+            line.style.setProperty('--st-level', String(index));
+          }
+        });
+        append(labelText, 'span', 'st-date-accessible', ', affiliated with ' + parent.title + (parent.affiliation ? ' (' + parent.affiliation + ')' : ''));
       }
       const start = position(entry.s);
       const delay = Math.round(start * 5) + Math.min(index, 5) * 45;
