@@ -5,6 +5,7 @@
   const status = document.querySelector('.timeline-status');
   // Fallback for older cached detail-page markup; prefer the current page mark.
   const institutionMarks = {
+  "masters-thesis": "https://www.hanyang.ac.kr/documents/20122/350734610/HYU_symbol_basic_th.png/8b1ae965-0eb2-07de-565e-e6ce688e7356?download=true&t=1776057163083",
   "ieee-access": "https://pbs.twimg.com/profile_images/1093219098576801792/AV-6noOI.jpg",
   "sk-hynix-hackathon": "https://d18r0a86za96sg.cloudfront.net/wp-content/uploads/2026/06/16103701/SK-hynix_CI-Corporate-Identity.jpg",
   "samsung-project": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Samsung_wordmark.svg",
@@ -60,7 +61,7 @@
     .map(a => a.getAttribute('href')).filter(href => href !== './'))];
   const fetched = await Promise.allSettled(pages.map(async page => {
     const source = new URL(page, document.baseURI);
-    source.searchParams.set('v', '20261212-academic-marks1');
+    source.searchParams.set('v', '20261212-thesis-mark1');
     const res = await fetch(source, { cache: 'no-cache', signal: AbortSignal.timeout(8000) });
     if (!res.ok) throw new Error('Page unavailable');
     return collect(new DOMParser().parseFromString(await res.text(), 'text/html'), page);
