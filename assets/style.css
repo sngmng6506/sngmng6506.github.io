@@ -170,9 +170,9 @@ main section > ul:not(.entries):not(.tech-list),
 .st-group { border-top: 1px solid var(--rule); padding: 8px 0; }
 .st-group h3 { margin: 0 0 3px; color: var(--muted); font-size: .8125rem; }
 .st-row { color: var(--ink); text-decoration: none; font-size: .875rem; line-height: 1.35; padding-block: 4px; }
-.st .st-label, .st .st-label:visited, .st .st-label:hover, .st .st-label:active { color: var(--ink); text-decoration: none; }
-.st-row, .st-plot, .st-mark { cursor: default; }
-.st-label { cursor: pointer; justify-self: start; max-width: 100%; }
+.st-label { color: var(--ink); max-width: 100%; }
+.st-row, .st-row * { cursor: default; }
+.st-date-accessible { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .st-plot { position: relative; height: 19px; background-image: var(--year-grid, none); }
 .st[data-compressed="true"] .st-plot::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--compressed-end); border-right: 1px dashed var(--muted); background: color-mix(in srgb, var(--muted) 5%, transparent); pointer-events: none; }
 .st-mark { position: absolute; top: 6px; height: 7px; min-width: 3px; border-radius: 5px; background: var(--k, var(--link)); }
@@ -352,12 +352,11 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
     transform-origin: center;
     animation: st-point-reveal .42s cubic-bezier(.2,.75,.3,1) var(--reveal-delay, 0ms) backwards;
   }
-  .st-row .st-mark { transition: filter .18s ease; }
+  .st-row.motion-pending .st-mark { opacity: 0; }
   .gh-cell { transition: scale .15s ease; }
 }
 @media (hover: hover) and (pointer: fine) {
   .gh-cell:hover { position: relative; z-index: 1; outline: 1px solid var(--link); }
-  .st-mark:hover { filter: brightness(1.2); }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .gh-cell:hover { scale: 1.22; animation-play-state: paused !important; }

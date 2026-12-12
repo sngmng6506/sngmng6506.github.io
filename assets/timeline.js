@@ -111,9 +111,7 @@
   }
   function addRow(group, entry) {
     const row = append(group, 'div', 'st-row');
-    const label = append(row, 'a', 'st-label');
-    label.href = entry.href;
-    label.setAttribute('aria-label', entry.title + ', ' + entry.dateLabel);
+    const label = append(row, 'span', 'st-label');
     if (entry.institutionMark) {
       const mark = document.createElement('img');
       mark.className = 'st-institution-mark' + (entry.institutionMarkHanwha ? ' st-institution-mark-hanwha' : '');
@@ -128,11 +126,8 @@
     }
     const title = append(label, 'span', 'st-label-text');
     append(title, 'span', 'st-full', entry.title);
-    if (entry.shortTitle !== entry.title) {
-      append(title, 'span', 'st-short', entry.shortTitle);
-    } else {
-      append(title, 'span', 'st-short', entry.title);
-    }
+    append(title, 'span', 'st-short', entry.shortTitle);
+    append(title, 'span', 'st-date-accessible', ', ' + entry.dateLabel);
     return row;
   }
   entries.sort((a, b) => a.s - b.s || a.title.localeCompare(b.title));
@@ -140,7 +135,6 @@
   root.dataset.compressed = String(compressedYears > 0);
   if (compressedYears) {
     root.style.setProperty('--compressed-end', position(Date.UTC(splitYear, 0, 1)) + '%');
-    root.querySelector('.st-years').title = firstYear + '–' + (splitYear - 1) + ': compressed time scale';
     root.querySelector('.st-years').setAttribute('aria-label', firstYear + '–' + (splitYear - 1) + ' compressed; ' + splitYear + '–' + lastYear + ' uniform scale');
   }
   const years = root.querySelector('.st-years');
@@ -169,6 +163,7 @@
     motionObserver = new IntersectionObserver(changes => {
       for (const change of changes) {
         if (!change.isIntersecting) continue;
+        change.target.classList.remove('motion-pending');
         change.target.classList.add('is-revealed');
         motionObserver.unobserve(change.target);
       }
@@ -189,8 +184,10 @@
       const start = position(entry.s);
       mark.style.left = 'min(' + start + '%, calc(100% - ' + (entry.point ? 8 : 3) + 'px))';
       if (!entry.point) mark.style.width = Math.max(0, position(entry.e) - start) + '%';
-      if (motionObserver) motionObserver.observe(row);
-      else if (!reduceMotion) row.classList.add('is-revealed');
+      if (motionObserver) {
+        row.classList.add('motion-pending');
+        motionObserver.observe(row);
+      } else if (!reduceMotion) row.classList.add('is-revealed');
     }
   }
 })();
