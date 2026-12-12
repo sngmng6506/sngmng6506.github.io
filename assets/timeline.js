@@ -5,7 +5,6 @@
   const status = document.querySelector('.timeline-status');
   // Fallback for older cached detail-page markup; prefer the current page mark.
   const institutionMarks = {
-  "masters-thesis": "https://www.hanyang.ac.kr/documents/20122/350734610/HYU_symbol_basic_th.png/8b1ae965-0eb2-07de-565e-e6ce688e7356?download=true&t=1776057163083",
   "ieee-access": "https://pbs.twimg.com/profile_images/1093219098576801792/AV-6noOI.jpg",
   "sk-hynix-hackathon": "https://d18r0a86za96sg.cloudfront.net/wp-content/uploads/2026/06/16103701/SK-hynix_CI-Corporate-Identity.jpg",
   "samsung-project": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Samsung_wordmark.svg",
@@ -25,14 +24,16 @@
     'llm-chatbot': 'LLM Chatbot',
     'measurement-alignment': 'Vision Measurement',
     'kiit-poster': 'KIIT 2026',
-    'nslab': 'NSLab Research',
+    'nslab': 'NSLab (B.S.)',
+    'di-lab': 'DI Lab (M.S.)',
     'hyundai-project': 'Hyundai Motor Project',
     'samsung-project': 'Samsung Project',
     'study-group': 'IT & AI Study Group',
     'sk-hynix-hackathon': 'SK hynix Hackathon'
   };
   const collect = (doc, url) => [...doc.querySelectorAll('[data-timeline]')].map(el => {
-    const dates = el.querySelector('.muted time')?.closest('.muted');
+    const dateSource = el.dataset.timelineDateFrom;
+    const dates = (dateSource ? doc.getElementById(dateSource) : el)?.querySelector('.muted time')?.closest('.muted');
     if (!dates) return null;
     let title = el.dataset.title;
     if (!title) {
@@ -49,6 +50,7 @@
       id: anchor,
       parentId: el.dataset.timelineParent || null,
       affiliation: el.dataset.timelineAffiliation || null,
+      inheritedDates: Boolean(dateSource),
       group: kind === 'Competition' ? 'competition' : el.dataset.timeline,
       kind,
       title,
@@ -64,7 +66,7 @@
     .map(a => a.getAttribute('href')).filter(href => href !== './'))];
   const fetched = await Promise.allSettled(pages.map(async page => {
     const source = new URL(page, document.baseURI);
-    source.searchParams.set('v', '20261212-research-hierarchy1');
+    source.searchParams.set('v', '20261212-lab-hierarchy1');
     const res = await fetch(source, { cache: 'no-cache', signal: AbortSignal.timeout(8000) });
     if (!res.ok) throw new Error('Page unavailable');
     return collect(new DOMParser().parseFromString(await res.text(), 'text/html'), page);
@@ -86,7 +88,7 @@
     entry.point = !times[1] && !entry.ongoing;
     entry.s = begin(times[0]);
     entry.e = times[1] ? finish(times[1]) : entry.ongoing ? now : finish(times[0]);
-    entry.dateLabel = entry.dates.textContent.trim().replace(/^\(|\)$/g, '');
+    entry.dateLabel = entry.dates.textContent.trim().replace(/^\(|\)$/g, '') + (entry.inheritedDates ? ' (degree period)' : '');
     entry.year = new Date(entry.s).getUTCFullYear();
   });
   const firstYear = new Date(Math.min(...entries.map(e => e.s))).getUTCFullYear();
