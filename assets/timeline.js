@@ -109,12 +109,11 @@
     append(group, 'h3', '', label);
     return group;
   }
-  function addLink(group, entry, className) {
-    const link = append(group, 'a', className);
-    link.href = entry.href;
-    link.title = entry.title + ' · ' + entry.dateLabel;
-    link.setAttribute('aria-label', entry.title + ', ' + entry.dateLabel);
-    const label = append(link, 'span', 'st-label');
+  function addRow(group, entry) {
+    const row = append(group, 'div', 'st-row');
+    const label = append(row, 'a', 'st-label');
+    label.href = entry.href;
+    label.setAttribute('aria-label', entry.title + ', ' + entry.dateLabel);
     if (entry.institutionMark) {
       const mark = document.createElement('img');
       mark.className = 'st-institution-mark' + (entry.institutionMarkHanwha ? ' st-institution-mark-hanwha' : '');
@@ -134,7 +133,7 @@
     } else {
       append(title, 'span', 'st-short', entry.title);
     }
-    return link;
+    return row;
   }
   entries.sort((a, b) => a.s - b.s || a.title.localeCompare(b.title));
   const desktop = root.querySelector('.st-desktop');
@@ -182,16 +181,16 @@
     const group = addGroup(desktop, label);
     group.dataset.group = key;
     for (const [index, entry] of items.entries()) {
-      const link = addLink(group, entry, 'st-row');
-      link.style.setProperty('--reveal-delay', Math.min(index, 5) * 55 + 'ms');
-      const plot = append(link, 'span', 'st-plot');
+      const row = addRow(group, entry);
+      row.style.setProperty('--reveal-delay', Math.min(index, 5) * 55 + 'ms');
+      const plot = append(row, 'span', 'st-plot');
       plot.setAttribute('aria-hidden', 'true');
       const mark = append(plot, 'span', entry.point ? 'st-mark st-point' : 'st-mark');
       const start = position(entry.s);
       mark.style.left = 'min(' + start + '%, calc(100% - ' + (entry.point ? 8 : 3) + 'px))';
       if (!entry.point) mark.style.width = Math.max(0, position(entry.e) - start) + '%';
-      if (motionObserver) motionObserver.observe(link);
-      else if (!reduceMotion) link.classList.add('is-revealed');
+      if (motionObserver) motionObserver.observe(row);
+      else if (!reduceMotion) row.classList.add('is-revealed');
     }
   }
 })();
