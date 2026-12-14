@@ -472,3 +472,8 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
   .st-row { --st-logo-width: 2.5em; --st-logo-gap: .3em; --st-tree-step: .75em; }
   .st-row.st-child::after { width: .4em; }
 }
+
+/* Restore native detail-page navigation on names only; plots remain noninteractive. */
+.st-row a.st-name { color: inherit; text-decoration: none; }
+.st-row a.st-name, .st-row a.st-name * { cursor: pointer; }
+.st-row a.st-name:hover, .st-row a.st-name:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }

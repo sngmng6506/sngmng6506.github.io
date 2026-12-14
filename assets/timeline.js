@@ -129,8 +129,10 @@
     const markSlot = append(label, 'span', 'st-mark-slot');
     markSlot.setAttribute('aria-hidden', 'true');
     const title = append(label, 'span', 'st-label-text');
-    append(title, 'span', 'st-full', entry.title);
-    append(title, 'span', 'st-short', entry.shortTitle);
+    const name = append(title, entry.href ? 'a' : 'span', 'st-name');
+    if (entry.href) name.setAttribute('href', entry.href);
+    append(name, 'span', 'st-full', entry.title);
+    append(name, 'span', 'st-short', entry.shortTitle);
     if (entry.affiliation) append(title, 'span', 'st-affiliation', entry.affiliation);
     append(title, 'span', 'st-date-accessible', ', ' + entry.dateLabel);
     if (entry.institutionMark) {
