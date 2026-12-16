@@ -1,23 +1,28 @@
 /* Ambient home motion, independent of the timeline and contribution data. */
 #github-activity .gh-graph { grid-template-rows: repeat(7, auto); }
 
-/* Ongoing timeline items: a dot at the bar's end with a soft ring that keeps
-   spreading, like a "live" marker. */
-.st-row.st-ongoing .st-halo { right: -4px; width: 9px; height: 9px; }
-.st-row.st-ongoing .st-halo::before {
-  content: ""; position: absolute; inset: 0; border-radius: 50%;
-  background: var(--k, var(--link));
-  box-shadow: 0 0 0 2px var(--paper);
+/* Ongoing timeline items: the bar keeps its shape; only its last stretch
+   brightens and glows softly on a slow breath, so it reads as still running. */
+.st-row.st-ongoing .st-halo {
+  top: 0; right: 0; width: 34%; height: 100%; transform: none;
+  border-radius: 0 5px 5px 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--k, var(--link)) 40%, #fff));
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--k, var(--link)) 85%, #fff));
+  opacity: .45;
 }
-@keyframes ongoing-pulse {
-  0% { transform: scale(1); opacity: .55; }
-  70%, 100% { transform: scale(2.6); opacity: 0; }
+.st-row.st-ongoing .st-halo::after { content: none; }
+/* On the light page a white highlight reads as faded, so glow in the bar's own color. */
+:root:not([data-theme="dark"]) .st-row.st-ongoing .st-halo {
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--k, var(--link)) 70%, #fff));
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--k, var(--link)) 75%, transparent));
+}
+@keyframes ongoing-breathe {
+  0%, 100% { opacity: .15; }
+  50% { opacity: 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .st-row.st-ongoing .st-halo::after {
-    border: 0; background: var(--k, var(--link));
-  }
-  .st-row.is-revealed.st-ongoing .st-halo::after {
-    animation: ongoing-pulse 2.4s ease-out calc(var(--reveal-delay, 0ms) + 900ms) infinite;
+  .st-row.motion-pending.st-ongoing .st-halo { opacity: 0; }
+  .st-row.is-revealed.st-ongoing .st-halo {
+    animation: ongoing-breathe 3s ease-in-out calc(var(--reveal-delay, 0ms) + 900ms) infinite backwards;
   }
 }
