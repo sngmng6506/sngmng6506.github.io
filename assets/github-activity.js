@@ -39,6 +39,7 @@
       cell.dataset.l = d.level;
       cell.title = `${d.count} contribution${d.count === 1 ? '' : 's'} on ${d.date}`;
       cell.style.gridArea = `${day + 1} / ${week + 1}`;
+      cell.style.setProperty('--reveal-delay', `${week * 16 + day * 12}ms`);
       frag.append(cell);
     });
     graph.append(frag);
@@ -48,6 +49,17 @@
       `${total} contributions ${stale ? '(cached)' : 'in the last year'} · <a href="https://github.com/${user}" target="_blank" rel="noopener noreferrer">GitHub</a>`;
     const scroll = document.getElementById('gh-scroll');
     scroll.hidden = false;
+    graph.lastElementChild?.classList.add('gh-breathe');
+    // Reveal like the timeline: cells appear week by week once the graph scrolls into view.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      graph.classList.add('motion-pending');
+      const observer = new IntersectionObserver(changes => {
+        if (!changes.some(c => c.isIntersecting)) return;
+        graph.classList.replace('motion-pending', 'is-revealed');
+        observer.disconnect();
+      }, { threshold: 0.25 });
+      observer.observe(graph);
+    }
 
   } catch (e) {}
 })();

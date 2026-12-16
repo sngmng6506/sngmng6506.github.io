@@ -352,6 +352,7 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
     animation: st-point-reveal .42s cubic-bezier(.2,.75,.3,1) var(--reveal-delay, 0ms) backwards;
   }
   .st-row.motion-pending .st-mark { opacity: 0; }
+  .gh-graph.motion-pending .gh-cell { opacity: 0; }
   .gh-cell { transition: scale .15s ease; }
 }
 @media (hover: hover) and (pointer: fine) {
