@@ -1,0 +1,33 @@
+name: Refresh blog posts snapshot
+on:
+  schedule:
+    - cron: '41 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/fetch_posts.py
+      - .github/workflows/posts.yml
+permissions:
+  contents: write
+concurrency:
+  group: posts-snapshot
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Tistory and velog posts
+        run: python3 scripts/fetch_posts.py
+      - name: Save changed snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/posts.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh blog posts snapshot"
+            git pull --rebase
+            git push
+          fi
