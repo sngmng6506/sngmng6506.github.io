@@ -8,6 +8,7 @@
 <script src="./assets/theme.js"></script>
 <link rel="stylesheet" href="./assets/style.css?v=20261214-timeline-links1">
 <link rel="canonical" href="https://sngmng6506.github.io/">
+<link rel="stylesheet" href="./assets/home-motion.css?v=20261216">
 </head>
 <body data-page="home">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -45,10 +46,12 @@
 </div>
 </nav>
 <main id="main-content">
-<header>
+<header class="motion-header">
+<div id="network-background" aria-hidden="true"></div>
 <h1>Sangmyeong Lee</h1>
 <p class="role entry-details">AI Engineer</p>
 <p class="focus-line">Industrial AI · Explainable AI · Computer Vision</p>
+<button type="button" class="motion-toggle" id="motion-toggle" hidden>Pause animations</button>
 </header>
 <section id="experience"><h2>Career</h2>
 <h3 class="company-title institution-heading"><img class="institution-mark institution-mark-hanwha" data-timeline-mark-for="hanwha-momentum" src="https://www.hanwhamomentum.com/_resource/momentum/images/company/ci/ci_logo_b.png" width="20" height="20" alt="" decoding="async" referrerpolicy="no-referrer"><a href="https://m.hanwhamomentum.com/" target="_blank" rel="noopener noreferrer">Hanwha Momentum</a></h3>
@@ -66,8 +69,12 @@
 <p class="gh-summary" id="gh-summary"><a href="https://github.com/sngmng6506" target="_blank" rel="noopener noreferrer">View contributions on GitHub</a></p>
 <div class="gh-scroll" id="gh-scroll" hidden><div class="gh-graph" id="gh-graph" role="img"></div></div>
 <div class="gh-legend" id="gh-legend" hidden aria-hidden="true"><span>Less</span><i></i><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i><span>More</span></div>
+<div id="gh-snake" class="gh-snake" hidden>
+<h3>Contribution Snake</h3>
+<div class="gh-snake-grid" id="gh-snake-grid" aria-hidden="true"></div>
+</div>
 </section>
-<section><h2>Tech Stack</h2>
+<section id="tech-stack"><h2>Tech Stack</h2>
 <div class="entry-details">
 <div class="tech-group"><h3>Core Stack</h3><ul class="tech-list"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="">Python</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" alt="">FastAPI</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg" alt="">PyTorch</li></ul></div>
 <div class="tech-group"><h3>Experienced</h3><ul class="tech-list"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="">JavaScript</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="">C++</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="">Node.js</li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nestjs/nestjs-original.svg" alt="">NestJS</li></ul></div>
@@ -77,5 +84,6 @@
 </div>
 <script src="./assets/timeline.js?v=20261214-timeline-links1" defer></script>
 <script src="./assets/github-activity.js?v=20261212-motion1" defer></script>
+<script src="./assets/home-motion.js?v=20261216" defer></script>
 </body>
 </html>
