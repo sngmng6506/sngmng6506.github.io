@@ -248,7 +248,8 @@ body { transition: background-color .2s, color .2s; }
 .company-projects > li + li { margin-top: 18px; }
 .company-projects h3 { margin: 0 0 3px; }
 .company-projects p { color: var(--muted); }
-body[data-page="side-projects"] #projects > ul { list-style: none; padding-inline-start: var(--indent); }
+body[data-page="side-projects"] #projects > ul,
+body[data-page="side-projects"] #competitions > ul { list-style: none; padding-inline-start: var(--indent); }
 body[data-page="certifications"] main section > ul { list-style: none; padding-inline-start: 1rem; }
 body[data-page="attempts"] .website-list { padding-top: 0; margin-top: 22px; }
 body[data-page="attempts"] .website-list h2 { font: 650 1rem/1.5 var(--font); margin: 22px 0 4px; letter-spacing: normal; }
