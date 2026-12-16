@@ -46,10 +46,6 @@
   68% { opacity: .6; }
   100% { transform: scale(2.1); opacity: 0; }
 }
-@keyframes stack-highlight {
-  0%, 13%, 100% { transform: translateY(0); filter: none; }
-  5% { transform: translateY(-2px); filter: drop-shadow(0 0 4px var(--link)); }
-}
 @media (prefers-reduced-motion: no-preference) {
   .st-row.is-revealed.st-ongoing .st-glint::after {
     animation: ongoing-beam 6.5s ease-in-out calc(var(--reveal-delay, 0ms) + 1s) infinite;
@@ -57,12 +53,9 @@
   .st-row.is-revealed.st-ongoing .st-halo::after {
     animation: ongoing-halo 5.8s ease-out calc(var(--reveal-delay, 0ms) + 1s) infinite;
   }
-  #tech-stack .tech-list img { animation: stack-highlight 12s ease-in-out var(--stack-delay, 0s) infinite; }
 }
 .motion-paused .st-glint::after, .motion-paused .st-halo::after,
-.motion-paused #tech-stack .tech-list img,
-.motion-offscreen .st-glint::after, .motion-offscreen .st-halo::after,
-.motion-offscreen #tech-stack .tech-list img { animation-play-state: paused !important; }
+.motion-offscreen .st-glint::after, .motion-offscreen .st-halo::after { animation-play-state: paused !important; }
 @media (max-width: 560px) {
   #network-background { inset-inline-start: 0; opacity: .18; }
   :root[data-theme="dark"] #network-background { opacity: .25; }
