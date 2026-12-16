@@ -1,0 +1,40 @@
+name: Sync portfolio PDF
+# Copies the newest portfolio_YYMMDD.pdf from sngmng6506/sngmng6506 to /portfolio.pdf,
+# so the site's Portfolio link always opens the latest version.
+on:
+  schedule:
+    - cron: '53 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/portfolio.yml
+permissions:
+  contents: write
+concurrency:
+  group: portfolio-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy the newest portfolio PDF
+        run: |
+          git clone --depth 1 https://github.com/sngmng6506/sngmng6506 /tmp/profile
+          latest=$(ls /tmp/profile | grep -E '^portfolio_[0-9]{6}\.pdf$' | sort | tail -n 1)
+          if [ -z "$latest" ]; then echo "No portfolio_YYMMDD.pdf found"; exit 1; fi
+          head -c 5 "/tmp/profile/$latest" | grep -q '%PDF-' || { echo "$latest is not a PDF"; exit 1; }
+          echo "Newest: $latest"
+          cp "/tmp/profile/$latest" portfolio.pdf
+      - name: Save changed PDF
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add portfolio.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "Sync portfolio PDF"
+            git pull --rebase
+            git push
+          fi
