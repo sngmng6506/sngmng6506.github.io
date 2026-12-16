@@ -3,52 +3,14 @@
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const toggle = document.getElementById('motion-toggle');
-  const network = document.getElementById('network-background');
   const graph = document.getElementById('gh-graph');
-  if (!toggle || !network || !graph) return;
+  if (!toggle || !graph) return;
   let paused = false;
   try { paused = localStorage.getItem('home-motion-paused') === '1'; } catch {}
-  let headerVisible = true, snakeVisible = false;
-  let effect = null, loading = null, loadFailed = false;
+  let snakeVisible = false;
   let route = [], body = [], eaten = [], step = 0, count = 0, hold = 0, timer = null;
   let vector = null, outline = null, spine = null, face = null, headCircle = null, eyes = [];
   const active = () => !paused && !reduce.matches && !document.hidden;
-  const script = src => new Promise((resolve, reject) => {
-    const element = document.createElement('script');
-    element.src = src;
-    element.onload = resolve; element.onerror = reject;
-    document.head.append(element);
-  });
-  // Vanta.js NET (MIT), by Teng Bao; https://github.com/tengbao/vanta.
-  // Pin dependencies. The rest of the page works if these scripts are unavailable.
-  async function syncNetwork() {
-    if (!active() || !headerVisible) {
-      if (effect) { effect.destroy(); effect = null; }
-      return;
-    }
-    if (effect || loading || loadFailed) return;
-    try {
-      if (!window.VANTA?.NET) {
-        loading = (async () => {
-          if (!window.THREE) await script('https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js');
-          await script('https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js');
-        })();
-        await loading;
-      }
-      if (!active() || !headerVisible) return;
-      const dark = root.dataset.theme === 'dark';
-      effect = window.VANTA.NET({
-        el: network, mouseControls: false, touchControls: false, gyroControls: false,
-        minHeight: 80, minWidth: 100, scale: 1.5, scaleMobile: 2,
-        color: dark ? 0x91c7ae : 0x44745d,
-        backgroundColor: dark ? 0x1b211e : 0xfbFAF7, backgroundAlpha: 0,
-        points: 8, maxDistance: 18, spacing: 19, showDots: true
-      });
-    } catch {
-      loadFailed = true;
-      network.replaceChildren();
-    } finally { loading = null; }
-  }
   // A continuous, rounded snake on top of the real grid (not a second grid).
   function makeVector() {
     const svg = name => document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -158,20 +120,19 @@
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (entry.target === network.parentElement) headerVisible = entry.isIntersecting;
-        else if (entry.target === graph) snakeVisible = entry.isIntersecting;
+        if (entry.target === graph) snakeVisible = entry.isIntersecting;
         else entry.target.classList.toggle('motion-offscreen', !entry.isIntersecting);
       }
-      syncNetwork(); syncSnake();
+      syncSnake();
     }, { rootMargin: '0px', threshold: 0 });
-    [network.parentElement, graph, ...document.querySelectorAll('#timeline, #github-activity')].forEach(el => observer.observe(el));
+    [graph, ...document.querySelectorAll('#timeline, #github-activity')].forEach(el => observer.observe(el));
   } else snakeVisible = true;
   function sync() {
     root.classList.toggle('motion-paused', !active());
     toggle.hidden = reduce.matches;
     toggle.textContent = paused ? 'Resume animations' : 'Pause animations';
     if (!active()) { resetSnake(); drawSnake(); }
-    syncNetwork(); syncSnake();
+    syncSnake();
   }
   toggle.addEventListener('click', () => {
     paused = !paused;
@@ -182,14 +143,5 @@
   else window.addEventListener('resize', () => drawSnake(), { passive: true });
   reduce.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
-  new MutationObserver(() => {
-    if (effect) {
-      const dark = root.dataset.theme === 'dark';
-      effect.setOptions({
-        color: dark ? 0x91c7ae : 0x44745d,
-        backgroundColor: dark ? 0x1b211e : 0xfbFAF7
-      });
-    }
-  }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   sync();
 })();
