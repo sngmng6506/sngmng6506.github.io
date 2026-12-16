@@ -1,5 +1,6 @@
 (() => {
   const root = document.documentElement;
+  root.classList.add('js');
   try { const saved = localStorage.getItem('theme'); root.dataset.theme = saved === 'light' ? 'light' : 'dark'; }
   catch { root.dataset.theme = 'dark'; }
   document.addEventListener('DOMContentLoaded', () => {
