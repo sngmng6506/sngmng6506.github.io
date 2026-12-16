@@ -1,13 +1,4 @@
 /* Ambient home motion, independent of the timeline and contribution data. */
-.motion-toggle {
-  display: inline-block; margin-top: .9rem; padding: 3px 9px;
-  border: 1px solid var(--rule); border-radius: 4px;
-  color: var(--muted); background: var(--paper);
-  font: .75rem/1.5 var(--font); cursor: pointer;
-}
-.motion-toggle[hidden] { display: none; }
-.motion-toggle:hover { color: var(--link); border-color: var(--link); }
-.motion-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 /* A single contribution-snake display (no duplicate heatmap or legend). */
 #github-activity .gh-graph { grid-template-rows: repeat(7, auto); position: relative; --snake-body-color: #7756ad; --snake-edge-color: #462c72; --snake-head-color: #a88bdd; }
 :root[data-theme='dark'] #github-activity .gh-graph { --snake-body-color: #b49bed; --snake-edge-color: #554373; --snake-head-color: #dfcaff; }
