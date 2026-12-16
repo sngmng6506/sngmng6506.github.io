@@ -1,20 +1,23 @@
 /* Ambient home motion, independent of the timeline and contribution data. */
 #github-activity .gh-graph { grid-template-rows: repeat(7, auto); }
-@keyframes ongoing-beam {
-  0%, 64% { transform: translateX(-110%); opacity: 0; }
-  69%, 91% { opacity: .75; }
-  100% { transform: translateX(110%); opacity: 0; }
+
+/* Ongoing timeline items: a dot at the bar's end with a soft ring that keeps
+   spreading, like a "live" marker. */
+.st-row.st-ongoing .st-halo { right: -4px; width: 9px; height: 9px; }
+.st-row.st-ongoing .st-halo::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: var(--k, var(--link));
+  box-shadow: 0 0 0 2px var(--paper);
 }
-@keyframes ongoing-halo {
-  0%, 65% { opacity: 0; transform: scale(.85); }
-  68% { opacity: .6; }
-  100% { transform: scale(2.1); opacity: 0; }
+@keyframes ongoing-pulse {
+  0% { transform: scale(1); opacity: .55; }
+  70%, 100% { transform: scale(2.6); opacity: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .st-row.is-revealed.st-ongoing .st-glint::after {
-    animation: ongoing-beam 6.5s ease-in-out calc(var(--reveal-delay, 0ms) + 1s) infinite;
+  .st-row.st-ongoing .st-halo::after {
+    border: 0; background: var(--k, var(--link));
   }
   .st-row.is-revealed.st-ongoing .st-halo::after {
-    animation: ongoing-halo 5.8s ease-out calc(var(--reveal-delay, 0ms) + 1s) infinite;
+    animation: ongoing-pulse 2.4s ease-out calc(var(--reveal-delay, 0ms) + 900ms) infinite;
   }
 }
