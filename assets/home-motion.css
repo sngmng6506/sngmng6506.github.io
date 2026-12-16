@@ -4,25 +4,25 @@
 /* Ongoing timeline items: the bar keeps its shape; only its last stretch
    brightens and glows softly on a slow breath, so it reads as still running. */
 .st-row.st-ongoing .st-halo {
-  top: 0; right: 0; width: 34%; height: 100%; transform: none;
+  top: 0; right: 0; width: 42%; height: 100%; transform: none;
   border-radius: 0 5px 5px 0;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--k, var(--link)) 40%, #fff));
-  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--k, var(--link)) 85%, #fff));
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--k, var(--link)) 30%, #fff));
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--k, var(--link)) 80%, #fff)) drop-shadow(0 0 9px var(--k, var(--link)));
   opacity: .45;
 }
 .st-row.st-ongoing .st-halo::after { content: none; }
-/* On the light page a white highlight reads as faded, so glow in the bar's own color. */
+/* On the light page a lighter end reads as faded: keep the bar's color and let only the glow breathe. */
 :root:not([data-theme="dark"]) .st-row.st-ongoing .st-halo {
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--k, var(--link)) 70%, #fff));
-  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--k, var(--link)) 75%, transparent));
+  background: linear-gradient(90deg, transparent, var(--k, var(--link)) 60%);
+  filter: drop-shadow(0 0 4px var(--k, var(--link))) drop-shadow(0 0 10px var(--k, var(--link)));
 }
 @keyframes ongoing-breathe {
-  0%, 100% { opacity: .15; }
+  0%, 100% { opacity: .35; }
   50% { opacity: 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .st-row.motion-pending.st-ongoing .st-halo { opacity: 0; }
   .st-row.is-revealed.st-ongoing .st-halo {
-    animation: ongoing-breathe 3s ease-in-out calc(var(--reveal-delay, 0ms) + 900ms) infinite backwards;
+    animation: ongoing-breathe 2.6s ease-in-out calc(var(--reveal-delay, 0ms) + 900ms) infinite backwards;
   }
 }
