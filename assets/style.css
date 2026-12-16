@@ -482,3 +482,32 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
 .st-fallback { margin: 0; padding-inline-start: 1.25rem; font-size: .875rem; color: var(--muted); }
 .st-fallback li + li { margin-top: 4px; }
 .js .st-fallback { display: none; }
+
+/* Writing Activity: posts per month on the two blogs, then the latest posts. */
+#writing-activity { --wa-tistory: #e0533d; --wa-velog: #0f9a72; }
+:root[data-theme="dark"] #writing-activity { --wa-tistory: #ff7f6e; --wa-velog: #3fd3a6; }
+.wa-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-bottom: 16px; color: var(--muted); font-size: .875rem; }
+.wa-legend { display: inline-flex; align-items: center; gap: 6px; }
+.wa-count { color: var(--muted); }
+.wa-mark { flex: none; width: 14px; height: 14px; border-radius: 3px; }
+.wa-mark-tistory { border-radius: 50%; }
+.wa-chart { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; height: 150px; border-bottom: 1px solid var(--rule); }
+.wa-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; }
+.wa-total { color: var(--muted); font-size: .6875rem; line-height: 1.2; margin-bottom: 4px; }
+.wa-bar { display: block; width: 100%; max-width: 30px; min-height: 2px; }
+.wa-total + .wa-bar { border-radius: 3px 3px 0 0; }
+.wa-bar-tistory { background: var(--wa-tistory); }
+.wa-bar-velog { background: var(--wa-velog); }
+.wa-months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; margin-top: 6px; color: var(--muted); font-size: .6875rem; text-align: center; }
+#writing-activity .wa-recent-label { margin: 26px 0 8px; color: var(--muted); font-size: .8125rem; font-weight: 650; text-transform: uppercase; letter-spacing: .045em; }
+.wa-recent { list-style: none; margin: 0; padding: 0 0 0 1rem; border-left: 2px solid var(--rule); display: grid; gap: 6px; font-size: .9375rem; }
+.wa-recent li { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.wa-recent time { flex: none; width: 6.4em; white-space: nowrap; color: var(--muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.wa-recent .wa-mark { align-self: center; }
+.wa-recent a { color: var(--ink); text-decoration-color: var(--rule); }
+.wa-recent a:hover { color: var(--link); text-decoration-color: var(--link); }
+@media (max-width: 48rem) {
+  .wa-chart, .wa-months { gap: 4px; }
+  .wa-recent li { flex-wrap: wrap; row-gap: 0; }
+  .wa-recent li a { flex-basis: 100%; }
+}
