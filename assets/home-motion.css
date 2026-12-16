@@ -16,11 +16,13 @@
 .motion-toggle[hidden] { display: none; }
 .motion-toggle:hover { color: var(--link); border-color: var(--link); }
 .motion-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
-/* Snake is a temporary inset overlay; the contribution cell stays underneath. */
+/* A single contribution-snake display (no duplicate heatmap or legend). */
+#github-activity .gh-graph { grid-template-rows: repeat(7, auto); }
+#github-activity .gh-cell.snake-eaten { background: var(--c0); }
 .gh-graph .gh-cell.snake-head, .gh-graph .gh-cell.snake-body { position: relative; }
 .gh-graph .gh-cell.snake-head::after,
 .gh-graph .gh-cell.snake-body::after {
-  content: ""; position: absolute; inset: 1px; border-radius: inherit;
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
   pointer-events: none; background: #8b66b5;
 }
 .gh-graph .gh-cell.snake-head::after { background: #684493; outline: 1px solid var(--paper); }
@@ -47,16 +49,12 @@
   .st-row.is-revealed.st-ongoing .st-halo::after {
     animation: ongoing-halo 5.8s ease-out calc(var(--reveal-delay, 0ms) + 1s) infinite;
   }
-  .gh-graph.is-revealed .gh-cell.gh-breathe {
-    animation: gh-cell-reveal .38s cubic-bezier(.2,.75,.3,1) var(--reveal-delay, 0ms) backwards,
-               gh-cell-breathe 3.2s ease-in-out var(--pulse-delay, 1200ms) infinite;
-  }
   #tech-stack .tech-list img { animation: stack-highlight 12s ease-in-out var(--stack-delay, 0s) infinite; }
 }
 .motion-paused .st-glint::after, .motion-paused .st-halo::after,
-.motion-paused .gh-cell.gh-breathe, .motion-paused #tech-stack .tech-list img,
+.motion-paused #tech-stack .tech-list img,
 .motion-offscreen .st-glint::after, .motion-offscreen .st-halo::after,
-.motion-offscreen .gh-cell.gh-breathe, .motion-offscreen #tech-stack .tech-list img { animation-play-state: paused !important; }
+.motion-offscreen #tech-stack .tech-list img { animation-play-state: paused !important; }
 @media (max-width: 560px) {
   #network-background { inset-inline-start: 0; opacity: .18; }
   :root[data-theme="dark"] #network-background { opacity: .25; }
@@ -65,7 +63,4 @@
   #network-background { display: none; }
   .gh-graph .gh-cell.snake-body::after, .gh-graph .gh-cell.snake-head::after { display: none; }
 }
-
-/* Keep real activity values visible even when paused during initial reveal. */
-.motion-paused .gh-graph.is-revealed .gh-cell { animation: none !important; }
 
