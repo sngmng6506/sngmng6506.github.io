@@ -2,15 +2,12 @@
   'use strict';
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const toggle = document.getElementById('motion-toggle');
   const graph = document.getElementById('gh-graph');
-  if (!toggle || !graph) return;
-  let paused = false;
-  try { paused = localStorage.getItem('home-motion-paused') === '1'; } catch {}
+  if (!graph) return;
   let snakeVisible = false;
   let route = [], body = [], eaten = [], step = 0, count = 0, hold = 0, timer = null;
   let vector = null, outline = null, spine = null, face = null, headCircle = null, eyes = [];
-  const active = () => !paused && !reduce.matches && !document.hidden;
+  const active = () => !reduce.matches && !document.hidden;
   // A continuous, rounded snake on top of the real grid (not a second grid).
   function makeVector() {
     const svg = name => document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -129,16 +126,9 @@
   } else snakeVisible = true;
   function sync() {
     root.classList.toggle('motion-paused', !active());
-    toggle.hidden = reduce.matches;
-    toggle.textContent = paused ? 'Resume animations' : 'Pause animations';
     if (!active()) { resetSnake(); drawSnake(); }
     syncSnake();
   }
-  toggle.addEventListener('click', () => {
-    paused = !paused;
-    try { localStorage.setItem('home-motion-paused', paused ? '1' : '0'); } catch {}
-    sync();
-  });
   if ('ResizeObserver' in window) new ResizeObserver(() => drawSnake()).observe(graph);
   else window.addEventListener('resize', () => drawSnake(), { passive: true });
   reduce.addEventListener('change', sync);
