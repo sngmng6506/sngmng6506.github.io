@@ -71,12 +71,18 @@
     const col = el('div', 'wa-col');
     col.title = `${m.key}: ${total} post${total === 1 ? '' : 's'}`;
     col.append(el('span', 'wa-total', total ? String(total) : ''));
-    for (const s of ['velog', 'tistory']) {
-      if (!m.counts[s]) continue;
-      const bar = el('span', `wa-bar wa-bar-${s}`);
-      bar.style.height = (m.counts[s] / max * 84).toFixed(2) + '%';
-      col.append(bar);
+    if (total) {
+      const stack = el('span', 'wa-stack');
+      stack.style.height = (total / max * 84).toFixed(2) + '%';
+      for (const s of ['velog', 'tistory']) {
+        if (!m.counts[s]) continue;
+        const bar = el('span', `wa-bar wa-bar-${s}`);
+        bar.style.height = (m.counts[s] / total * 100).toFixed(2) + '%';
+        stack.append(bar);
+      }
+      col.append(stack);
     }
+    col.style.setProperty('--reveal-delay', (months.indexOf(m) * 55) + 'ms');
     chart.append(col);
     chart.nextElementSibling.append(el('span', null, m.label));
   }
@@ -87,7 +93,19 @@
     const time = el('time', null, p.date.slice(0, 10).replaceAll('-', '.'));
     time.dateTime = p.date;
     li.append(time, mark(p.source), link(p.url, p.title));
+    li.style.setProperty('--reveal-delay', (700 + list.children.length * 70) + 'ms');
     list.append(li);
   }
   section.querySelectorAll('[hidden]').forEach(n => { n.hidden = false; });
+
+  // Reveal like the timeline: bars grow in month order once the section scrolls into view.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    section.classList.add('motion-pending');
+    const observer = new IntersectionObserver(changes => {
+      if (!changes.some(c => c.isIntersecting)) return;
+      section.classList.replace('motion-pending', 'is-revealed');
+      observer.disconnect();
+    }, { threshold: 0.25 });
+    observer.observe(chart);
+  }
 })();

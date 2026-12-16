@@ -492,8 +492,8 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
 .wa-chart { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; height: 150px; border-bottom: 1px solid var(--rule); }
 .wa-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; }
 .wa-total { color: var(--muted); font-size: .6875rem; line-height: 1.2; margin-bottom: 4px; }
-.wa-bar { display: block; width: 100%; max-width: 30px; min-height: 2px; }
-.wa-total + .wa-bar { border-radius: 3px 3px 0 0; }
+.wa-stack { display: flex; flex-direction: column; width: 100%; max-width: 30px; min-height: 2px; border-radius: 3px 3px 0 0; overflow: hidden; }
+.wa-bar { display: block; width: 100%; }
 .wa-bar-tistory { background: var(--wa-tistory); }
 .wa-bar-velog { background: var(--wa-velog); }
 .wa-months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; margin-top: 6px; color: var(--muted); font-size: .6875rem; text-align: center; }
@@ -508,4 +508,22 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
   .wa-chart, .wa-months { gap: 4px; }
   .wa-recent li { flex-wrap: wrap; row-gap: 0; }
   .wa-recent li a { flex-basis: 100%; }
+}
+
+/* Writing Activity reveal, in step with the timeline's. */
+@keyframes wa-bar-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes wa-fade-up { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  #writing-activity.motion-pending .wa-col > *,
+  #writing-activity.motion-pending .wa-recent li { opacity: 0; }
+  #writing-activity.is-revealed .wa-stack {
+    transform-origin: bottom center;
+    animation: wa-bar-grow .85s cubic-bezier(.15,.75,.25,1) var(--reveal-delay, 0ms) backwards;
+  }
+  #writing-activity.is-revealed .wa-total {
+    animation: wa-fade-up .4s ease-out calc(var(--reveal-delay, 0ms) + 500ms) backwards;
+  }
+  #writing-activity.is-revealed .wa-recent li {
+    animation: wa-fade-up .45s ease-out var(--reveal-delay, 0ms) backwards;
+  }
 }
