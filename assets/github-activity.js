@@ -19,7 +19,9 @@
       stale = true;
       try { data = JSON.parse(localStorage.getItem(key)); } catch {}
       if (!valid(data)) {
-        try { data = await get('https://raw.githubusercontent.com/sngmng6506/sngmng6506.github.io/main/assets/contributions.json'); } catch { return; }
+        try { data = await get('./assets/contributions.json'); } catch {
+          try { data = await get('https://raw.githubusercontent.com/sngmng6506/sngmng6506.github.io/main/assets/contributions.json'); } catch { return; }
+        }
       }
     }
     const today = new Date().toISOString().slice(0, 10);
