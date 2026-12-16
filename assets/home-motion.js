@@ -155,9 +155,6 @@
   graphObserver.observe(graph, { childList: true });
   buildSnake();
   if (route.length) graphObserver.disconnect();
-  document.querySelectorAll('#tech-stack .tech-list img').forEach((img, i) => {
-    img.style.setProperty('--stack-delay', (i * 1.6) + 's');
-  });
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -167,7 +164,7 @@
       }
       syncNetwork(); syncSnake();
     }, { rootMargin: '0px', threshold: 0 });
-    [network.parentElement, graph, ...document.querySelectorAll('#timeline, #github-activity, #tech-stack')].forEach(el => observer.observe(el));
+    [network.parentElement, graph, ...document.querySelectorAll('#timeline, #github-activity')].forEach(el => observer.observe(el));
   } else snakeVisible = true;
   function sync() {
     root.classList.toggle('motion-paused', !active());
