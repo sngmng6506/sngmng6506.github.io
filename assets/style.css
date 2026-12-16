@@ -251,9 +251,6 @@ body { transition: background-color .2s, color .2s; }
 body[data-page="side-projects"] #projects > ul,
 body[data-page="side-projects"] #competitions > ul { list-style: none; padding-inline-start: var(--indent); }
 body[data-page="certifications"] main section > ul { list-style: none; padding-inline-start: 1rem; }
-body[data-page="attempts"] .website-list { padding-top: 0; margin-top: 22px; }
-body[data-page="attempts"] .website-list h2 { font: 650 1rem/1.5 var(--font); margin: 22px 0 4px; letter-spacing: normal; }
-body[data-page="attempts"] .website-list > ul { list-style: none; padding-inline-start: 1rem; }
 body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overflow-wrap: normal; }
 .muted { white-space: normal; }
 .focus-line { margin-top: 5px; color: var(--muted); font-size: .875rem; }
