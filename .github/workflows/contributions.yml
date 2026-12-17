@@ -11,7 +11,7 @@ concurrency:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - name: Fetch and validate public contributions
@@ -32,11 +32,17 @@ jobs:
           path.parent.mkdir(exist_ok=True)
           path.write_text(json.dumps({'contributions': days}, separators=(',', ':')) + '\n', encoding='utf-8')
           PY
+      - name: Fetch public repository attribution
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/fetch_contribution_repos.py
       - name: Save changed snapshot
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add assets/contributions.json
+          if [ -f assets/contribution-repos.json ]; then git add assets/contribution-repos.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Refresh public contribution snapshot"
             git push
