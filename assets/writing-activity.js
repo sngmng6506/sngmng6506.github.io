@@ -76,78 +76,118 @@
   const axis = chart.nextElementSibling;
   section.style.setProperty('--wa-month-count', months.length);
 
-  // Keep the chart layout unchanged; a single floating month preview follows the active column.
+  // Hover previews stay compact; clicking converts the preview into a pinned post list.
   const preview = el('div', 'wa-preview');
   preview.id = 'wa-month-preview';
   preview.setAttribute('role', 'tooltip');
   preview.hidden = true;
   section.append(preview);
   let active = null;
+  let pinned = false;
   const previewLimit = 5;
-  const hidePreview = () => {
+  const hidePreview = (restoreFocus = false) => {
+    if (restoreFocus && active) active.focus({ preventScroll: true });
     if (active) {
       active.removeAttribute('aria-describedby');
+      active.setAttribute('aria-expanded', 'false');
       active.classList.remove('wa-active');
     }
     active = null;
+    pinned = false;
+    preview.classList.remove('wa-pinned');
     preview.hidden = true;
   };
-  const showPreview = (col, m) => {
-    hidePreview();
-    const count = m.posts.length;
-    preview.replaceChildren(el('div', 'wa-preview-title', `${m.label} ${m.key.slice(0, 4)} · ${count} post${count === 1 ? '' : 's'}`));
-    const recent = [...m.posts].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
-    for (const p of recent.slice(0, previewLimit)) {
-      const row = el('div', 'wa-preview-row');
-      row.append(el('span', `wa-preview-dot wa-bar-${p.source}`), el('span', 'wa-preview-text', p.title));
-      preview.append(row);
-    }
-    if (count > previewLimit) preview.append(el('div', 'wa-preview-more', `+${count - previewLimit} more posts`));
-    preview.hidden = false;
-    const anchor = col.getBoundingClientRect();
+  const positionPreview = () => {
+    if (!active || preview.hidden) return;
+    const anchor = active.getBoundingClientRect();
     const bounds = preview.getBoundingClientRect();
     const margin = 12;
     const gap = 8;
     const x = Math.max(margin, Math.min(anchor.left + (anchor.width - bounds.width) / 2, document.documentElement.clientWidth - bounds.width - margin));
     const above = anchor.top - bounds.height - gap;
     const below = anchor.bottom + gap;
-    const y = above >= margin ? above : Math.max(margin, Math.min(below, window.innerHeight - bounds.height - margin));
+    const y = above >= margin && above + bounds.height <= window.innerHeight - margin
+      ? above : Math.max(margin, Math.min(below, window.innerHeight - bounds.height - margin));
     preview.style.left = x + 'px';
     preview.style.top = y + 'px';
-    active = col;
-    col.classList.add('wa-active');
-    col.setAttribute('aria-describedby', preview.id);
   };
-  window.addEventListener('scroll', hidePreview, { passive: true });
-  window.addEventListener('resize', hidePreview);
+  const showPreview = (col, m, pin = false, keyboard = false) => {
+    hidePreview();
+    pinned = pin;
+    active = col;
+    const count = m.posts.length;
+    const title = `${m.label} ${m.key.slice(0, 4)} · ${count} post${count === 1 ? '' : 's'}`;
+    const heading = el('div', 'wa-preview-heading');
+    heading.append(el('div', 'wa-preview-title', title));
+    if (pin) {
+      const close = el('button', 'wa-preview-close', '×');
+      close.type = 'button';
+      close.setAttribute('aria-label', 'Close post list');
+      close.addEventListener('click', () => hidePreview(true));
+      heading.append(close);
+    }
+    preview.replaceChildren(heading);
+    const recent = [...m.posts].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+    const rows = el('div', 'wa-preview-posts');
+    for (const p of pin ? recent : recent.slice(0, previewLimit)) {
+      const row = el('div', 'wa-preview-row');
+      const item = pin ? link(p.url, p.title) : el('span', null, p.title);
+      item.className = 'wa-preview-text';
+      row.append(el('span', `wa-preview-dot wa-bar-${p.source}`), item);
+      rows.append(row);
+    }
+    preview.append(rows);
+    if (!pin && count > previewLimit) preview.append(el('div', 'wa-preview-more', `+${count - previewLimit} more posts`));
+    preview.classList.toggle('wa-pinned', pin);
+    preview.setAttribute('role', pin ? 'dialog' : 'tooltip');
+    if (pin) {
+      preview.setAttribute('aria-label', title);
+      col.setAttribute('aria-expanded', 'true');
+    } else {
+      preview.removeAttribute('aria-label');
+      col.setAttribute('aria-describedby', preview.id);
+    }
+    preview.hidden = false;
+    rows.scrollTop = 0;
+    col.classList.add('wa-active');
+    positionPreview();
+    if (pin && keyboard) (rows.querySelector('a') || heading.querySelector('button'))?.focus({ preventScroll: true });
+  };
+  const movePreview = () => { if (pinned) positionPreview(); else hidePreview(); };
+  window.addEventListener('scroll', movePreview, { passive: true });
+  window.addEventListener('resize', movePreview);
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') hidePreview();
+    if (e.key === 'Escape' && active) {
+      if (pinned) e.preventDefault();
+      hidePreview(pinned && preview.contains(document.activeElement));
+    }
   });
   document.addEventListener('pointerdown', e => {
-    if (active && !active.contains(e.target)) hidePreview();
+    if (active && !active.contains(e.target) && !preview.contains(e.target)) hidePreview();
   });
   for (const m of months) {
     const total = m.counts.tistory + m.counts.velog;
     const col = el('button', 'wa-col');
     col.type = 'button';
     col.setAttribute('aria-label', `${m.label} ${m.key.slice(0, 4)}: ${total} post${total === 1 ? '' : 's'}`);
+    col.setAttribute('aria-controls', preview.id);
+    col.setAttribute('aria-haspopup', 'dialog');
+    col.setAttribute('aria-expanded', 'false');
     col.addEventListener('pointerenter', e => {
-      if (e.pointerType !== 'touch') showPreview(col, m);
+      if (!pinned && e.pointerType !== 'touch') showPreview(col, m);
     });
     col.addEventListener('pointerleave', e => {
-      if (e.pointerType !== 'touch' && active === col && !col.matches(':focus-visible')) hidePreview();
+      if (!pinned && e.pointerType !== 'touch' && active === col && !col.matches(':focus-visible')) hidePreview();
     });
     col.addEventListener('focus', () => {
-      if (col.matches(':focus-visible')) showPreview(col, m);
+      if (!pinned && col.matches(':focus-visible')) showPreview(col, m);
     });
     col.addEventListener('blur', () => {
-      if (active === col) hidePreview();
+      if (!pinned && active === col) hidePreview();
     });
     col.addEventListener('click', e => {
-      if (e.pointerType === 'touch' || !matchMedia('(hover: hover)').matches) {
-        if (active === col) hidePreview();
-        else showPreview(col, m);
-      } else if (active !== col) showPreview(col, m);
+      if (pinned && active === col) hidePreview();
+      else showPreview(col, m, true, e.detail === 0);
     });
     col.append(el('span', 'wa-total', total ? String(total) : ''));
     if (total) {

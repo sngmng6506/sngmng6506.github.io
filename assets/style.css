@@ -496,6 +496,15 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
 .wa-col.wa-active .wa-stack { box-shadow: 0 0 0 1px var(--link); }
 .wa-preview { position: fixed; z-index: 100; pointer-events: none; width: max-content; max-width: min(340px, calc(100vw - 24px)); padding: 9px 12px; border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 4px 18px rgba(0,0,0,.17); background: var(--paper); color: var(--ink); font-size: .75rem; line-height: 1.45; }
 .wa-preview[hidden] { display: none; }
+.wa-preview-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.wa-preview.wa-pinned { pointer-events: auto; display: flex; flex-direction: column; width: min(340px, calc(100vw - 24px)); max-height: min(360px, calc(100vh - 24px)); border-color: var(--link); }
+.wa-preview.wa-pinned[hidden] { display: none; }
+.wa-pinned .wa-preview-posts { overflow-y: auto; overscroll-behavior: contain; min-height: 0; scrollbar-width: thin; padding-right: 3px; }
+.wa-pinned .wa-preview-text { display: block; color: var(--ink); overflow: visible; text-decoration-color: var(--rule); }
+.wa-pinned .wa-preview-text:hover { color: var(--link); text-decoration-color: var(--link); }
+.wa-preview-close { flex: none; border: 0; border-radius: 3px; background: transparent; font: inherit; font-size: 1.1rem; line-height: 1; color: var(--muted); cursor: pointer; padding: 3px 5px; }
+.wa-preview-close:hover, .wa-preview-close:focus-visible { background: var(--rule); color: var(--ink); }
+.wa-col[aria-expanded="true"] .wa-stack { box-shadow: 0 0 0 2px var(--link); }
 .wa-preview-title { font-weight: 650; }
 .wa-preview-row { display: flex; align-items: baseline; gap: 7px; margin-top: 5px; }
 .wa-preview-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; }
