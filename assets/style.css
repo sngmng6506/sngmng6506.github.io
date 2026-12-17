@@ -490,7 +490,7 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
 .wa-count { color: var(--muted); }
 .wa-mark { flex: none; width: 14px; height: 14px; border-radius: 3px; }
 .wa-mark-tistory { border-radius: 50%; }
-.wa-chart { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; height: 150px; border-bottom: 1px solid var(--rule); }
+.wa-chart { display: grid; grid-template-columns: repeat(var(--wa-month-count, 12), minmax(0, 1fr)); gap: var(--wa-month-gap, 8px); height: 150px; border-bottom: 1px solid var(--rule); }
 .wa-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .wa-col:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 3px; }
 .wa-col.wa-active .wa-stack { box-shadow: 0 0 0 1px var(--link); }
@@ -506,7 +506,10 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
 .wa-bar { display: block; width: 100%; }
 .wa-bar-tistory { background: var(--wa-tistory); }
 .wa-bar-velog { background: var(--wa-velog); }
-.wa-months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; margin-top: 6px; color: var(--muted); font-size: .6875rem; text-align: center; }
+.wa-months { display: grid; grid-template-columns: repeat(var(--wa-month-count, 12), minmax(0, 1fr)); gap: var(--wa-month-gap, 8px); margin-top: 6px; color: var(--muted); font-size: .6875rem; text-align: center; }
+.wa-tick { display: flex; flex-direction: column; align-items: center; min-width: 0; white-space: nowrap; }
+.wa-year-label { font-size: .625rem; font-weight: 650; }
+.wa-chart.wa-compact .wa-total { visibility: hidden; }
 #writing-activity .wa-recent-label { margin: 26px 0 8px; color: var(--muted); font-size: .8125rem; font-weight: 650; text-transform: uppercase; letter-spacing: .045em; }
 .wa-recent { list-style: none; margin: 0; padding: 0 0 0 1rem; border-left: 2px solid var(--rule); display: grid; gap: 6px; font-size: .9375rem; }
 .wa-recent li { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
@@ -515,7 +518,6 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
 .wa-recent a { color: var(--ink); text-decoration-color: var(--rule); }
 .wa-recent a:hover { color: var(--link); text-decoration-color: var(--link); }
 @media (max-width: 48rem) {
-  .wa-chart, .wa-months { gap: 4px; }
   .wa-recent li { flex-wrap: wrap; row-gap: 0; }
   .wa-recent li a { flex-basis: 100%; }
 }
@@ -537,3 +539,12 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
     animation: wa-fade-up .45s ease-out var(--reveal-delay, 0ms) backwards;
   }
 }
+
+/* GitHub calendar inspection: date, count and optional public repository breakdown. */
+.gh-cell { cursor: pointer; }
+.gh-cell:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; z-index: 2; }
+.gh-preview { position: fixed; z-index: 100; pointer-events: none; width: max-content; max-width: min(310px, calc(100vw - 20px)); padding: 8px 11px; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 4px 18px rgba(0,0,0,.17); font-size: .75rem; line-height: 1.45; }
+.gh-preview[hidden] { display: none; }
+.gh-preview-title { font-weight: 650; }
+.gh-preview-date { color: var(--muted); }
+.gh-preview-repo { margin-top: 3px; overflow-wrap: anywhere; }

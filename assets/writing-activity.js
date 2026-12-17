@@ -39,16 +39,19 @@
   } catch { return; }
   if (!posts.length) return;
 
-  // The last 12 calendar months, in Korea time (posts are stored with +09:00).
+  // Preserve the entire recorded history, including quiet months, in Korea time.
   const now = new Date(Date.now() + 9 * 3600e3);
+  const monthIndex = d => d.getUTCFullYear() * 12 + d.getUTCMonth();
+  const current = monthIndex(now);
+  const earliest = posts.reduce((min, p) => Math.min(min, monthIndex(new Date(Date.parse(p.date) + 9 * 3600e3))), current);
   const months = [];
-  for (let i = 11; i >= 0; i--) {
-    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1));
+  for (let i = earliest; i <= current; i++) {
+    const d = new Date(Date.UTC(Math.floor(i / 12), i % 12, 1));
     months.push({ key: d.toISOString().slice(0, 7), label: d.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' }), counts: { tistory: 0, velog: 0 }, posts: [] });
   }
   const byKey = Object.fromEntries(months.map(m => [m.key, m]));
   for (const p of posts) {
-    const m = byKey[p.date.slice(0, 7)];
+    const m = byKey[new Date(Date.parse(p.date) + 9 * 3600e3).toISOString().slice(0, 7)];
     if (m) {
       m.counts[p.source]++;
       m.posts.push(p);
@@ -56,11 +59,11 @@
   }
   const totals = { tistory: 0, velog: 0 };
   months.forEach(m => order.forEach(s => { totals[s] += m.counts[s]; }));
-  const yearTotal = totals.tistory + totals.velog;
+  const allTotal = totals.tistory + totals.velog;
   const max = Math.max(1, ...months.map(m => m.counts.tistory + m.counts.velog));
 
   const summary = document.getElementById('wa-summary');
-  summary.replaceChildren(el('span', null, `${yearTotal} post${yearTotal === 1 ? '' : 's'} in the last 12 months`));
+  summary.replaceChildren(el('span', null, `${allTotal} post${allTotal === 1 ? '' : 's'} since ${months[0].label} ${months[0].key.slice(0, 4)}`));
   for (const s of order) {
     const item = el('span', 'wa-legend');
     item.append(mark(s), link(sources[s].href, sources[s].name), el('span', 'wa-count', String(totals[s])));
@@ -70,6 +73,8 @@
   const chart = document.getElementById('wa-chart');
   chart.setAttribute('role', 'group');
   chart.setAttribute('aria-label', 'Posts per month');
+  const axis = chart.nextElementSibling;
+  section.style.setProperty('--wa-month-count', months.length);
 
   // Keep the chart layout unchanged; a single floating month preview follows the active column.
   const preview = el('div', 'wa-preview');
@@ -156,9 +161,12 @@
       }
       col.append(stack);
     }
-    col.style.setProperty('--reveal-delay', (months.indexOf(m) * 55) + 'ms');
+    col.style.setProperty('--reveal-delay', (months.indexOf(m) * Math.min(55, 660 / Math.max(1, months.length - 1))) + 'ms');
     chart.append(col);
-    chart.nextElementSibling.append(el('span', null, m.label));
+    const tick = el('span', 'wa-tick');
+    tick.append(el('span', 'wa-month-label', m.label));
+    if (m === months[0] || m.key.endsWith('-01')) tick.append(el('span', 'wa-year-label', m.key.slice(0, 4)));
+    axis.append(tick);
   }
 
   const list = document.getElementById('wa-recent');
@@ -170,7 +178,22 @@
     li.style.setProperty('--reveal-delay', (700 + list.children.length * 70) + 'ms');
     list.append(li);
   }
-  section.querySelectorAll('[hidden]').forEach(n => { n.hidden = false; });
+  // Only reveal chart content, never the inactive hover preview.
+  [chart, axis, list, section.querySelector('.wa-recent-label')].forEach(n => { if (n) n.hidden = false; });
+  const resizeChart = () => {
+    const width = chart.clientWidth;
+    if (!width) return;
+    const pitch = width / months.length;
+    section.style.setProperty('--wa-month-gap', Math.max(0, Math.min(8, pitch * .2)) + 'px');
+    chart.classList.toggle('wa-compact', pitch < 20);
+    const stride = Math.max(1, Math.ceil(25 / pitch));
+    [...axis.children].forEach((tick, i) => {
+      tick.firstElementChild.style.visibility = i % stride === 0 ? 'visible' : 'hidden';
+    });
+  };
+  resizeChart();
+  if ('ResizeObserver' in window) new ResizeObserver(resizeChart).observe(chart);
+  else window.addEventListener('resize', resizeChart);
 
   // Reveal like the timeline: bars grow in month order once the section scrolls into view.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
