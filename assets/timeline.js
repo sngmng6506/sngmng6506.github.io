@@ -274,19 +274,22 @@
       row.dataset.group = entry.group;
       row.style.setProperty('--st-depth', String(depth));
       if (hasChildren) row.classList.add('st-parent');
-      if (depth) {
-        row.classList.add('st-child');
-        if (lastChild) row.classList.add('st-child-last');
-        const labelText = row.querySelector('.st-label-text');
+      if (depth || hasChildren) {
         const tree = append(row, 'span', 'st-tree-lines');
         tree.setAttribute('aria-hidden', 'true');
-        continuations.forEach((continued, index) => {
-          if (continued) {
-            const line = append(tree, 'span', 'st-tree-continuation');
-            line.style.setProperty('--st-level', String(index));
-          }
-        });
-        append(labelText, 'span', 'st-date-accessible', ', affiliated with ' + parent.title + (parent.affiliation ? ' (' + parent.affiliation + ')' : ''));
+        if (hasChildren) append(tree, 'span', 'st-tree-down');
+        if (depth) {
+          row.classList.add('st-child');
+          if (lastChild) row.classList.add('st-child-last');
+          const labelText = row.querySelector('.st-label-text');
+          continuations.forEach((continued, index) => {
+            if (continued) {
+              const line = append(tree, 'span', 'st-tree-continuation');
+              line.style.setProperty('--st-level', String(index));
+            }
+          });
+          append(labelText, 'span', 'st-date-accessible', ', affiliated with ' + parent.title + (parent.affiliation ? ' (' + parent.affiliation + ')' : ''));
+        }
       }
       const start = position(entry.s);
       const delay = Math.round(start * 5) + Math.min(index, 5) * 45;
@@ -311,4 +314,47 @@
     }
   }
   root.classList.add('st-ready');
+
+  // Anchor elbows to the actual first-line logo slot, not the middle of a
+  // potentially wrapped row. Measure all rows before updating CSS variables.
+  const treeRows = [...root.querySelectorAll('.st-parent, .st-child')];
+  let treeFrame = 0;
+  function alignTree() {
+    treeFrame = 0;
+    const measures = treeRows.map(row => {
+      const bounds = row.getBoundingClientRect();
+      const slot = row.querySelector('.st-mark-slot').getBoundingClientRect();
+      const title = row.querySelector('.st-label-text').getBoundingClientRect();
+      const image = row.querySelector('.st-institution-mark')?.getBoundingClientRect();
+      const x = slot.left + slot.width / 2 - bounds.left;
+      const y = slot.top + slot.height / 2 - bounds.top;
+      const style = getComputedStyle(row);
+      const step = parseFloat(style.getPropertyValue('--st-tree-step')) * parseFloat(style.fontSize);
+      const target = (image?.width ? image.left : title.left) - bounds.left - 3;
+      return { row, x, y, stem: image?.height ? image.bottom - bounds.top + 2 : y,
+        width: Math.max(1, target - (x - step)) };
+    });
+    for (const { row, x, y, stem, width } of measures) {
+      row.style.setProperty('--st-node-x', x + 'px');
+      row.style.setProperty('--st-node-y', y + 'px');
+      row.style.setProperty('--st-stem-start', stem + 'px');
+      row.style.setProperty('--st-elbow-width', width + 'px');
+    }
+  }
+  function scheduleTreeAlignment() {
+    if (!treeFrame) treeFrame = requestAnimationFrame(alignTree);
+  }
+  alignTree();
+  if ('ResizeObserver' in window) {
+    const treeObserver = new ResizeObserver(scheduleTreeAlignment);
+    treeObserver.observe(root);
+    treeRows.forEach(row => {
+      treeObserver.observe(row);
+      treeObserver.observe(row.querySelector('.st-label'));
+    });
+  }
+  window.addEventListener('resize', scheduleTreeAlignment, { passive: true });
+  root.addEventListener('load', scheduleTreeAlignment, true);
+  root.addEventListener('error', scheduleTreeAlignment, true);
+  document.fonts?.ready?.then(scheduleTreeAlignment);
 })();

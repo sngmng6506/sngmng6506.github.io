@@ -326,7 +326,7 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
 .st-institution-mark { display: block; flex: 0 0 auto; width: 1em; height: 1em; max-width: 100%; margin: 0; object-fit: contain; object-position: center; }
 .st-institution-mark-hanwha { padding: 0; }
 @container (max-width: 470px) {
-  .st-label { grid-template-columns: 2.5em minmax(0, 1fr); gap: .3em; }
+  .st-label { grid-template-columns: 2em minmax(0, 1fr); gap: .3em; }
 }
 
 /* Motion is decorative: the original data and chart geometry are unchanged. */
@@ -459,28 +459,35 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
 /* Publication and competition logo: fit original artwork in the existing logo slot. */
 .project-mark-academic { width: 2em; height: 1em; background: #fff; padding: .06em .12em; }
 
-/* Affiliation hierarchy: indentation stays in the label column; date geometry is unchanged. */
-.st-row { --st-logo-width: 3em; --st-logo-gap: .45em; --st-tree-step: .95em; --st-depth: 0; position: relative; }
+/* Shared tree geometry: connect the parent logo axis to the child's first line.
+   The label indentation is independent of the chart's date grid. */
+.st-row { --st-logo-width: 3em; --st-tree-step: 1.7em; --st-depth: 0; position: relative;
+  --st-node-x: calc(var(--st-logo-width) / 2 + var(--st-depth) * var(--st-tree-step));
+  --st-node-y: 50%; --st-stem-start: calc(var(--st-node-y) + .55em);
+  --st-elbow-width: var(--st-tree-step); }
 .st-row.st-parent .st-label-text { font-weight: 650; }
 .st-affiliation { display: block; font-size: .82em; font-weight: 400; color: var(--muted); }
 .st-row.st-child > .st-label { margin-inline-start: calc(var(--st-depth) * var(--st-tree-step)); }
 .st-row.st-child .st-label-text { color: var(--muted); }
 .st-row.st-child::before,
 .st-row.st-child::after,
-.st-tree-continuation {
+.st-tree-continuation,
+.st-tree-down {
   content: ""; position: absolute; pointer-events: none;
-  inset-inline-start: calc(.12em + (var(--st-depth) - 1) * var(--st-tree-step));
   border-color: var(--rule); border-style: solid; border-width: 0;
 }
+.st-row.st-child::before,
+.st-row.st-child::after { inset-inline-start: calc(var(--st-node-x) - var(--st-tree-step)); }
 .st-row.st-child::before { top: 0; bottom: 0; border-inline-start-width: 1px; }
-.st-row.st-child-last::before { bottom: 50%; }
-.st-row.st-child::after { top: 50%; width: .58em; border-top-width: 1px; }
+.st-row.st-child-last::before { bottom: auto; height: var(--st-node-y); }
+.st-row.st-child::after { top: var(--st-node-y); width: var(--st-elbow-width); border-top-width: 1px; }
 .st-tree-lines { position: absolute; inset: 0; pointer-events: none; }
-.st-tree-continuation { top: 0; bottom: 0; border-inline-start-width: 1px; inset-inline-start: calc(.12em + var(--st-level) * var(--st-tree-step)); }
+.st-tree-continuation { top: 0; bottom: 0; border-inline-start-width: 1px;
+  inset-inline-start: calc(var(--st-node-x) - (var(--st-depth) - var(--st-level)) * var(--st-tree-step)); }
+.st-tree-down { top: var(--st-stem-start); bottom: 0; inset-inline-start: var(--st-node-x); border-inline-start-width: 1px; }
 .st-row.st-child.st-highlighted .st-label-text { color: var(--k, var(--link)); }
 @container (max-width: 470px) {
-  .st-row { --st-logo-width: 2.5em; --st-logo-gap: .3em; --st-tree-step: .75em; }
-  .st-row.st-child::after { width: .4em; }
+  .st-row { --st-logo-width: 2em; --st-tree-step: 1.25em; }
 }
 
 /* Restore native detail-page navigation on names only; plots remain noninteractive. */
