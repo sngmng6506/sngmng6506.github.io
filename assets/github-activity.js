@@ -59,15 +59,26 @@
       add('gh-preview-title', `${d.count.toLocaleString('en-US')} contribution${d.count === 1 ? '' : 's'}`);
       add('gh-preview-date', date);
       const detail = details[d.date];
-      if (d.count > 0 && detail?.total === d.count && Array.isArray(detail.public)) {
+      if (d.count > 0 && Array.isArray(detail?.public)) {
         const repos = detail.public.filter(r => typeof r.name === 'string' && Number.isInteger(r.count) && r.count > 0);
         const sum = repos.reduce((a, r) => a + r.count, 0);
-        if (sum <= d.count) {
+        if (detail.source === 'public_commits') {
+          if (repos.length) {
+            add('gh-preview-date', 'Public commits found');
+            for (const r of repos.slice(0, 5)) add('gh-preview-repo', `${r.name} · ${r.count} commit${r.count === 1 ? '' : 's'}`);
+            if (repos.length > 5) add('gh-preview-date', `+${repos.length - 5} more repositories`);
+            add('gh-preview-date', 'Other contributions: unattributed');
+          } else add('gh-preview-date', 'Private / unattributed · no public commits found');
+        } else if (detail.total === d.count && sum <= d.count) {
           for (const r of repos.slice(0, 5)) add('gh-preview-repo', `${r.name} · ${r.count}`);
           if (repos.length > 5) add('gh-preview-date', `+${repos.length - 5} more repositories`);
           if (sum < d.count) add('gh-preview-repo', `Private / unattributed · ${d.count - sum}`);
-        } else add('gh-preview-date', 'Repository details unavailable');
-      } else if (d.count > 0) add('gh-preview-date', 'Repository details unavailable');
+        } else if (repos.length) {
+          add('gh-preview-date', 'Public repositories (last snapshot)');
+          for (const r of repos.slice(0, 5)) add('gh-preview-repo', r.name);
+          if (repos.length > 5) add('gh-preview-date', `+${repos.length - 5} more repositories`);
+        } else add('gh-preview-date', 'Private / unattributed');
+      } else if (d.count > 0) add('gh-preview-date', 'Repository attribution pending');
       tip.hidden = false;
       const a = cell.getBoundingClientRect(), b = tip.getBoundingClientRect(), margin = 10;
       const x = Math.max(margin, Math.min(a.left + (a.width - b.width) / 2, document.documentElement.clientWidth - b.width - margin));
@@ -77,8 +88,16 @@
       cell.setAttribute('aria-describedby', tip.id);
     };
     // Optional repository snapshot: the calendar stays usable while details load or if the API is unavailable.
-    fetch('./assets/contribution-repos.json', { cache: 'no-cache', signal: AbortSignal.timeout(6000) })
-      .then(r => { if (!r.ok) throw Error('Unavailable'); return r.json(); })
+    const getRepoDetails = async url => {
+      const res = await fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout(6000) });
+      if (!res.ok) throw Error('Unavailable');
+      const data = await res.json();
+      if (!data?.days || typeof data.days !== 'object') throw Error('Invalid snapshot');
+      return data;
+    };
+    // Actions may push a snapshot without triggering a Pages build. Prefer the current repository file.
+    getRepoDetails('https://raw.githubusercontent.com/sngmng6506/sngmng6506.github.io/main/assets/contribution-repos.json')
+      .catch(() => getRepoDetails('./assets/contribution-repos.json'))
       .then(data => {
         if (data?.days && typeof data.days === 'object') details = data.days;
         if (active) show(active.cell, active.d);

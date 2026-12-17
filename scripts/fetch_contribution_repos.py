@@ -5,6 +5,9 @@ import json
 import os
 import pathlib
 import urllib.request
+import urllib.parse
+import urllib.error
+import time
 
 ROOT = pathlib.Path("assets")
 TOKEN = os.environ["GH_TOKEN"]
@@ -42,6 +45,10 @@ def query(start, end):
     with urllib.request.urlopen(req, timeout=25) as response:
         out = json.load(response)
     if out.get("errors"):
+        # Log only error categories and schema field names, not response data.
+        for error in out["errors"]:
+            ext = error.get("extensions", {})
+            print("GraphQL error:", error.get("type", ext.get("code", "unknown")), ext.get("fieldName", ""), flush=True)
         raise RuntimeError("GitHub repository contribution query failed")
     return out["data"]["user"]["contributionsCollection"]
 
@@ -64,10 +71,7 @@ def breakdown(collection):
     return public
 
 
-def run():
-    snapshot = json.loads((ROOT / "contributions.json").read_text())["contributions"]
-    dates = sorted(dt.date.fromisoformat(d["date"]) for d in snapshot)
-    first, last = dates[0], dates[-1]
+def graphql_breakdown(first, last):
     output = {}
     month = first.replace(day=1)
     while month <= last:
@@ -87,6 +91,74 @@ def run():
                         {"name": name, "count": count} for name, count in sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))
                     ]}
         month = next_month
+    return output
+
+
+def search_page(start, end, page):
+    q = f"author:sngmng6506 is:public author-date:{start.isoformat()}..{end.isoformat()}"
+    params = urllib.parse.urlencode({"q": q, "sort": "author-date", "order": "asc", "per_page": 100, "page": page})
+    url = "https://api.github.com/search/commits?" + params
+    req = urllib.request.Request(url, headers={
+        "Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json",
+        "User-Agent": "sngmng6506.github.io"
+    })
+    # GitHub search has a separate request quota.
+    time.sleep(2.2)
+    with urllib.request.urlopen(req, timeout=25) as response:
+        return json.load(response)
+
+
+def public_commit_breakdown(first, last, snapshot):
+    by_day = collections.defaultdict(collections.Counter)
+    seen = set()
+    def collect(start, end):
+        result = search_page(start, end, 1)
+        total = result.get("total_count", 0)
+        if total > 1000 and start < end:
+            middle = start + (end - start) // 2
+            collect(start, middle)
+            collect(middle + dt.timedelta(days=1), end)
+            return
+        pages = min(10, max(1, (total + 99) // 100))
+        for page in range(1, pages + 1):
+            items = result["items"] if page == 1 else search_page(start, end, page)["items"]
+            for item in items:
+                repo = item.get("repository", {})
+                # Search only public repositories, and independently reject private/internal records.
+                if repo.get("private") is not False or repo.get("visibility", "public") != "public":
+                    continue
+                name, sha = repo.get("full_name"), item.get("sha")
+                if not name or not sha or (name, sha) in seen:
+                    continue
+                author = item.get("commit", {}).get("author", {})
+                day = author.get("date", "")[:10]
+                if not start.isoformat() <= day <= end.isoformat():
+                    continue
+                seen.add((name, sha))
+                by_day[day][name] += 1
+    month = first.replace(day=1)
+    while month <= last:
+        next_month = (month.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
+        collect(max(first, month), min(last, next_month - dt.timedelta(days=1)))
+        month = next_month
+    # These are observed public commits, not the exact GitHub contribution breakdown.
+    return {day["date"]: {"total": day["count"], "source": "public_commits", "public": [
+        {"name": name, "count": count} for name, count in sorted(by_day[day["date"]].items(), key=lambda pair: (-pair[1], pair[0]))
+    ]} for day in snapshot if day["count"] > 0}
+
+
+def run():
+    snapshot = json.loads((ROOT / "contributions.json").read_text())["contributions"]
+    dates = sorted(dt.date.fromisoformat(d["date"]) for d in snapshot)
+    first, last = dates[0], dates[-1]
+    try:
+        output = graphql_breakdown(first, last)
+        if not output:
+            raise RuntimeError("No calendar attribution returned")
+        print("Using GitHub contribution attribution")
+    except Exception as error:
+        print("GraphQL attribution unavailable:", type(error).__name__, "- using public commit search", flush=True)
+        output = public_commit_breakdown(first, last, snapshot)
     (ROOT / "contribution-repos.json").write_text(json.dumps({"days": output}, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"Repository attribution saved for {len(output)} days")
 
