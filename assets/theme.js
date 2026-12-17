@@ -1,9 +1,14 @@
 (() => {
   const root = document.documentElement;
   root.classList.add('js');
+  const hideBrokenImage = img => {
+    if (img instanceof HTMLImageElement && img.matches('.institution-mark, .project-mark, .tech-list img, .wa-mark')) img.classList.add('asset-unavailable');
+  };
+  document.addEventListener('error', event => hideBrokenImage(event.target), true);
   try { const saved = localStorage.getItem('theme'); root.dataset.theme = saved === 'light' ? 'light' : 'dark'; }
   catch { root.dataset.theme = 'dark'; }
   document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('img').forEach(img => { if (img.complete && !img.naturalWidth) hideBrokenImage(img); });
     const theme = document.querySelector('.theme-toggle');
     const sync = () => {
       const dark = root.dataset.theme === 'dark';

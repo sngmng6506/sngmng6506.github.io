@@ -2,33 +2,31 @@
   const user = 'sngmng6506';
   const key = 'github-activity-cache-v1';
   const valid = value => Array.isArray(value?.contributions) && value.contributions.length > 0 &&
-    value.contributions.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d.date) && Number.isInteger(d.count) && d.count >= 0 && Number.isInteger(d.level) && d.level >= 0 && d.level <= 4);
-  const get = async url => {
-    const res = await fetch(url, { signal: AbortSignal.timeout(6000) });
-    if (!res.ok) throw new Error('Unavailable');
-    const data = await res.json();
-    if (!valid(data)) throw new Error('Invalid activity data');
-    return data;
-  };
-  let data, stale = false;
+    value.contributions.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d.date) && Number.isFinite(Date.parse(d.date)) && Number.isInteger(d.count) && d.count >= 0 && Number.isInteger(d.level) && d.level >= 0 && d.level <= 4);
+  const raw = 'https://raw.githubusercontent.com/sngmng6506/sngmng6506.github.io/main/assets/';
+  const loader = window.PortfolioData;
+  if (!loader) return;
+  const today = new Date().toISOString().slice(0, 10);
+  const latest = data => data.contributions.reduce((max, d) => d.date <= today && d.date > max ? d.date : max, '');
   try {
-    try {
-      data = await get(`https://github-contributions-api.jogruber.de/v4/${user}?y=last`);
-      try { localStorage.setItem(key, JSON.stringify(data)); } catch {}
-    } catch {
-      stale = true;
-      try { data = JSON.parse(localStorage.getItem(key)); } catch {}
-      if (!valid(data)) {
-        try { data = await get('./assets/contributions.json'); } catch {
-          try { data = await get('https://raw.githubusercontent.com/sngmng6506/sngmng6506.github.io/main/assets/contributions.json'); } catch { return; }
-        }
-      }
-    }
-    const today = new Date().toISOString().slice(0, 10);
-    const days = data.contributions.filter(d => d.date <= today).sort((a, b) => a.date.localeCompare(b.date));
+    const choices = await loader.candidates([
+      { source: 'live', url: `https://github-contributions-api.jogruber.de/v4/${user}?y=last` },
+      { source: 'snapshot', url: raw + 'contributions.json' },
+      { source: 'snapshot', url: './assets/contributions.json' }
+    ], valid, key);
+    choices.sort((a, b) => latest(b.data).localeCompare(latest(a.data)));
+    const selected = choices[0];
+    if (!selected) return;
+    const data = selected.data;
+    if (selected.source !== 'cache') loader.save(key, data);
+    const oldest = new Date(today + 'T00:00:00Z');
+    oldest.setUTCDate(oldest.getUTCDate() - 364);
+    const days = [...new Map(data.contributions.filter(d => d.date <= today && d.date >= oldest.toISOString().slice(0, 10)).map(d => [d.date, d])).values()].sort((a, b) => a.date.localeCompare(b.date));
     if (!days.length) return;
-    const pad = new Date(days[0].date + 'T00:00:00Z').getUTCDay();
-    const weeks = Math.ceil((days.length + pad) / 7);
+    const firstDate = Date.parse(days[0].date + 'T00:00:00Z');
+    const offsetFor = date => Math.round((Date.parse(date + 'T00:00:00Z') - firstDate) / 86400000);
+    const pad = new Date(firstDate).getUTCDay();
+    const weeks = Math.ceil((offsetFor(days.at(-1).date) + 1 + pad) / 7);
     const graph = document.getElementById('gh-graph');
     const section = document.getElementById('github-activity');
     graph.setAttribute('role', 'group');
@@ -88,28 +86,48 @@
       cell.setAttribute('aria-describedby', tip.id);
     };
     // Optional repository snapshot: the calendar stays usable while details load or if the API is unavailable.
-    const getRepoDetails = async url => {
-      const res = await fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout(6000) });
-      if (!res.ok) throw Error('Unavailable');
-      const data = await res.json();
-      if (!data?.days || typeof data.days !== 'object') throw Error('Invalid snapshot');
-      return data;
-    };
-    // Actions may push a snapshot without triggering a Pages build. Prefer the current repository file.
-    getRepoDetails('https://raw.githubusercontent.com/sngmng6506/sngmng6506.github.io/main/assets/contribution-repos.json')
-      .catch(() => getRepoDetails('./assets/contribution-repos.json'))
-      .then(data => {
-        if (data?.days && typeof data.days === 'object') details = data.days;
-        if (active) show(active.cell, active.d);
-      }).catch(() => {});
+    const repoValid = value => value?.days && typeof value.days === 'object' && !Array.isArray(value.days);
+    loader.candidates([
+      { source: 'snapshot', url: raw + 'contribution-repos.json' },
+      { source: 'snapshot', url: './assets/contribution-repos.json' }
+    ], repoValid, 'github-repository-cache-v1').then(choices => {
+      const choice = choices[0];
+      if (!choice) return;
+      details = choice.data.days;
+      if (choice.source !== 'cache') loader.save('github-repository-cache-v1', choice.data);
+      if (active) show(active.cell, active.d);
+    }).catch(() => {});
     window.addEventListener('scroll', hide, { passive: true });
     window.addEventListener('resize', hide);
     document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
     document.addEventListener('pointerdown', e => { if (active && !active.cell.contains(e.target)) hide(); });
     graph.style.gridTemplateColumns = `repeat(${weeks}, minmax(0, 1fr))`;
+    const monthAxis = document.getElementById('gh-months');
+    monthAxis.style.gridTemplateColumns = graph.style.gridTemplateColumns;
+    const monthTicks = [];
+    let previousMonth = '';
+    for (const d of days) {
+      const month = d.date.slice(0, 7), week = Math.floor((offsetFor(d.date) + pad) / 7);
+      if (month === previousMonth) continue;
+      previousMonth = month;
+      monthTicks.push({ date: d.date, week });
+    }
+    // Prefer complete month starts over a tiny leading fragment of the previous year.
+    if (monthTicks.length > 1 && monthTicks[1].week - monthTicks[0].week < 3) monthTicks.shift();
+    let lastWeek = -99, monthNumber = 0;
+    for (const tick of monthTicks) {
+      if (tick.week - lastWeek < 3 || weeks - tick.week < 2) continue;
+      const label = document.createElement('span');
+      label.className = 'gh-month' + (monthNumber++ % 2 ? ' gh-month-secondary' : '');
+      label.textContent = new Date(tick.date + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
+      label.style.gridColumn = String(tick.week + 1);
+      monthAxis.append(label);
+      lastWeek = tick.week;
+    }
+    const byDate = new Map();
     const frag = document.createDocumentFragment();
     days.forEach((d, i) => {
-      const idx = i + pad, week = Math.floor(idx / 7), day = idx % 7;
+      const idx = offsetFor(d.date) + pad, week = Math.floor(idx / 7), day = idx % 7;
       const cell = document.createElement('span');
       cell.className = 'gh-cell';
       cell.dataset.l = d.level;
@@ -125,21 +143,24 @@
         const offsets = { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -1, ArrowDown: 1 };
         if (e.key in offsets) {
           e.preventDefault();
-          const next = graph.children[Math.max(0, Math.min(days.length - 1, i + offsets[e.key]))];
+          const targetDate = new Date(Date.parse(d.date + 'T00:00:00Z') + offsets[e.key] * 86400000).toISOString().slice(0, 10);
+          const next = byDate.get(targetDate);
           if (next) { cell.tabIndex = -1; next.tabIndex = 0; next.focus(); }
         } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(cell, d); }
       });
       cell.style.gridArea = `${day + 1} / ${week + 1}`;
       cell.style.setProperty('--reveal-delay', `${week * 16 + day * 12}ms`);
+      byDate.set(d.date, cell);
       frag.append(cell);
     });
     graph.append(frag);
     const total = days.reduce((sum, d) => sum + d.count, 0).toLocaleString('en-US');
     graph.setAttribute('aria-label', `${total} GitHub contributions in the last year`);
     document.getElementById('gh-summary').innerHTML =
-      `${total} contributions ${stale ? '(cached)' : 'in the last year'} · <a href="https://github.com/${user}" target="_blank" rel="noopener noreferrer">GitHub</a>`;
+      `${total} contributions in the last year${selected.source !== 'live' ? ' (snapshot)' : ''} · <a href="https://github.com/${user}" target="_blank" rel="noopener noreferrer">GitHub</a>`;
     const scroll = document.getElementById('gh-scroll');
     scroll.hidden = false;
+    document.getElementById('gh-legend').hidden = false;
     scroll.addEventListener('scroll', hide, { passive: true });
     graph.lastElementChild?.classList.add('gh-breathe');
     // Reveal like the timeline: cells appear week by week once the graph scrolls into view.

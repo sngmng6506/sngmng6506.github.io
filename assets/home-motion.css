@@ -1,5 +1,4 @@
 /* Ambient home motion, independent of the timeline and contribution data. */
-#github-activity .gh-graph { grid-template-rows: repeat(7, auto); }
 
 /* Ongoing timeline items: the bar keeps its shape; only its last stretch
    brightens and glows softly on a slow breath, so it reads as still running. */

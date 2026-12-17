@@ -63,16 +63,19 @@
     };
   }).filter(Boolean);
   const pages = [...new Set([...document.querySelectorAll('.site-pages a[href^="./"]')]
-    .map(a => a.getAttribute('href')).filter(href => href !== './'))];
+    .map(a => a.getAttribute('href')).filter(href => /^\.\/[^/]+\.html$/.test(href)))];
   const fetched = await Promise.allSettled(pages.map(async page => {
     const source = new URL(page, document.baseURI);
-    source.searchParams.set('v', '20261212-lab-hierarchy1');
-    const res = await fetch(source, { cache: 'no-cache', signal: AbortSignal.timeout(8000) });
-    if (!res.ok) throw new Error('Page unavailable');
-    return collect(new DOMParser().parseFromString(await res.text(), 'text/html'), page);
+    const html = await window.PortfolioData.text(source.href, 5000);
+    const items = collect(new DOMParser().parseFromString(html, 'text/html'), page);
+    if (!items.length) throw Error('Page data unavailable');
+    return items;
   }));
   const failures = fetched.filter(x => x.status === 'rejected').length;
-  if (failures && status) status.textContent = 'Some activities could not be loaded. See the detailed pages.';
+  if (failures) {
+    if (status) status.textContent = 'Interactive timeline unavailable. The complete activity list is shown below.';
+    return;
+  }
   const entries = collect(document, '').concat(...fetched.filter(x => x.status === 'fulfilled').map(x => x.value));
   if (!entries.length) return;
 
@@ -173,8 +176,9 @@
   }
   ticks.add(lastYear);
   for (const year of [...ticks].sort((a, b) => a - b)) {
-    const label = append(years, 'span', 'st-year', String(year));
-    label.dataset.short = '’' + String(year).slice(-2);
+    const compressedStart = compressedYears && year === firstYear;
+    const label = append(years, 'span', 'st-year', compressedStart ? `${firstYear}–${String(splitYear - 1).slice(-2)}` : String(year));
+    label.dataset.short = compressedStart ? `’${String(firstYear).slice(-2)}–${String(splitYear - 1).slice(-2)}` : '’' + String(year).slice(-2);
     label.style.left = position(Date.UTC(year, 0, 1)) + '%';
   }
   let motionObserver;
@@ -306,4 +310,5 @@
       } else if (!reduceMotion) row.classList.add('is-revealed');
     }
   }
+  root.classList.add('st-ready');
 })();

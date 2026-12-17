@@ -31,13 +31,18 @@
     return a;
   };
 
-  let posts;
-  try {
-    const res = await fetch('./assets/posts.json', { cache: 'no-cache', signal: AbortSignal.timeout(6000) });
-    if (!res.ok) return;
-    posts = (await res.json()).posts.filter(p => sources[p.source] && /^https:\/\//.test(p.url) && !isNaN(Date.parse(p.date)));
-  } catch { return; }
-  if (!posts.length) return;
+  const loader = window.PortfolioData;
+  if (!loader) return;
+  const valid = data => Array.isArray(data?.posts) && data.posts.length > 0 && data.posts.every(p =>
+    p && Object.hasOwn(sources, p.source) && typeof p.title === 'string' && /^https:\/\//.test(p.url) && Number.isFinite(Date.parse(p.date)));
+  const choices = await loader.candidates([
+    { source: 'snapshot', url: 'https://raw.githubusercontent.com/sngmng6506/sngmng6506.github.io/main/assets/posts.json' },
+    { source: 'snapshot', url: './assets/posts.json' }
+  ], valid, 'writing-activity-cache-v1');
+  const choice = choices[0];
+  if (!choice) return;
+  const posts = [...choice.data.posts].sort((a,b) => Date.parse(b.date) - Date.parse(a.date));
+  if (choice.source !== 'cache') loader.save('writing-activity-cache-v1', choice.data);
 
   // Preserve the entire recorded history, including quiet months, in Korea time.
   const now = new Date(Date.now() + 9 * 3600e3);
@@ -63,7 +68,7 @@
   const max = Math.max(1, ...months.map(m => m.counts.tistory + m.counts.velog));
 
   const summary = document.getElementById('wa-summary');
-  summary.replaceChildren(el('span', null, `${allTotal} post${allTotal === 1 ? '' : 's'} since ${months[0].label} ${months[0].key.slice(0, 4)}`));
+  summary.replaceChildren(el('span', null, `${allTotal} post${allTotal === 1 ? '' : 's'} since ${months[0].label} ${months[0].key.slice(0, 4)}${choice.source === 'cache' ? ' (cached)' : ''}`));
   for (const s of order) {
     const item = el('span', 'wa-legend');
     item.append(mark(s), link(sources[s].href, sources[s].name), el('span', 'wa-count', String(totals[s])));

@@ -162,7 +162,13 @@ main section > ul:not(.entries):not(.tech-list),
 :root[data-theme="dark"] .st [data-group="competition"] { --k: #f08aa5; }
 :root[data-theme="dark"] .st [data-group="other"] { --k: #b9c0b5; }
 .st { container-type: inline-size; }
-.st-axis, .st-row { display: grid; grid-template-columns: minmax(0, 32%) minmax(0, 1fr); gap: 12px; align-items: center; }
+.st-axis, .st-row { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: 12px; align-items: center; }
+@media (min-width: 62rem) {
+  body[data-page="home"] .site-layout {
+    grid-template-columns: 11rem minmax(0, 46rem);
+    width: min(100% - 64px, 60.5rem);
+  }
+}
 .st-row > .st-label { min-width: 0; overflow-wrap: anywhere; }
 .st-years .st-year::after { display: none; content: attr(data-short); }
 .st-years { grid-column: 2; position: relative; height: 22px; color: var(--muted); font-size: .75rem; }
@@ -196,7 +202,7 @@ main section > ul:not(.entries):not(.tech-list),
 }
 .gh-graph {
   display: grid;
-  grid-template-rows: auto repeat(7, auto);
+  grid-template-rows: repeat(7, auto);
   gap: 1.5px;
   width: 100%;
 }
@@ -205,16 +211,21 @@ main section > ul:not(.entries):not(.tech-list),
 .gh-graph span[data-l="2"] { background: var(--c2); }
 .gh-graph span[data-l="3"] { background: var(--c3); }
 .gh-graph span[data-l="4"] { background: var(--c4); }
-.gh-graph .gh-month { aspect-ratio: auto; background: none; color: var(--muted); font-size: .6875rem; line-height: 1.4; white-space: nowrap; }
+.gh-months { display: grid; gap: 1.5px; width: 100%; margin-bottom: 5px; }
+.gh-month { color: var(--muted); font-size: .6875rem; line-height: 1.4; white-space: nowrap; min-width: 0; }
 .gh-legend { display: flex; align-items: center; justify-content: flex-end; gap: 3px; width: 100%; margin-top: 6px; color: var(--muted); font-size: .75rem; }
 .gh-legend i { width: 10px; height: 10px; border-radius: 2px; background: var(--c0); }
 .gh-legend span { margin-inline: 4px; }
 .gh-legend[hidden] { display: none; }
+.gh-legend i[data-l="1"] { background: var(--c1); }
+.gh-legend i[data-l="2"] { background: var(--c2); }
+.gh-legend i[data-l="3"] { background: var(--c3); }
+.gh-legend i[data-l="4"] { background: var(--c4); }
 @media (max-width: 560px) {
-  .gh-graph { gap: 1px; }
-  .gh-graph span:not(.gh-month) { border-radius: 1px; min-width: 0; }
-  .gh-graph .gh-month { font-size: .625rem; }
-  .gh-graph .gh-month-secondary { visibility: hidden; }
+  .gh-graph, .gh-months { gap: 1px; }
+  .gh-graph span { border-radius: 1px; min-width: 0; }
+  .gh-month { font-size: .625rem; }
+  .gh-month-secondary { visibility: hidden; }
 }
 .theme-toggle {
   position: fixed;
@@ -480,7 +491,9 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
 /* Static timeline for crawlers and no-JS readers; the script draws the chart instead. */
 .st-fallback { margin: 0; padding-inline-start: 1.25rem; font-size: .875rem; color: var(--muted); }
 .st-fallback li + li { margin-top: 4px; }
-.js .st-fallback { display: none; }
+.st:not(.st-ready) .st-desktop { display: none; }
+.st.st-ready + .st-fallback { display: none; }
+.asset-unavailable { display: none !important; }
 
 /* Writing Activity: posts per month on the two blogs, then the latest posts. */
 #writing-activity { --wa-tistory: #e0533d; --wa-velog: #0f9a72; }
