@@ -12,7 +12,7 @@ import time
 ROOT = pathlib.Path("assets")
 TOKEN = os.environ["GH_TOKEN"]
 fields = {
-    "commitContributionsByRepository": "occurredAt contributionCount",
+    "commitContributionsByRepository": "occurredAt commitCount",
     "issueContributionsByRepository": "occurredAt",
     "pullRequestContributionsByRepository": "occurredAt",
     "pullRequestReviewContributionsByRepository": "occurredAt",
@@ -64,7 +64,7 @@ def breakdown(collection):
         for group in collection[field]:
             for node in group["contributions"]["nodes"]:
                 if node:
-                    add(group["repository"], node, node.get("contributionCount", 1))
+                    add(group["repository"], node, node.get("commitCount", 1))
     for node in collection["repositoryContributions"]["nodes"]:
         if node:
             add(node["repository"], node, 1)
