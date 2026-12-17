@@ -44,12 +44,15 @@
   const months = [];
   for (let i = 11; i >= 0; i--) {
     const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1));
-    months.push({ key: d.toISOString().slice(0, 7), label: d.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' }), counts: { tistory: 0, velog: 0 } });
+    months.push({ key: d.toISOString().slice(0, 7), label: d.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' }), counts: { tistory: 0, velog: 0 }, posts: [] });
   }
   const byKey = Object.fromEntries(months.map(m => [m.key, m]));
   for (const p of posts) {
     const m = byKey[p.date.slice(0, 7)];
-    if (m) m.counts[p.source]++;
+    if (m) {
+      m.counts[p.source]++;
+      m.posts.push(p);
+    }
   }
   const totals = { tistory: 0, velog: 0 };
   months.forEach(m => order.forEach(s => { totals[s] += m.counts[s]; }));
@@ -65,11 +68,82 @@
   }
 
   const chart = document.getElementById('wa-chart');
-  chart.setAttribute('aria-label', 'Posts per month: ' + months.map(m => `${m.label} ${m.counts.tistory + m.counts.velog}`).join(', '));
+  chart.setAttribute('role', 'group');
+  chart.setAttribute('aria-label', 'Posts per month');
+
+  // Keep the chart layout unchanged; a single floating month preview follows the active column.
+  const preview = el('div', 'wa-preview');
+  preview.id = 'wa-month-preview';
+  preview.setAttribute('role', 'tooltip');
+  preview.hidden = true;
+  section.append(preview);
+  let active = null;
+  const previewLimit = 5;
+  const hidePreview = () => {
+    if (active) {
+      active.removeAttribute('aria-describedby');
+      active.classList.remove('wa-active');
+    }
+    active = null;
+    preview.hidden = true;
+  };
+  const showPreview = (col, m) => {
+    hidePreview();
+    const count = m.posts.length;
+    preview.replaceChildren(el('div', 'wa-preview-title', `${m.label} ${m.key.slice(0, 4)} · ${count} post${count === 1 ? '' : 's'}`));
+    const recent = [...m.posts].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+    for (const p of recent.slice(0, previewLimit)) {
+      const row = el('div', 'wa-preview-row');
+      row.append(el('span', `wa-preview-dot wa-bar-${p.source}`), el('span', 'wa-preview-text', p.title));
+      preview.append(row);
+    }
+    if (count > previewLimit) preview.append(el('div', 'wa-preview-more', `+${count - previewLimit} more posts`));
+    preview.hidden = false;
+    const anchor = col.getBoundingClientRect();
+    const bounds = preview.getBoundingClientRect();
+    const margin = 12;
+    const gap = 8;
+    const x = Math.max(margin, Math.min(anchor.left + (anchor.width - bounds.width) / 2, document.documentElement.clientWidth - bounds.width - margin));
+    const above = anchor.top - bounds.height - gap;
+    const below = anchor.bottom + gap;
+    const y = above >= margin ? above : Math.max(margin, Math.min(below, window.innerHeight - bounds.height - margin));
+    preview.style.left = x + 'px';
+    preview.style.top = y + 'px';
+    active = col;
+    col.classList.add('wa-active');
+    col.setAttribute('aria-describedby', preview.id);
+  };
+  window.addEventListener('scroll', hidePreview, { passive: true });
+  window.addEventListener('resize', hidePreview);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') hidePreview();
+  });
+  document.addEventListener('pointerdown', e => {
+    if (active && !active.contains(e.target)) hidePreview();
+  });
   for (const m of months) {
     const total = m.counts.tistory + m.counts.velog;
-    const col = el('div', 'wa-col');
-    col.title = `${m.key}: ${total} post${total === 1 ? '' : 's'}`;
+    const col = el('button', 'wa-col');
+    col.type = 'button';
+    col.setAttribute('aria-label', `${m.label} ${m.key.slice(0, 4)}: ${total} post${total === 1 ? '' : 's'}`);
+    col.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'touch') showPreview(col, m);
+    });
+    col.addEventListener('pointerleave', e => {
+      if (e.pointerType !== 'touch' && active === col && !col.matches(':focus-visible')) hidePreview();
+    });
+    col.addEventListener('focus', () => {
+      if (col.matches(':focus-visible')) showPreview(col, m);
+    });
+    col.addEventListener('blur', () => {
+      if (active === col) hidePreview();
+    });
+    col.addEventListener('click', e => {
+      if (e.pointerType === 'touch' || !matchMedia('(hover: hover)').matches) {
+        if (active === col) hidePreview();
+        else showPreview(col, m);
+      } else if (active !== col) showPreview(col, m);
+    });
     col.append(el('span', 'wa-total', total ? String(total) : ''));
     if (total) {
       const stack = el('span', 'wa-stack');
