@@ -104,7 +104,13 @@
     const margin = 12;
     const gap = 8;
     const x = Math.max(margin, Math.min(anchor.left + (anchor.width - bounds.width) / 2, document.documentElement.clientWidth - bounds.width - margin));
-    const above = anchor.top - bounds.height - gap;
+    // Every column spans the whole chart; anchor to the visible bar (and its count), not the column.
+    const stack = active.querySelector('.wa-stack');
+    const count = active.querySelector('.wa-total');
+    const barTop = stack ? stack.getBoundingClientRect().top : anchor.bottom;
+    const countTop = count?.textContent && !chart.classList.contains('wa-compact')
+      ? count.getBoundingClientRect().top : barTop;
+    const above = Math.min(barTop, countTop) - bounds.height - gap;
     const below = anchor.bottom + gap;
     const y = above >= margin && above + bounds.height <= window.innerHeight - margin
       ? above : Math.max(margin, Math.min(below, window.innerHeight - bounds.height - margin));
