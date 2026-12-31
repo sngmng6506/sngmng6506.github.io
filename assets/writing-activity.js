@@ -2,8 +2,8 @@
   const section = document.getElementById('writing-activity');
   if (!section) return;
   const sources = {
-    tistory: { name: 'Research Notes', href: 'https://lifes-ng.tistory.com/', mark: 'https://www.google.com/s2/favicons?domain=tistory.com&sz=64' },
-    velog: { name: 'Engineering Notes', href: 'https://velog.io/@sngmng6506/posts', mark: 'https://www.google.com/s2/favicons?domain=velog.io&sz=64' },
+    tistory: { name: 'Research Notes', href: 'https://lifes-ng.tistory.com/', mark: './assets/icons/tistory.svg' },
+    velog: { name: 'Engineering Notes', href: 'https://velog.io/@sngmng6506/posts', mark: './assets/icons/velog.svg' },
   };
   const order = ['tistory', 'velog'];
   const el = (tag, cls, text) => {
