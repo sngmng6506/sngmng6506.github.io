@@ -5,15 +5,15 @@
   const status = document.querySelector('.timeline-status');
   // Fallback for older cached detail-page markup; prefer the current page mark.
   const institutionMarks = {
-  "ieee-access": "https://pbs.twimg.com/profile_images/1093219098576801792/AV-6noOI.jpg",
-  "sk-hynix-hackathon": "https://d18r0a86za96sg.cloudfront.net/wp-content/uploads/2026/06/16103701/SK-hynix_CI-Corporate-Identity.jpg",
-  "samsung-project": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Samsung_wordmark.svg",
-  "hyundai-project": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Hyundai_symbol.svg",
-  "nsr-project": "https://static.wixstatic.com/media/a52ed6_9e3aa1ea1bab4f70b6f4879c041a57da~mv2.png/v1/fill/w_938%2Ch_511%2Cal_c%2Clg_1%2Cq_90/a52ed6_9e3aa1ea1bab4f70b6f4879c041a57da~mv2.png",
+  "ieee-access": "./assets/logos/ieee-access.png",
+  "sk-hynix-hackathon": "./assets/logos/sk-hynix.png",
+  "samsung-project": "./assets/logos/samsung.svg",
+  "hyundai-project": "./assets/logos/hyundai.svg",
+  "nsr-project": "./assets/logos/nsr.png",
   "nslab": "./assets/nslab-mark.svg",
-  "hanwha-momentum": "https://www.hanwhamomentum.com/_resource/momentum/images/company/ci/ci_logo_b.png",
-  "hanyang-ms": "https://www.hanyang.ac.kr/documents/20122/350734610/HYU_symbol_basic_th.png/8b1ae965-0eb2-07de-565e-e6ce688e7356?download=true&t=1776057163083",
-  "catholic-university-bs": "https://www.catholic.ac.kr/_res/cuk/ko/img/common/menu01/simbol_img01.jpg"
+  "hanwha-momentum": "./assets/logos/hanwha.png",
+  "hanyang-ms": "./assets/logos/hanyang.png",
+  "catholic-university-bs": "./assets/logos/catholic-university.png"
 };
   const shortTitles = {
     'catholic-university-bs': 'B.S. Physics',
@@ -138,13 +138,8 @@
     if (entry.institutionMark) {
       const mark = document.createElement('img');
       mark.className = 'st-institution-mark';
-      // Every logo sits in the same chip; zoom trims blank margins baked into the file.
+      // Every logo sits in the same chip.
       const chip = append(markSlot, 'span', 'st-logo');
-      const zoom = { 'ieee-access': 1.6, 'nsr-project': 1.9 }[entry.id];
-      if (zoom) {
-        chip.classList.add('st-logo-zoomed');
-        chip.style.setProperty('--st-logo-zoom', String(zoom));
-      }
       mark.alt = '';
       mark.width = 14;
       mark.height = 14;
