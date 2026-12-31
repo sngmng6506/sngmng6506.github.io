@@ -15,7 +15,6 @@
   "hanyang-ms": "https://www.hanyang.ac.kr/documents/20122/350734610/HYU_symbol_basic_th.png/8b1ae965-0eb2-07de-565e-e6ce688e7356?download=true&t=1776057163083",
   "catholic-university-bs": "https://www.catholic.ac.kr/_res/cuk/ko/img/common/menu01/simbol_img01.jpg"
 };
-  const projectMarkVariants = {"samsung-project":"wordmark","hyundai-project":"wide","nsr-project":"nsr","ieee-access":"academic","sk-hynix-hackathon":"academic"};
   const shortTitles = {
     'catholic-university-bs': 'B.S. Physics',
     'hanyang-ms': 'M.S. AI',
@@ -56,8 +55,6 @@
       title,
       shortTitle: shortTitles[anchor] || title,
       institutionMark: institutionMark?.getAttribute('src') || institutionMarks[anchor] || null,
-      institutionMarkHanwha: institutionMark?.classList.contains('institution-mark-hanwha') || false,
-      projectMarkVariant: projectMarkVariants[anchor] || null,
       href: url + (anchor ? `#${anchor}` : ''),
       dates: document.importNode(dates, true),
     };
@@ -140,16 +137,22 @@
     append(title, 'span', 'st-date-accessible', ', ' + entry.dateLabel);
     if (entry.institutionMark) {
       const mark = document.createElement('img');
-      mark.className = 'st-institution-mark' + (entry.institutionMarkHanwha ? ' st-institution-mark-hanwha' : '');
-      if (entry.projectMarkVariant) mark.classList.add('project-mark', 'project-mark-' + entry.projectMarkVariant);
+      mark.className = 'st-institution-mark';
+      // Every logo sits in the same chip; zoom trims blank margins baked into the file.
+      const chip = append(markSlot, 'span', 'st-logo');
+      const zoom = { 'ieee-access': 1.6, 'nsr-project': 1.9 }[entry.id];
+      if (zoom) {
+        chip.classList.add('st-logo-zoomed');
+        chip.style.setProperty('--st-logo-zoom', String(zoom));
+      }
       mark.alt = '';
       mark.width = 14;
       mark.height = 14;
       mark.decoding = 'async';
       mark.referrerPolicy = 'no-referrer';
-      mark.addEventListener('error', () => mark.remove(), { once: true });
+      mark.addEventListener('error', () => chip.remove(), { once: true });
       mark.src = entry.institutionMark;
-      markSlot.append(mark);
+      chip.append(mark);
     }
     return row;
   }
@@ -329,7 +332,7 @@
       const bounds = row.getBoundingClientRect();
       const slot = row.querySelector('.st-mark-slot').getBoundingClientRect();
       const title = row.querySelector('.st-label-text').getBoundingClientRect();
-      const image = row.querySelector('.st-institution-mark')?.getBoundingClientRect();
+      const image = row.querySelector('.st-logo')?.getBoundingClientRect();
       const depth = Number(row.style.getPropertyValue('--st-depth'));
       axes[depth] ??= Math.round((slot.left + slot.width / 2) * ratio) / ratio - bounds.left;
       const x = axes[depth];

@@ -323,10 +323,14 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
 .st-label { display: grid; grid-template-columns: 3em minmax(0, 1fr); align-items: start; gap: .45em; min-width: 0; }
 .st-mark-slot { display: flex; align-items: center; justify-content: center; height: 1.35em; min-width: 0; }
 .st-label-text { min-width: 0; overflow-wrap: anywhere; }
-.st-institution-mark { display: block; flex: 0 0 auto; width: 1em; height: 1em; max-width: 100%; margin: 0; object-fit: contain; object-position: center; }
-.st-institution-mark-hanwha { padding: 0; }
+/* One chip size for every timeline logo; the artwork scales to fit inside. */
+.st-logo { flex: 0 0 auto; box-sizing: border-box; width: 2em; height: 1.2em; padding: 2px 3px; overflow: hidden; border-radius: 3px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .1); }
+.st-logo-zoomed { padding: 0; }
+.st-institution-mark { display: block; width: 100%; height: 100%; margin: 0; object-fit: contain; object-position: center; transform: scale(var(--st-logo-zoom, 1)); }
 @container (max-width: 470px) {
   .st-label { grid-template-columns: 2em minmax(0, 1fr); gap: .3em; }
+  .st-logo { width: 1.7em; height: 1.1em; padding: 1px 2px; }
+  .st-logo-zoomed { padding: 0; }
 }
 
 /* Motion is decorative: the original data and chart geometry are unchanged. */
@@ -441,23 +445,10 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
 }
 @keyframes st-card-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
-/* Research partners: preserve each source logo's aspect ratio and match text height. */
-.project-mark { object-fit: contain; box-sizing: border-box; height: 1em; border-radius: 2px; }
-.project-mark-wordmark { width: 3em; flex-basis: 3em; }
-.project-mark-wide { width: 1.65em; flex-basis: 1.65em; }
-.project-mark-nsr { width: 1.7em; flex-basis: 1.7em; background: #fff; }
-:root[data-theme="dark"] .project-mark-wordmark,
-:root[data-theme="dark"] .project-mark-wide { background: #f4f6f7; padding: 1px 2px; }
-
-/* Logo slot remains reserved even when no image exists or loading fails. */
-.st-mark-slot .project-mark { flex-basis: auto; max-width: 100%; }
-
-/* Optical size correction: preserve the Hyundai logo box and shrink only its visible artwork. */
-.project-mark-wide,
-:root[data-theme="dark"] .project-mark-wide { padding: .18em .32em; }
-
-/* Publication and competition logo: fit original artwork in the existing logo slot. */
-.project-mark-academic { width: 2em; height: 1em; background: #fff; padding: .06em .12em; }
+/* Partner, publication and competition logos: same chip as the timeline. */
+.project-mark { object-fit: contain; box-sizing: border-box; width: 2em; height: 1.2em; padding: 2px 3px; border-radius: 3px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .1); vertical-align: -.22em; }
+.project-mark-nsr { padding: 0; }
+.project-mark[data-timeline-mark-for="ieee-access"] { padding: 0; object-fit: cover; }
 
 /* Shared tree geometry: connect the parent logo axis to the child's first line.
    The label indentation is independent of the chart's date grid. */
