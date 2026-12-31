@@ -477,7 +477,7 @@ body:not([data-page="home"]) h1 { font-size: clamp(1.85rem, 5vw, 2.8rem); overfl
   border-color: var(--rule); border-style: solid; border-width: 0;
 }
 .st-row.st-child::before,
-.st-row.st-child::after { inset-inline-start: calc(var(--st-node-x) - var(--st-tree-step)); }
+.st-row.st-child::after { inset-inline-start: var(--st-trunk-x, calc(var(--st-node-x) - var(--st-tree-step))); }
 .st-row.st-child::before { top: 0; bottom: 0; border-inline-start-width: 1px; }
 .st-row.st-child-last::before { bottom: auto; height: var(--st-node-y); }
 .st-row.st-child::after { top: var(--st-node-y); width: var(--st-elbow-width); border-top-width: 1px; }

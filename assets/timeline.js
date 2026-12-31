@@ -321,21 +321,30 @@
   let treeFrame = 0;
   function alignTree() {
     treeFrame = 0;
+    // Each vertical line is drawn in pieces by several rows. Snap one x per depth
+    // to the device pixel grid so rounding cannot shift a piece sideways by 1px.
+    const ratio = window.devicePixelRatio || 1;
+    const axes = [];
     const measures = treeRows.map(row => {
       const bounds = row.getBoundingClientRect();
       const slot = row.querySelector('.st-mark-slot').getBoundingClientRect();
       const title = row.querySelector('.st-label-text').getBoundingClientRect();
       const image = row.querySelector('.st-institution-mark')?.getBoundingClientRect();
-      const x = slot.left + slot.width / 2 - bounds.left;
+      const depth = Number(row.style.getPropertyValue('--st-depth'));
+      axes[depth] ??= Math.round((slot.left + slot.width / 2) * ratio) / ratio - bounds.left;
+      const x = axes[depth];
       const y = slot.top + slot.height / 2 - bounds.top;
-      const style = getComputedStyle(row);
-      const step = parseFloat(style.getPropertyValue('--st-tree-step')) * parseFloat(style.fontSize);
+      const trunk = depth ? axes[depth - 1] : x;
       const target = (image?.width ? image.left : title.left) - bounds.left - 3;
-      return { row, x, y, stem: image?.height ? image.bottom - bounds.top + 2 : y,
-        width: Math.max(1, target - (x - step)) };
+      return { row, x, y, trunk, stem: image?.height ? image.bottom - bounds.top + 2 : y,
+        width: Math.max(1, target - trunk) };
     });
-    for (const { row, x, y, stem, width } of measures) {
+    for (const { row, x, y, trunk, stem, width } of measures) {
       row.style.setProperty('--st-node-x', x + 'px');
+      row.style.setProperty('--st-trunk-x', trunk + 'px');
+      row.querySelectorAll('.st-tree-continuation').forEach(line => {
+        line.style.insetInlineStart = axes[Number(line.style.getPropertyValue('--st-level'))] + 'px';
+      });
       row.style.setProperty('--st-node-y', y + 'px');
       row.style.setProperty('--st-stem-start', stem + 'px');
       row.style.setProperty('--st-elbow-width', width + 'px');
